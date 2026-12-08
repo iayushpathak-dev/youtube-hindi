@@ -255,6 +255,8 @@ def write_publishing(tl: Timeline, path: Path):
         " ".join(tags),
         "```",
         "",
+        f"**Tags (comma-separated, paste into the Tags box):** {', '.join(ep.get('tags', []))}",
+        "",
         f"**Pinned comment:** {ep.get('pinned_comment', '')}",
         "",
         f"**Related video:** {ep.get('related', 'previous episode of the same series')}",

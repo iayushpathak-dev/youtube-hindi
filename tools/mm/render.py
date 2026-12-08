@@ -557,7 +557,7 @@ class Renderer:
                 pill.alpha_composite(tag, (20, 6))
                 paste_center(frame, pill, 540, 175)
             pulse = 1 + 0.04 * math.sin(t * 9)
-            paste_center(frame, text_image(self.ep["hook_text"], 104), 540, 300, pulse * ease(t / 0.18) + 0.001, -2)
+            paste_center(frame, text_image(self.ep["hook_text"], int(self.ep.get("hook_size", 128))), 540, 320, pulse * ease(t / 0.18) + 0.001, -2)
         if d.get("text"):
             img = text_image(d["text"], int(d.get("text_size", 120)), tuple(d.get("text_color", (255, 214, 64))))
             scale = 0.3 + 0.7 * ease(lt / 0.16) + 0.08 * math.exp(-lt * 8)

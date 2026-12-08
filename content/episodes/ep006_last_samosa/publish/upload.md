@@ -6,18 +6,22 @@
 
 ## YouTube Short
 
-**Title:** समोसे का मुकदमा ⚖️🥟 जज भोलू ने सबूत ही खा लिया 😭
+**Title:** 1 समोसा, 2 दावेदार, जज भोलू 😂 | समोसे का मुकदमा
 
 **Description:**
 
 ```
-एक समोसा, दो दावेदार, और जज भोलू। फैसला सुनकर हँसी नहीं रुकेगी।
+एक समोसा। बबलू को बीच वाला आलू चाहिए, गुड्डू ने पैसे दिए थे... और फैसला करेगा भोलू। 😭
+
+तुम्हारे ग्रुप का 'जज भोलू' कौन है? कमेंट में टैग करो 👇
 
 रोज़ नया सीन — subscribe करो 🔔
-#modemittar #hindicomedy #shorts
+#modemittar #hindicomedy #shorts #samosa #dostikicomedy
 ```
 
-**Pinned comment:** तुम्हारे ग्रुप का 'जज भोलू' कौन है? टैग करो 👇
+**Tags (comma-separated, paste into the Tags box):** mode mittar, मोड मित्तर, hindi comedy, hindi cartoon comedy, desi comedy shorts, dosti comedy, samosa comedy, funny animation hindi, bablu guddu bholu, comedy shorts hindi, samose ka mukadma
+
+**Pinned comment:** सबसे बड़ा धोखा किसका था? 1️⃣ जज भोलू का या 2️⃣ गुड्डू के 'मन में' का? 😂
 
 **Related video:** previous episode of the same series
 
@@ -26,9 +30,11 @@
 ## Instagram Reel
 
 ```
-समोसे का मुकदमा ⚖️🥟 जज भोलू ने सबूत ही खा लिया 😭
+1 समोसा, 2 दावेदार, जज भोलू 😂 | समोसे का मुकदमा
 
-एक समोसा, दो दावेदार, और जज भोलू। फैसला सुनकर हँसी नहीं रुकेगी।
+एक समोसा। बबलू को बीच वाला आलू चाहिए, गुड्डू ने पैसे दिए थे... और फैसला करेगा भोलू। 😭
+
+तुम्हारे ग्रुप का 'जज भोलू' कौन है? कमेंट में टैग करो 👇
 
 #modemittar #hindicomedy #desicomedy #animation #reels
 ```

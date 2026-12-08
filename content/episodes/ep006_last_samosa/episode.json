@@ -8,13 +8,13 @@
   "guddu",
   "bholu"
  ],
- "title": "समोसे का मुकदमा ⚖️🥟 जज भोलू ने सबूत ही खा लिया 😭",
+ "title": "1 समोसा, 2 दावेदार, जज भोलू 😂 | समोसे का मुकदमा",
  "premise": "Bablu and Guddu fight over who gets the potato middle of one samosa; they make Bholu the judge; the judge eats the evidence.",
  "payoff": "«केस खत्म। ना रहेगा समोसा, ना होगा झगड़ा।» → Guddu's catchphrase misfires → «अगली सुनवाई... जलेबी पे होगी।» → chappal.",
  "hypothesis": "v3: escalating argument + role-play twist (Bholu as judge) + tag line beats the v2 'he just ate it' joke.",
- "hook_text": "समोसे का मुकदमा!",
- "description": "एक समोसा, दो दावेदार, और जज भोलू। फैसला सुनकर हँसी नहीं रुकेगी।",
- "pinned_comment": "तुम्हारे ग्रुप का 'जज भोलू' कौन है? टैग करो 👇",
+ "hook_text": "1 समोसा, 2 दावेदार!",
+ "description": "एक समोसा। बबलू को बीच वाला आलू चाहिए, गुड्डू ने पैसे दिए थे... और फैसला करेगा भोलू। 😭\n\nतुम्हारे ग्रुप का 'जज भोलू' कौन है? कमेंट में टैग करो 👇",
+ "pinned_comment": "सबसे बड़ा धोखा किसका था? 1️⃣ जज भोलू का या 2️⃣ गुड्डू के 'मन में' का? 😂",
  "music": "sneaky",
  "music_volume": 0.17,
  "tail": 0.5,
@@ -41,7 +41,7 @@
      "spot": [
       540,
       1060,
-      300
+      420
      ],
      "sfx": [
       [
@@ -54,7 +54,17 @@
        0.1,
        0.6
       ]
-     ]
+     ],
+     "shot": "wide",
+     "react": {
+      "guddu": "angry",
+      "bholu": "happy"
+     },
+     "emote": {
+      "bablu": "anger",
+      "guddu": "anger",
+      "bholu": "drool"
+     }
     },
     {
      "who": "guddu",
@@ -400,5 +410,25 @@
     }
    ]
   }
+ ],
+ "hashtags": [
+  "#modemittar",
+  "#hindicomedy",
+  "#shorts",
+  "#samosa",
+  "#dostikicomedy"
+ ],
+ "tags": [
+  "mode mittar",
+  "मोड मित्तर",
+  "hindi comedy",
+  "hindi cartoon comedy",
+  "desi comedy shorts",
+  "dosti comedy",
+  "samosa comedy",
+  "funny animation hindi",
+  "bablu guddu bholu",
+  "comedy shorts hindi",
+  "samose ka mukadma"
  ]
 }
