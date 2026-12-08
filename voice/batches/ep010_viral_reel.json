@@ -1,0 +1,83 @@
+[
+ {
+  "lang": "hi",
+  "text": "आज ऐसी रील बनाएँगे, पूरा इंडिया देखेगा!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep010_viral_reel/01_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "कॉन्सेप्ट क्या है?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep010_viral_reel/02_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "स्लो-मो में बाल झटकूँगा। भोलू पीछे खड़ा रहेगा।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep010_viral_reel/03_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "और भोलू... कुछ मत करना।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep010_viral_reel/04_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "रील वायरल हो गई। दस लाख व्यूज़!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep010_viral_reel/05_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "बोला था ना! कमेंट्स पढ़!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep010_viral_reel/06_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "पहला कमेंट... 'पीछे समोसे वाला भाई कौन है?'",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep010_viral_reel/07_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "दूसरा... 'आगे वाले को हटाओ।'",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep010_viral_reel/08_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "मेरा फैन क्लब बन गया!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep010_viral_reel/09_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ }
+]

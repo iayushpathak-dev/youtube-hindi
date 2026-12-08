@@ -21,3 +21,10 @@ voice/auditions/
 !audio/sound_ids/v1/
 !audio/sound_ids/v1/*.wav
 
+
+# Original synthesized SFX kit (tools/mm/sfx.py) is part of the project.
+!audio/sfx_kit/
+!audio/sfx_kit/*.wav
+
+# Per-episode generated voice lines stay local (synthetic stems of private references).
+voice/takes/

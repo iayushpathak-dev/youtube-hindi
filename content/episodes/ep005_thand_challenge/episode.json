@@ -1,0 +1,193 @@
+{
+ "id": "ep005_thand_challenge",
+ "day": 5,
+ "slot": "Mon 14 Dec, 7:00 PM IST",
+ "series": "बबलू का मास्टरप्लान",
+ "title": "Thand mein THANDE paani se nahaya 🥶 | बबलू का मास्टरप्लान",
+ "premise": "Bablu does a cold-water bath challenge in winter for a viral reel; Bholu films it.",
+ "payoff": "Nothing recorded: the lens cap was on. Bholu goes to make tea, for himself.",
+ "hypothesis": "A topical (December cold) challenge with a fail ending is relatable and shareable.",
+ "hook_text": "4°C पानी चैलेंज 🥶",
+ "description": "बबलू का प्लान: ठंड में ठंडे पानी से नहाओ, रील वायरल करो। भोलू कैमरामैन। क्या ग़लत हो सकता है?",
+ "pinned_comment": "दिसंबर में आज नहाए हो? सच बोलना 👇",
+ "cast": [
+  "bablu",
+  "guddu",
+  "bholu"
+ ],
+ "music": "dramatic",
+ "music_volume": 0.18,
+ "scenes": [
+  {
+   "set": "room",
+   "beats": [
+    {
+     "who": "bablu",
+     "say": "ठंडे पानी से नहाऊँगा। रील पे लाखों व्यूज़!",
+     "emo": "happy",
+     "emote": "idea",
+     "fx": [
+      "zoom"
+     ],
+     "props": [
+      {
+       "name": "bucket",
+       "slot": "center"
+      }
+     ],
+     "sfx": [
+      [
+       "bablu_sting",
+       0,
+       0.45
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "बाहर चार डिग्री है। पानी उससे भी ठंडा।",
+     "emote": "cold",
+     "sfx": [
+      [
+       "guddu_calc",
+       0.3,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "असली हीरो को ठंड नहीं लगती।",
+     "emo": "smug",
+     "emote": "sparkle"
+    },
+    {
+     "who": "bholu",
+     "say": "रिकॉर्डिंग चालू... तीन, दो, एक!",
+     "emo": "happy",
+     "props": [
+      {
+       "name": "camera",
+       "slot": "center"
+      }
+     ],
+     "sfx": [
+      [
+       "drumroll",
+       0.4,
+       0.5
+      ]
+     ]
+    },
+    {
+     "act": 1.3,
+     "shot": "solo:bablu",
+     "react": {
+      "bablu": "cold"
+     },
+     "fx": [
+      "shake",
+      "flash"
+     ],
+     "text": "ठंड!!!",
+     "text_color": [
+      160,
+      220,
+      255
+     ],
+     "sfx": [
+      [
+       "splash",
+       0,
+       0.9
+      ],
+      [
+       "shiver",
+       0.5,
+       0.8
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "अ-असली... ही-हीरो... को...",
+     "emo": "cold",
+     "emote": "cold",
+     "shot": "solo:bablu",
+     "sfx": [
+      [
+       "shiver",
+       0,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "व्यूज़ कितने आए?",
+     "shot": "wide",
+     "react": {
+      "bablu": "cold"
+     }
+    },
+    {
+     "who": "bholu",
+     "say": "ओह... कैमरे पे ढक्कन लगा था।",
+     "emo": "confused",
+     "music_cut": true,
+     "react": {
+      "bablu": "shock",
+      "guddu": "facepalm"
+     },
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "record_scratch",
+       1.6,
+       0.7
+      ]
+     ],
+     "pause": 0.4
+    },
+    {
+     "who": "bablu",
+     "say": "मतलब... फिर से?",
+     "emo": "sad",
+     "emote": "tears",
+     "music_cut": true,
+     "sfx": [
+      [
+       "sad_trombone",
+       1.0,
+       0.45
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "रुको, मैं गरम पानी लाता हूँ... अपनी चाय के लिए।",
+     "emo": "happy",
+     "props": [
+      {
+       "name": "chai",
+       "slot": "center"
+      }
+     ],
+     "react": {
+      "bablu": "angry"
+     },
+     "sfx": [
+      [
+       "bholu_boing",
+       2.2,
+       0.6
+      ]
+     ],
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

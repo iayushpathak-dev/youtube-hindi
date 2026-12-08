@@ -1,0 +1,292 @@
+{
+ "id": "ep001_free_wifi_bill",
+ "day": 1,
+ "slot": "Thu 10 Dec, 7:00 PM IST",
+ "series": "बिल फाड़",
+ "title": "बिल फाड़ | Free Wi-Fi ka bill ₹1,880 😭",
+ "premise": "Bablu wants the café's free Wi-Fi; the password only comes printed on a bill, so Bholu orders the whole menu.",
+ "payoff": "After ₹1,840, the counter guy says the Wi-Fi is down today. Bholu orders one more plate.",
+ "hypothesis": "A rupee counter that keeps jumping (₹0 → ₹1,880) holds attention and the hook text promises the number.",
+ "hook_text": "फ्री वाई-फाई = ₹1,880 ??",
+ "description": "फ्री वाई-फाई के चक्कर में बबलू का बिल फट गया। भोलू ने मेन्यू ख़त्म कर दिया।",
+ "pinned_comment": "फ्री वाई-फाई के लिए तुमने सबसे ज़्यादा कितना खर्चा किया है? 👇",
+ "cast": [
+  "bablu",
+  "guddu",
+  "bholu"
+ ],
+ "music": "chill_bounce",
+ "scenes": [
+  {
+   "set": "cafe",
+   "table": "wood",
+   "beats": [
+    {
+     "who": "bablu",
+     "say": "भाई! यहाँ फ्री वाई-फाई है!",
+     "emo": "happy",
+     "emote": "sparkle",
+     "fx": [
+      "zoom"
+     ],
+     "props": [
+      {
+       "name": "wifi",
+       "slot": "center"
+      }
+     ],
+     "sfx": [
+      [
+       "bablu_sting",
+       0,
+       0.45
+      ],
+      [
+       "whoosh",
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "नीचे छोटे में लिखा है... शर्तें लागू।",
+     "emote": "question",
+     "sfx": [
+      [
+       "ding",
+       0.2,
+       0.4
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "शर्तें अमीरों के लिए हैं। भैया, पासवर्ड?",
+     "emo": "smug"
+    },
+    {
+     "who": "bhaiya",
+     "say": "पासवर्ड बिल पे छप के आता है।",
+     "sfx": [
+      [
+       "printer",
+       0.3,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "भोलू, सबसे सस्ता कुछ मँगा।",
+     "emo": "point",
+     "react": {
+      "bholu": "happy"
+     }
+    },
+    {
+     "who": "bholu",
+     "say": "एक समोसा।",
+     "emo": "happy",
+     "shot": "wide",
+     "props": [
+      {
+       "name": "bill",
+       "slot": "bill",
+       "amount": 40,
+       "items": [
+        "समोसा ₹40"
+       ]
+      }
+     ],
+     "sfx": [
+      [
+       "kaching",
+       0.4,
+       0.6
+      ]
+     ],
+     "pause": 0.1
+    },
+    {
+     "who": "bholu",
+     "say": "एक सैंडविच।",
+     "emo": "happy",
+     "shot": "wide",
+     "props": [
+      {
+       "name": "bill",
+       "slot": "bill",
+       "amount": 190,
+       "items": [
+        "समोसा ₹40",
+        "सैंडविच ₹150"
+       ]
+      }
+     ],
+     "react": {
+      "guddu": "shock"
+     },
+     "sfx": [
+      [
+       "kaching",
+       0.3,
+       0.6
+      ]
+     ],
+     "pause": 0.1
+    },
+    {
+     "who": "bholu",
+     "say": "दो कोल्ड कॉफ़ी।",
+     "emo": "happy",
+     "shot": "wide",
+     "props": [
+      {
+       "name": "bill",
+       "slot": "bill",
+       "amount": 430,
+       "items": [
+        "समोसा ₹40",
+        "सैंडविच ₹150",
+        "कोल्ड कॉफ़ी ×2 ₹240"
+       ]
+      }
+     ],
+     "react": {
+      "bablu": "shock"
+     },
+     "emote": {
+      "bablu": "sweat"
+     },
+     "sfx": [
+      [
+       "kaching",
+       0.3,
+       0.6
+      ]
+     ],
+     "pause": 0.1
+    },
+    {
+     "who": "bholu",
+     "say": "और मेन्यू में जो भी बचा है।",
+     "emo": "eat",
+     "shot": "wide",
+     "props": [
+      {
+       "name": "bill",
+       "slot": "bill",
+       "amount": 1840,
+       "items": [
+        "समोसा ₹40",
+        "सैंडविच ₹150",
+        "कोल्ड कॉफ़ी ×2 ₹240",
+        "पूरा मेन्यू ₹1,410"
+       ]
+      }
+     ],
+     "react": {
+      "bablu": "shock",
+      "guddu": "shock"
+     },
+     "fx": [
+      "shake"
+     ],
+     "sfx": [
+      [
+       "drumroll",
+       0.0,
+       0.7
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "वाई-फाई के लिए अठारह सौ चालीस रुपये।",
+     "emote": "anger",
+     "sfx": [
+      [
+       "guddu_calc",
+       0.1,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "कोई बात नहीं। पासवर्ड तो मिलेगा ना!",
+     "emo": "sad",
+     "emote": "tears"
+    },
+    {
+     "who": "bhaiya",
+     "say": "हाँ... वैसे वाई-फाई आज बंद है।",
+     "music_cut": true,
+     "pause": 0.5,
+     "sfx": [
+      [
+       "crickets",
+       0.9,
+       0.5
+      ]
+     ]
+    },
+    {
+     "act": 1.0,
+     "shot": "wide",
+     "react_all": "shock",
+     "fx": [
+      "zoom",
+      "shake"
+     ],
+     "music_cut": true,
+     "text": "बंद ???",
+     "sfx": [
+      [
+       "record_scratch",
+       0,
+       0.7
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "कोई नहीं भैया... एक प्लेट और लगा दो।",
+     "emo": "happy",
+     "emote": "heart",
+     "shot": "wide",
+     "props": [
+      {
+       "name": "bill",
+       "slot": "bill",
+       "amount": 1880,
+       "items": [
+        "...",
+        "पूरा मेन्यू ₹1,410",
+        "एक प्लेट और ₹40"
+       ]
+      }
+     ],
+     "react": {
+      "bablu": "sad",
+      "guddu": "facepalm"
+     },
+     "sfx": [
+      [
+       "bholu_boing",
+       1.6,
+       0.6
+      ],
+      [
+       "sad_trombone",
+       1.9,
+       0.45
+      ]
+     ],
+     "pause": 0.5
+    }
+   ]
+  }
+ ]
+}

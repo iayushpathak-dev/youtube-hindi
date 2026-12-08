@@ -1,0 +1,188 @@
+{
+ "id": "ep008_bhoot_wifi_password",
+ "day": 8,
+ "slot": "Thu 17 Dec, 7:00 PM IST",
+ "series": "भूत बंगला",
+ "title": "भूत बंगला | Bhoot ne maanga Wi-Fi password 👻📶😂",
+ "premise": "At 3 AM the ghost from Day 3 is back, asking for the Wi-Fi password. Guddu asks for ID, Bablu sells it.",
+ "payoff": "Bholu shares 'bholu123' — which is also their bank password.",
+ "hypothesis": "A returning character (the bhoot) from Day 3 tests whether recurring guests lift returning viewers.",
+ "hook_text": "रात 3 बजे भूत का मैसेज 👻",
+ "description": "भूतनाथ वापस आ गया। इस बार डराने नहीं... वाई-फाई माँगने।",
+ "pinned_comment": "भूत को कौन सा पासवर्ड दोगे? 👇",
+ "cast": [
+  "bablu",
+  "guddu",
+  "bholu"
+ ],
+ "music": "spooky",
+ "related": "ep003_haunted_pg",
+ "scenes": [
+  {
+   "set": "room",
+   "beats": [
+    {
+     "who": "bholu",
+     "say": "रात के तीन बजे कौन मैसेज कर रहा है?",
+     "emo": "confused",
+     "props": [
+      {
+       "name": "phone",
+       "slot": "center"
+      }
+     ],
+     "sfx": [
+      [
+       "phone_vibrate",
+       0,
+       0.7
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "set": "haunted",
+   "cast": [
+    "bablu",
+    "guddu",
+    "bholu",
+    "bhoot"
+   ],
+   "beats": [
+    {
+     "act": 1.0,
+     "shot": "wide",
+     "react_all": "shock",
+     "fx": [
+      "shake",
+      "flash"
+     ],
+     "sfx": [
+      [
+       "bhoot_boo",
+       0,
+       0.8
+      ]
+     ]
+    },
+    {
+     "who": "bhoot",
+     "say": "डरो मत... बस वाई-फाई का पासवर्ड चाहिए।",
+     "emo": "neutral"
+    },
+    {
+     "who": "guddu",
+     "say": "पहले आईडी प्रूफ़ दिखाओ।",
+     "emote": "idea",
+     "sfx": [
+      [
+       "ding",
+       1.2,
+       0.4
+      ]
+     ]
+    },
+    {
+     "who": "bhoot",
+     "say": "मेरी तो फ़ोटो भी कैमरे में नहीं आती।",
+     "emo": "sad"
+    },
+    {
+     "who": "bablu",
+     "say": "पासवर्ड चाहिए तो... महीने के दो सौ।",
+     "emo": "smug",
+     "emote": "money",
+     "sfx": [
+      [
+       "bablu_kaching",
+       1.6,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bhoot",
+     "say": "भूत के पास पैसे कहाँ होते हैं?",
+     "emo": "sad",
+     "emote": "tears"
+    },
+    {
+     "who": "bablu",
+     "say": "तो रात भर मच्छर डरा के भगाओ।",
+     "emo": "point"
+    },
+    {
+     "act": 1.1,
+     "shot": "solo:bhoot",
+     "react": {
+      "bhoot": "angry"
+     },
+     "text": "मच्छर: गायब!",
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "ghost_wooo",
+       0,
+       0.6
+      ],
+      [
+       "sparkle",
+       0.7,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "डील पक्की! पासवर्ड है... भोलू एक दो तीन।",
+     "emo": "happy",
+     "emote": "sparkle"
+    },
+    {
+     "who": "guddu",
+     "say": "भोलू... ये हमारा बैंक पासवर्ड भी है।",
+     "music_cut": true,
+     "react": {
+      "bablu": "shock",
+      "bholu": "shock"
+     },
+     "fx": [
+      "zoom",
+      "shake"
+     ],
+     "sfx": [
+      [
+       "dramatic_hit",
+       2.2,
+       0.7
+      ]
+     ],
+     "pause": 0.3
+    },
+    {
+     "who": "bhoot",
+     "say": "थैंक यू!",
+     "emo": "happy",
+     "emote": "money",
+     "shot": "solo:bhoot",
+     "sfx": [
+      [
+       "whoosh",
+       0.6,
+       0.6
+      ],
+      [
+       "kaching",
+       0.7,
+       0.6
+      ]
+     ],
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

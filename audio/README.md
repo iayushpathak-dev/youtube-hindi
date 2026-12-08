@@ -1,5 +1,30 @@
 # Mode Mittar sound identity
 
+## Production sound kit (2026-12-08)
+
+The renderer (`tools/mm.py render`) places sounds from three places, in this order:
+
+1. `audio/library/<cue>.wav|mp3` — a recorded/licensed sound you add (log it in `content/assets/credits.md` first).
+2. `audio/sound_ids/v1/` — the cast sound IDs, used as `bablu_sting`, `guddu_sting`, `bholu_sting`, `samosa_bite`, `punchline_pop`.
+3. `audio/sfx_kit/` — 47 original cues synthesized by `tools/mm/sfx.py`, and `audio/music_kit/` — 6 original music beds (`chill_bounce, sneaky, spooky, party_dhol, dramatic, sad`).
+
+Audition everything in one file: [`sfx_kit/_preview_all.mp3`](sfx_kit/_preview_all.mp3) (timestamps in `_preview_index.txt`).
+
+**Per-character kits**
+
+| Character | Entrance | Signature | Typical beat |
+|---|---|---|---|
+| Bablu | `bablu_sting` (brass rise) | `bablu_kaching` (smells money) | pitch / plan → `sparkle` |
+| Guddu | `guddu_sting` (dry plucks + ding) | `guddu_calc` (calculator beeps + ding) | the fact that kills the plan |
+| Bholu | `bholu_sting` (bouncy motif) | `bite`, `bholu_boing` | eating, the innocent punchline |
+| Bhootnath | `ghost_wooo` | `bhoot_boo` (spooky → comic boing) | the reveal is a boing, not a scream |
+
+**Comedy stingers:** `record_scratch` (the plan just died), `dramatic_hit` (a bill total), `shock_sting`, `sad_trombone` (failure), `crickets` (awkward silence), `boing`, `bonk`, `slap`, `chappal_throw`, `slide_up/down`, `drumroll`, `tension_riser`, `ding_up` (a number goes up).
+**Foley:** `door_open` (creak), `door_slam`, `door_knock`, `door_bell`, `footsteps`, `phone_vibrate`, `notification`, `typing`, `kaching`, `printer`, `coin_drop`, `glass_clink`, `camera_shutter`, `splash`, `shiver`, `thunder`, `heartbeat`, `tick_tock`.
+
+The rules below still apply: one hit per beat, silence before the punchline.
+
+
 ## Creative rule
 
 Give each character a recognizable original motif and a small family of related accents. Use motifs as emotional shorthand, then vary their timing, instrumentation, or energy with the scene. Do not play a cue on every movement.

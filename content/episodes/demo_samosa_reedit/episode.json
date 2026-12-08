@@ -1,0 +1,170 @@
+{
+ "id": "demo_samosa_reedit",
+ "day": "demo",
+ "slot": "Tue 15 Dec, 7:00 PM IST",
+ "series": "10 सेकंड बकचोदी",
+ "title": "DEMO: Short 002 re-edited with the new pipeline (old Codex voice takes)",
+ "premise": "Three friends agree to split one samosa; Bholu's 'quality check' leaves nothing to split.",
+ "payoff": "«क्वालिटी पास। क्वांटिटी... गायब।» then «अगले समोसे में पक्का।»",
+ "hypothesis": "A tiny shared-food gag with one clear visual (empty plate) loops well and introduces the trio.",
+ "hook_text": "1 समोसा, 3 दोस्त",
+ "description": "तीन दोस्त, एक समोसा, और भोलू का 'क्वालिटी चेक'।",
+ "pinned_comment": "तुम्हारे ग्रुप में समोसा कौन 'चेक' करता है? 👇",
+ "cast": [
+  "bablu",
+  "guddu",
+  "bholu"
+ ],
+ "music": "sneaky",
+ "music_volume": 0.18,
+ "tail": 0.4,
+ "scenes": [
+  {
+   "set": "kitchen",
+   "beats": [
+    {
+     "who": "bholu",
+     "say": "ये समोसा किसका है?",
+     "emo": "happy",
+     "props": [
+      {
+       "name": "samosa",
+       "slot": "center",
+       "size": 300
+      }
+     ],
+     "sfx": [
+      [
+       "bholu_sting",
+       0.0,
+       0.5
+      ]
+     ],
+     "emote": "heart"
+    },
+    {
+     "who": "bablu",
+     "say": "तीनों का है। आराम से बाँटेंगे।",
+     "emo": "point",
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "bablu_sting",
+       0.0,
+       0.45
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "बराबर मतलब पहले तौलेंगे।",
+     "emote": "idea",
+     "sfx": [
+      [
+       "guddu_calc",
+       0.6,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "मैंने बस क्वालिटी चेक की है।",
+     "emo": "eat",
+     "props": [
+      {
+       "name": "plate",
+       "slot": "center",
+       "size": 330
+      }
+     ],
+     "sfx": [
+      [
+       "bite",
+       1.0,
+       0.9
+      ]
+     ],
+     "fx": [
+      "zoom"
+     ]
+    },
+    {
+     "act": 1.4,
+     "shot": "wide",
+     "react": {
+      "bablu": "shock",
+      "guddu": "shock",
+      "bholu": "eat"
+     },
+     "fx": [
+      "shake"
+     ],
+     "sfx": [
+      [
+       "record_scratch",
+       0.0,
+       0.7
+      ]
+     ],
+     "music_cut": true,
+     "text": "समोसा ???"
+    },
+    {
+     "who": "guddu",
+     "say": "समोसा कहाँ है?",
+     "emote": "anger",
+     "music_cut": true
+    },
+    {
+     "who": "bholu",
+     "say": "क्वालिटी पास। क्वांटिटी... गायब।",
+     "emo": "happy",
+     "emote": "sparkle",
+     "music_cut": true,
+     "sfx": [
+      [
+       "punchline_pop",
+       2.6,
+       0.7
+      ]
+     ],
+     "pause": 0.35
+    },
+    {
+     "who": "bablu",
+     "say": "और हमारा हिस्सा?",
+     "emo": "sad",
+     "emote": "tears",
+     "sfx": [
+      [
+       "sad_trombone",
+       1.2,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "समोसा तो गया... रिव्यू पाँच स्टार का देना!",
+     "emo": "happy",
+     "react": {
+      "guddu": "facepalm",
+      "bablu": "angry"
+     },
+     "sfx": [
+      [
+       "boing",
+       1.4,
+       0.6
+      ]
+     ],
+     "pause": 0.3
+    }
+   ],
+   "table": "wood"
+  }
+ ]
+}

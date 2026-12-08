@@ -1,0 +1,74 @@
+[
+ {
+  "lang": "hi",
+  "text": "बेटा, आगे का क्या प्लान है?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep009_aage_ka_plan/01_aunty.mp3",
+  "char": "gemini_in_alt",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.28,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "आंटी, एमबीए... फिर विदेश... फिर स्टार्टअप।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep009_aage_ka_plan/02_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "शर्मा जी का बेटा तो अभी से कमा रहा है।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep009_aage_ka_plan/03_aunty.mp3",
+  "char": "gemini_in_alt",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.28,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "मेरा प्लान आंटी... शर्मा जी के बेटे को नौकरी देना।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep009_aage_ka_plan/04_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "अच्छा? और भोलू बेटा, तुम्हारा?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep009_aage_ka_plan/05_aunty.mp3",
+  "char": "gemini_in_alt",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.28,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "मेरा प्लान... आपकी प्लेट वाली रसमलाई।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep009_aage_ka_plan/06_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "हाय राम!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep009_aage_ka_plan/07_aunty.mp3",
+  "char": "gemini_in_alt",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.28,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "आंटी, फ्यूचर अच्छा था। मीठा था।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep009_aage_ka_plan/08_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ }
+]

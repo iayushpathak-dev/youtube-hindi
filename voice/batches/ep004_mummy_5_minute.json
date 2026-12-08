@@ -1,0 +1,83 @@
+[
+ {
+  "lang": "hi",
+  "text": "बस पाँच मिनट में आ रहा हूँ!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep004_mummy_5_minute/01_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "बबलू! जाने से पहले दूध ले आना।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep004_mummy_5_minute/02_mummy.mp3",
+  "char": "gemini_hi",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.28,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "और आते-आते धनिया भी।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep004_mummy_5_minute/03_mummy.mp3",
+  "char": "gemini_hi",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.28,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "और प्रेस वाले से कपड़े भी ले आ।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep004_mummy_5_minute/04_mummy.mp3",
+  "char": "gemini_hi",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.28,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "और नहा के जा। पूरा दिन धूल में घूमता है।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep004_mummy_5_minute/05_mummy.mp3",
+  "char": "gemini_hi",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.28,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "देखा? बोला था ना, पाँच मिनट।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep004_mummy_5_minute/06_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "दो घंटे सत्रह मिनट।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep004_mummy_5_minute/07_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "हाँ तो... मम्मी वाले पाँच मिनट।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep004_mummy_5_minute/08_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "चलो... अब मेरी मम्मी ने बुला लिया।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep004_mummy_5_minute/09_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ }
+]

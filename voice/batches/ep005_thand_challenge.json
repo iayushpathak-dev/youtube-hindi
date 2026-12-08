@@ -1,0 +1,83 @@
+[
+ {
+  "lang": "hi",
+  "text": "ठंडे पानी से नहाऊँगा। रील पे लाखों व्यूज़!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep005_thand_challenge/01_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "बाहर चार डिग्री है। पानी उससे भी ठंडा।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep005_thand_challenge/02_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "असली हीरो को ठंड नहीं लगती।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep005_thand_challenge/03_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "रिकॉर्डिंग चालू... तीन, दो, एक!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep005_thand_challenge/04_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "अ-असली... ही-हीरो... को...",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep005_thand_challenge/05_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "व्यूज़ कितने आए?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep005_thand_challenge/06_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "ओह... कैमरे पे ढक्कन लगा था।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep005_thand_challenge/07_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "मतलब... फिर से?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep005_thand_challenge/08_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "रुको, मैं गरम पानी लाता हूँ... अपनी चाय के लिए।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep005_thand_challenge/09_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ }
+]

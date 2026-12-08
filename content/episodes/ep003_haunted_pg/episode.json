@@ -1,0 +1,223 @@
+{
+ "id": "ep003_haunted_pg",
+ "day": 3,
+ "slot": "Sat 12 Dec, 7:00 PM IST",
+ "series": "भूत बंगला",
+ "title": "भूत बंगला | ₹500 ka PG… roommate BHOOT nikla 👻😂",
+ "premise": "The trio rent a ₹500 PG; the 'extra tenant' is a ghost. The trio treat him like a roommate who owes rent.",
+ "payoff": "The ghost leaves because the trio are scarier than ghosts.",
+ "hypothesis": "Horror-comedy with a reversal (ghost loses to desi logic) was the strongest theme in the competitor scan.",
+ "hook_text": "₹500 का PG 👻",
+ "description": "पाँच सौ रुपये का पीजी। किरायेदार: तीन दोस्त और एक भूत। भागा कौन?",
+ "pinned_comment": "तुम्हारे PG/हॉस्टल का सबसे डरावना रूममेट कौन था? 👇",
+ "cast": [
+  "bablu",
+  "guddu",
+  "bholu"
+ ],
+ "music": "spooky",
+ "scenes": [
+  {
+   "set": "haunted",
+   "beats": [
+    {
+     "who": "bablu",
+     "say": "पाँच सौ रुपये में पूरा पीजी! लॉटरी लग गई।",
+     "emo": "happy",
+     "emote": "money",
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "bablu_sting",
+       0,
+       0.45
+      ],
+      [
+       "thunder",
+       0.2,
+       0.4
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "इतना सस्ता क्यों है?",
+     "emote": "question"
+    },
+    {
+     "who": "bablu",
+     "say": "मालिक बोला... एक एक्स्ट्रा किरायेदार है।",
+     "emo": "smug",
+     "fx": [
+      "flash"
+     ],
+     "sfx": [
+      [
+       "thunder",
+       1.6,
+       0.7
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "set": "haunted",
+   "cast": [
+    "bablu",
+    "guddu",
+    "bholu",
+    "bhoot"
+   ],
+   "beats": [
+    {
+     "act": 1.2,
+     "shot": "wide",
+     "react_all": "shock",
+     "fx": [
+      "shake"
+     ],
+     "sfx": [
+      [
+       "ghost_wooo",
+       0,
+       0.8
+      ],
+      [
+       "shock_sting",
+       0.4,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bhoot",
+     "say": "ये मेरा कमरा है। निकलो यहाँ से!",
+     "emo": "angry",
+     "fx": [
+      "zoom"
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "अरे वाह! आप भी यहीं रहते हो? किराया शेयर करेंगे!",
+     "emo": "happy",
+     "emote": "heart"
+    },
+    {
+     "who": "bhoot",
+     "say": "भूत किराया नहीं देते।",
+     "emo": "confused"
+    },
+    {
+     "who": "guddu",
+     "say": "पर रात भर लाइट आप ही जलाते-बुझाते हो।",
+     "sfx": [
+      [
+       "guddu_calc",
+       0.4,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "बिजली का बिल... आधा आपका।",
+     "props": [
+      {
+       "name": "bill",
+       "slot": "bill",
+       "amount": 250,
+       "items": [
+        "बिजली (भूत) ₹250"
+       ]
+      }
+     ],
+     "shot": "wide",
+     "sfx": [
+      [
+       "kaching",
+       0.6,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bhoot",
+     "say": "मैं भूत हूँ, एटीएम नहीं!",
+     "emo": "shock",
+     "fx": [
+      "shake"
+     ],
+     "sfx": [
+      [
+       "boing",
+       0.8,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "रूममेट है तो बर्तन भी धोएगा।",
+     "emo": "point"
+    },
+    {
+     "who": "bholu",
+     "say": "और मेरे पैर भी दबाएगा।",
+     "emo": "happy"
+    },
+    {
+     "who": "bhoot",
+     "say": "मैं जा रहा हूँ... तुम लोग भूत से भी ज़्यादा डरावने हो!",
+     "emo": "sad",
+     "emote": "tears",
+     "music_cut": true,
+     "sfx": [
+      [
+       "whoosh",
+       2.4,
+       0.7
+      ],
+      [
+       "slide_down",
+       2.4,
+       0.5
+      ]
+     ],
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "set": "haunted",
+   "cast": [
+    "bablu",
+    "guddu",
+    "bholu"
+   ],
+   "beats": [
+    {
+     "who": "bablu",
+     "say": "देखा? प्लान मेरा, टेंशन तुम लो।",
+     "emo": "smug",
+     "emote": "sparkle",
+     "shot": "wide",
+     "react": {
+      "guddu": "facepalm"
+     },
+     "sfx": [
+      [
+       "punchline_pop",
+       1.8,
+       0.6
+      ]
+     ],
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

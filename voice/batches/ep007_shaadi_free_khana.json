@@ -1,0 +1,92 @@
+[
+ {
+  "lang": "hi",
+  "text": "शादी में घुसो। आज खाना फ्री!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep007_shaadi_free_khana/01_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "हमें यहाँ कोई जानता भी नहीं।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep007_shaadi_free_khana/02_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "बोलेंगे... लड़के वालों की तरफ़ से।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep007_shaadi_free_khana/03_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "अरे, लड़के वाले? चलो, फ़ोटो में आओ!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep007_shaadi_free_khana/04_aunty.mp3",
+  "char": "gemini_in_alt",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.28,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "फ़ोटो के बाद मिठाई मिलेगी?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep007_shaadi_free_khana/05_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "पहले शगुन का लिफ़ाफ़ा दो, बेटा।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep007_shaadi_free_khana/06_aunty.mp3",
+  "char": "gemini_in_alt",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.28,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "ग्यारह हज़ार... फ्री के खाने के लिए।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep007_shaadi_free_khana/07_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "आंटी... पर्स तो घर पे रह गया।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep007_shaadi_free_khana/08_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "कोई बात नहीं। बर्तन धो दो।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep007_shaadi_free_khana/09_aunty.mp3",
+  "char": "gemini_in_alt",
+  "exaggeration": 0.55,
+  "cfg_weight": 0.28,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "देखा? बचा हुआ खाना भी फ्री मिल गया!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep007_shaadi_free_khana/10_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ }
+]

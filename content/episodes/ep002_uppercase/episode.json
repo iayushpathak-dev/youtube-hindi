@@ -1,0 +1,117 @@
+{
+ "id": "ep002_uppercase",
+ "day": 2,
+ "slot": "Fri 11 Dec, 7:00 PM IST",
+ "series": "10 सेकंड बकचोदी",
+ "title": "Password mein UPPERCASE chahiye 😭 | Bholu ne kya kiya",
+ "premise": "A password needs an uppercase letter; Bholu puts a giant cardboard B on top of the phone.",
+ "payoff": "Told it means 'capital letter', Bholu offers to type Delhi.",
+ "hypothesis": "One literal-take visual gag under 15 seconds loops and gets rewatches.",
+ "hook_text": "UPPERCASE = ???",
+ "description": "पासवर्ड को अपरकेस चाहिए था। भोलू ने अपर-केस दे दिया।",
+ "pinned_comment": "तुम्हारा सबसे अजीब पासवर्ड कौन सा था? (असली मत लिखना 😂) 👇",
+ "cast": [
+  "bablu",
+  "guddu",
+  "bholu"
+ ],
+ "music": "sneaky",
+ "tail": 0.3,
+ "scenes": [
+  {
+   "set": "room",
+   "table": "wood",
+   "beats": [
+    {
+     "who": "bablu",
+     "say": "पासवर्ड में अपरकेस चाहिए!",
+     "emo": "angry",
+     "props": [
+      {
+       "name": "phone",
+       "slot": "center"
+      }
+     ],
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "notification",
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "अपर... मतलब ऊपर?",
+     "emo": "confused"
+    },
+    {
+     "act": 0.9,
+     "shot": "wide",
+     "props": [
+      {
+       "name": "phone",
+       "slot": "center"
+      },
+      {
+       "name": "letter_b",
+       "slot": "top",
+       "size": 300
+      }
+     ],
+     "react": {
+      "bholu": "happy",
+      "bablu": "shock"
+     },
+     "sfx": [
+      [
+       "slide_up",
+       0,
+       0.6
+      ],
+      [
+       "boing",
+       0.6,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "लो! B फ़ोन के ऊपर। अपर-केस!",
+     "emo": "happy",
+     "emote": "sparkle"
+    },
+    {
+     "who": "guddu",
+     "say": "भाई... कैपिटल लेटर।",
+     "emo": "facepalm",
+     "emote": "anger"
+    },
+    {
+     "who": "bholu",
+     "say": "कैपिटल? तो दिल्ली टाइप कर दूँ?",
+     "emo": "confused",
+     "react": {
+      "bablu": "shock",
+      "guddu": "shock"
+     },
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "record_scratch",
+       2.0,
+       0.6
+      ]
+     ],
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

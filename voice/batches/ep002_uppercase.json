@@ -1,0 +1,47 @@
+[
+ {
+  "lang": "hi",
+  "text": "पासवर्ड में अपरकेस चाहिए!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep002_uppercase/01_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "अपर... मतलब ऊपर?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep002_uppercase/02_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "लो! B फ़ोन के ऊपर। अपर-केस!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep002_uppercase/03_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "भाई... कैपिटल लेटर।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep002_uppercase/04_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "कैपिटल? तो दिल्ली टाइप कर दूँ?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep002_uppercase/05_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ }
+]

@@ -10,6 +10,14 @@ This repository is the single working home for the Hindi animated comedy channel
 - **Content approach:** Original scripts and character designs; Shorts first; no AI-generated video. Read [AGENTS.md](AGENTS.md) for the complete creative and production rules.
 - **Voice references:** The user supplied private sample recordings for Bablu, Guddu, and Bholu. They are reference samples, not final dialogue recordings or a locked casting decision. Keep them private.
 
+## Start here (2026-12-08)
+
+- **Plan:** [30-day growth plan](strategy/30_DAY_PLAN.md) — target, maths, series, calendar, metrics.
+- **Research:** [competitor Shorts scan](learning/research_notes/2026-12-08-competitor-shorts-scan.md).
+- **Who the trio are:** [character bible v1](characters/README.md) · **How we write jokes:** [comedy bible](scripts/COMEDY_BIBLE.md).
+- **Episodes (Days 1–10):** `content/episodes/<id>/episode.json`, readable scripts in `scripts/ep0*.md`.
+- **Make a video:** [tools guide](tools/README.md) — voice batch → render → upload pack.
+
 ## Where things live
 
 | Folder or file | Purpose | Start here |
@@ -33,6 +41,11 @@ This repository is the single working home for the Hindi animated comedy channel
 | `content/thumbnails/` | Thumbnail drafts and exports | [Content guide](content/README.md) |
 | `content/assets/` | Third-party asset license and attribution records | [Credits log](content/assets/credits.md) |
 | `learning/` | Research, case studies, ideas, and experiments | [Learning index](learning/README.md) |
+| `strategy/` | 30-day plan and calendar | [30-day plan](strategy/30_DAY_PLAN.md) |
+| `content/episodes/` | One folder per episode: `episode.json` (source of truth), `publish/` (cover, SRT, upload copy), `out/` (renders, git-ignored) | [Tools guide](tools/README.md) |
+| `tools/` | Renderer, voice batch writer, SFX/music synthesizer | [Tools guide](tools/README.md) |
+| `audio/sfx_kit/`, `audio/music_kit/` | Original synthesized SFX and music beds | [Sound kit](audio/README.md) |
+| `branding/fonts/` | Baloo 2 (OFL) used for captions and on-screen text | `OFL-Baloo2.txt` |
 | `CHECKLIST.md` | Pre-export and publishing checks | [Checklist](CHECKLIST.md) |
 | `CHANNEL_IDENTITY.md` | Channel premise and brand decisions | [Channel identity](CHANNEL_IDENTITY.md) |
 | `branding/` | Logo, channel banner, watermark, and copy-ready descriptions | [Branding and About copy](branding/ABOUT_AND_DESCRIPTIONS.md) |

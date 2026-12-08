@@ -1,0 +1,162 @@
+{
+ "id": "ep006_last_samosa",
+ "day": 6,
+ "slot": "Tue 15 Dec, 7:00 PM IST",
+ "series": "10 सेकंड बकचोदी",
+ "title": "1 समोसा, 3 दोस्त 🥟 Quality pass, quantity gayab 😭",
+ "premise": "Guddu wants to split one samosa into exact thirds; Bholu 'checks if it's hot' and eats all of it.",
+ "payoff": "«क्वालिटी पास। क्वांटिटी... गायब।» then Bholu volunteers to 'check' the delivery too.",
+ "hypothesis": "v2 of Short 002: frame-1 conflict, visible eating gag, and a second escalation make the same joke land harder.",
+ "hook_text": "1 समोसा, 3 दोस्त",
+ "description": "तीन दोस्त, एक समोसा, और भोलू का 'क्वालिटी चेक'।",
+ "pinned_comment": "तुम्हारे ग्रुप में समोसा कौन 'चेक' करता है? टैग करो 👇",
+ "cast": [
+  "bablu",
+  "guddu",
+  "bholu"
+ ],
+ "music": "sneaky",
+ "music_volume": 0.18,
+ "tail": 0.3,
+ "scenes": [
+  {
+   "set": "kitchen",
+   "table": "wood",
+   "beats": [
+    {
+     "who": "guddu",
+     "say": "एक समोसा, तीन दोस्त। तैंतीस प्रतिशत हर एक का।",
+     "emote": "idea",
+     "props": [
+      {
+       "name": "samosa",
+       "slot": "center"
+      }
+     ],
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "guddu_calc",
+       0.2,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "मेरा वाला बड़ा काटना। प्लान मेरा था।",
+     "emo": "smug"
+    },
+    {
+     "who": "bholu",
+     "say": "रुको! पहले चेक कर लूँ... गरम है या नहीं।",
+     "emo": "happy",
+     "emote": "heart"
+    },
+    {
+     "act": 1.1,
+     "shot": "wide",
+     "props": [
+      {
+       "name": "plate",
+       "slot": "center"
+      }
+     ],
+     "react": {
+      "bholu": "eat",
+      "bablu": "shock",
+      "guddu": "shock"
+     },
+     "fx": [
+      "shake"
+     ],
+     "text": "समोसा ???",
+     "music_cut": true,
+     "sfx": [
+      [
+       "bite",
+       0.0,
+       0.9
+      ],
+      [
+       "bite",
+       0.35,
+       0.9
+      ],
+      [
+       "record_scratch",
+       0.6,
+       0.7
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "रिपोर्ट?",
+     "emo": "angry",
+     "emote": "anger",
+     "music_cut": true
+    },
+    {
+     "who": "bholu",
+     "say": "क्वालिटी पास। क्वांटिटी... गायब।",
+     "emo": "happy",
+     "emote": "sparkle",
+     "music_cut": true,
+     "sfx": [
+      [
+       "punchline_pop",
+       2.4,
+       0.7
+      ]
+     ],
+     "pause": 0.35
+    },
+    {
+     "who": "bablu",
+     "say": "ठीक है। ऑनलाइन तीन और मँगाता हूँ।",
+     "emo": "sad",
+     "emote": "tears",
+     "props": [
+      {
+       "name": "phone",
+       "slot": "center"
+      }
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "डिलीवरी भी मैं ही चेक करूँगा!",
+     "emo": "happy",
+     "emote": "sparkle",
+     "fx": [
+      "zoom"
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "नहीं!!!",
+     "emo": "angry",
+     "shot": "wide",
+     "react": {
+      "guddu": "angry",
+      "bholu": "shock"
+     },
+     "fx": [
+      "shake"
+     ],
+     "sfx": [
+      [
+       "chappal_throw",
+       0.3,
+       0.7
+      ]
+     ],
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

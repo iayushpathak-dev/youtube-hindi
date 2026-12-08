@@ -1,0 +1,243 @@
+{
+ "id": "ep004_mummy_5_minute",
+ "day": 4,
+ "slot": "Sun 13 Dec, 7:00 PM IST",
+ "series": "घर वाले",
+ "title": "Mummy ke '5 minute' 😭⏰ | घर वाले",
+ "premise": "Bablu says he'll be out in 5 minutes; mummy keeps adding errands while his friends wait.",
+ "payoff": "When he finally arrives, Bholu has to leave because his mummy called.",
+ "hypothesis": "A universally shared family moment drives shares and comments.",
+ "hook_text": "मम्मी के 5 मिनट ⏰",
+ "description": "बबलू ने बोला 5 मिनट। मम्मी ने बोला... बस एक काम और।",
+ "pinned_comment": "मम्मी का सबसे लंबा '5 मिनट' कितने का था? 👇",
+ "cast": [
+  "bablu"
+ ],
+ "music": "chill_bounce",
+ "scenes": [
+  {
+   "set": "room",
+   "cast": [
+    "bablu"
+   ],
+   "beats": [
+    {
+     "who": "bablu",
+     "say": "बस पाँच मिनट में आ रहा हूँ!",
+     "emo": "happy",
+     "props": [
+      {
+       "name": "phone",
+       "slot": "center"
+      }
+     ],
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "bablu_sting",
+       0,
+       0.4
+      ]
+     ]
+    },
+    {
+     "who": "mummy",
+     "say": "बबलू! जाने से पहले दूध ले आना।",
+     "sfx": [
+      [
+       "door_knock",
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "card": "10 मिनट बाद...",
+     "act": 0.9,
+     "sfx": [
+      [
+       "whoosh",
+       0,
+       0.5
+      ],
+      [
+       "tick_tock",
+       0.1,
+       0.4
+      ]
+     ]
+    },
+    {
+     "who": "mummy",
+     "say": "और आते-आते धनिया भी।",
+     "react": {
+      "bablu": "sad"
+     }
+    },
+    {
+     "card": "40 मिनट बाद...",
+     "act": 0.9,
+     "sfx": [
+      [
+       "whoosh",
+       0,
+       0.5
+      ],
+      [
+       "tick_tock",
+       0.1,
+       0.4
+      ]
+     ]
+    },
+    {
+     "who": "mummy",
+     "say": "और प्रेस वाले से कपड़े भी ले आ।",
+     "react": {
+      "bablu": "angry"
+     },
+     "emote": {
+      "bablu": "anger"
+     }
+    },
+    {
+     "card": "2 घंटे बाद...",
+     "act": 0.9,
+     "sfx": [
+      [
+       "whoosh",
+       0,
+       0.5
+      ],
+      [
+       "tick_tock",
+       0.1,
+       0.4
+      ]
+     ]
+    },
+    {
+     "who": "mummy",
+     "say": "और नहा के जा। पूरा दिन धूल में घूमता है।",
+     "react": {
+      "bablu": "shock"
+     },
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "splash",
+       2.0,
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "cast": [
+    "guddu",
+    "bholu"
+   ],
+   "beats": [
+    {
+     "act": 1.0,
+     "shot": "wide",
+     "react": {
+      "bholu": "sad",
+      "guddu": "angry"
+     },
+     "emote": {
+      "bholu": "zzz",
+      "guddu": "anger"
+     },
+     "sfx": [
+      [
+       "crickets",
+       0,
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "cast": [
+    "bablu",
+    "guddu",
+    "bholu"
+   ],
+   "beats": [
+    {
+     "who": "bablu",
+     "say": "देखा? बोला था ना, पाँच मिनट।",
+     "emo": "smug",
+     "emote": "sparkle",
+     "fx": [
+      "whip"
+     ],
+     "sfx": [
+      [
+       "whoosh",
+       0,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "दो घंटे सत्रह मिनट।",
+     "emote": "anger",
+     "sfx": [
+      [
+       "guddu_calc",
+       0.2,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "हाँ तो... मम्मी वाले पाँच मिनट।",
+     "emo": "happy"
+    },
+    {
+     "who": "bholu",
+     "say": "चलो... अब मेरी मम्मी ने बुला लिया।",
+     "emo": "sad",
+     "props": [
+      {
+       "name": "phone",
+       "slot": "center"
+      }
+     ],
+     "react": {
+      "bablu": "shock",
+      "guddu": "shock"
+     },
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "phone_vibrate",
+       0,
+       0.6
+      ],
+      [
+       "sad_trombone",
+       2.4,
+       0.5
+      ]
+     ],
+     "pause": 0.5
+    }
+   ]
+  }
+ ]
+}

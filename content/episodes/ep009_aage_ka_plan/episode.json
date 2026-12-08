@@ -1,0 +1,144 @@
+{
+ "id": "ep009_aage_ka_plan",
+ "day": 9,
+ "slot": "Fri 18 Dec, 7:00 PM IST",
+ "series": "घर वाले",
+ "title": "Rishtedaar: 'Beta aage ka kya plan hai?' 😭 | घर वाले",
+ "premise": "Sharma aunty asks each friend about their future at a function.",
+ "payoff": "Bholu's future plan is the rasmalai on her plate.",
+ "hypothesis": "The most-asked rishtedaar question is instantly recognisable; three answers = rule of three.",
+ "hook_text": "आगे का क्या प्लान है? 😭",
+ "description": "हर फंक्शन का एक ही सवाल। तीन दोस्त, तीन जवाब।",
+ "pinned_comment": "रिश्तेदारों को तुम क्या जवाब देते हो? 👇",
+ "cast": [
+  "bablu",
+  "guddu",
+  "bholu"
+ ],
+ "music": "party_dhol",
+ "music_volume": 0.16,
+ "scenes": [
+  {
+   "set": "wedding",
+   "table": "steel",
+   "beats": [
+    {
+     "who": "aunty",
+     "say": "बेटा, आगे का क्या प्लान है?",
+     "shot": "wide",
+     "react_all": "sweat",
+     "emote": {
+      "bablu": "sweat",
+      "guddu": "sweat",
+      "bholu": "sweat"
+     },
+     "sfx": [
+      [
+       "tension_riser",
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "आंटी, एमबीए... फिर विदेश... फिर स्टार्टअप।",
+     "emote": "sparkle",
+     "sfx": [
+      [
+       "ding_up",
+       2.4,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "aunty",
+     "say": "शर्मा जी का बेटा तो अभी से कमा रहा है।",
+     "react": {
+      "guddu": "sad"
+     }
+    },
+    {
+     "who": "bablu",
+     "say": "मेरा प्लान आंटी... शर्मा जी के बेटे को नौकरी देना।",
+     "emo": "smug",
+     "emote": "sparkle",
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "bablu_sting",
+       0,
+       0.4
+      ]
+     ]
+    },
+    {
+     "who": "aunty",
+     "say": "अच्छा? और भोलू बेटा, तुम्हारा?",
+     "react": {
+      "bholu": "eat"
+     }
+    },
+    {
+     "who": "bholu",
+     "say": "मेरा प्लान... आपकी प्लेट वाली रसमलाई।",
+     "emo": "happy",
+     "emote": "heart",
+     "props": [
+      {
+       "name": "plate",
+       "slot": "center"
+      }
+     ],
+     "music_cut": true,
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "bite",
+       2.4,
+       0.8
+      ]
+     ]
+    },
+    {
+     "who": "aunty",
+     "say": "हाय राम!",
+     "shot": "wide",
+     "react": {
+      "bablu": "shock",
+      "guddu": "facepalm"
+     },
+     "fx": [
+      "shake"
+     ],
+     "sfx": [
+      [
+       "record_scratch",
+       0,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "आंटी, फ्यूचर अच्छा था। मीठा था।",
+     "emo": "eat",
+     "emote": "sparkle",
+     "sfx": [
+      [
+       "bholu_boing",
+       1.8,
+       0.6
+      ]
+     ],
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

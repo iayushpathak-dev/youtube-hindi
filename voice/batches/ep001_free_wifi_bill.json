@@ -1,0 +1,119 @@
+[
+ {
+  "lang": "hi",
+  "text": "भाई! यहाँ फ्री वाई-फाई है!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep001_free_wifi_bill/01_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "नीचे छोटे में लिखा है... शर्तें लागू।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep001_free_wifi_bill/02_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "शर्तें अमीरों के लिए हैं। भैया, पासवर्ड?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep001_free_wifi_bill/03_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "पासवर्ड बिल पे छप के आता है।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep001_free_wifi_bill/04_bhaiya.mp3",
+  "char": "gpt",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.3,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "भोलू, सबसे सस्ता कुछ मँगा।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep001_free_wifi_bill/05_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "एक समोसा।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep001_free_wifi_bill/06_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "एक सैंडविच।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep001_free_wifi_bill/07_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "दो कोल्ड कॉफ़ी।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep001_free_wifi_bill/08_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "और मेन्यू में जो भी बचा है।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep001_free_wifi_bill/09_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "वाई-फाई के लिए अठारह सौ चालीस रुपये।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep001_free_wifi_bill/10_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "कोई बात नहीं। पासवर्ड तो मिलेगा ना!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep001_free_wifi_bill/11_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "हाँ... वैसे वाई-फाई आज बंद है।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep001_free_wifi_bill/12_bhaiya.mp3",
+  "char": "gpt",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.3,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "कोई नहीं भैया... एक प्लेट और लगा दो।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep001_free_wifi_bill/13_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ }
+]

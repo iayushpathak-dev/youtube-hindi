@@ -39,5 +39,6 @@ Read this file before doing work in this repository. The user is building a Hind
 ## Current channel brand
 
 - The user said they made the channel **Mode Mittar**; use that exact display name in project materials unless they correct it. See CHANNEL_IDENTITY.md.
-- The core cast is three original recurring friends named **Bablu, Guddu, and Bholu**. Their personalities, roles, designs, and voice assignments are still open. Other characters may appear as guests, but the three friends remain the center of the channel.
+- The core cast is three original recurring friends named **Bablu, Guddu, and Bholu**. Personalities were locked as v1 on 2026-12-08 at the user's request ("khud bana le jo chahiye"): see `characters/README.md`.
+- Production now runs through `tools/mm.py` (episode.json → voice batch → render). Read `tools/README.md`, `strategy/30_DAY_PLAN.md` and `scripts/COMEDY_BIBLE.md` before writing or rendering an episode. Other characters may appear as guests, but the three friends remain the center of the channel.
 

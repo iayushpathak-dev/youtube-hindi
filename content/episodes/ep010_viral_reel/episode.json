@@ -1,0 +1,201 @@
+{
+ "id": "ep010_viral_reel",
+ "day": 10,
+ "slot": "Sat 19 Dec, 7:00 PM IST",
+ "series": "बबलू का मास्टरप्लान",
+ "title": "Bablu ki reel VIRAL… par galat wajah se 😂📱 | बबलू का मास्टरप्लान",
+ "premise": "Bablu shoots a slow-mo hair-flip reel and tells Bholu to just stand in the background.",
+ "payoff": "The reel goes viral — everyone loves the guy eating a samosa in the background.",
+ "hypothesis": "A creator-life joke our audience lives every day; ends on a Bholu 'fan club' running gag.",
+ "hook_text": "1 करोड़ व्यूज़ का प्लान",
+ "description": "बबलू की स्लो-मो रील वायरल हो गई। हीरो कोई और निकला।",
+ "pinned_comment": "तुम्हारी रील में बैकग्राउंड वाला 'भोलू' कौन है? 👇",
+ "cast": [
+  "bablu",
+  "guddu",
+  "bholu"
+ ],
+ "music": "chill_bounce",
+ "scenes": [
+  {
+   "set": "park",
+   "beats": [
+    {
+     "who": "bablu",
+     "say": "आज ऐसी रील बनाएँगे, पूरा इंडिया देखेगा!",
+     "emo": "happy",
+     "emote": "idea",
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "bablu_sting",
+       0,
+       0.45
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "कॉन्सेप्ट क्या है?",
+     "props": [
+      {
+       "name": "camera",
+       "slot": "center"
+      }
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "स्लो-मो में बाल झटकूँगा। भोलू पीछे खड़ा रहेगा।",
+     "emo": "smug",
+     "emote": "sparkle"
+    },
+    {
+     "who": "bablu",
+     "say": "और भोलू... कुछ मत करना।",
+     "emo": "point",
+     "react": {
+      "bholu": "happy"
+     }
+    },
+    {
+     "act": 1.6,
+     "shot": "wide",
+     "react": {
+      "bablu": "smug",
+      "bholu": "eat"
+     },
+     "fx": [
+      "slowzoom"
+     ],
+     "music_cut": true,
+     "props": [
+      {
+       "name": "samosa",
+       "slot": "right",
+       "size": 200
+      }
+     ],
+     "text": "स्लो-मो...",
+     "sfx": [
+      [
+       "whoosh",
+       0,
+       0.5
+      ],
+      [
+       "bite",
+       0.8,
+       0.9
+      ],
+      [
+       "camera_shutter",
+       1.3,
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "beats": [
+    {
+     "card": "अगले दिन...",
+     "act": 0.9,
+     "sfx": [
+      [
+       "whoosh",
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "रील वायरल हो गई। दस लाख व्यूज़!",
+     "props": [
+      {
+       "name": "phone",
+       "slot": "center"
+      }
+     ],
+     "emote": "exclaim",
+     "sfx": [
+      [
+       "ding_up",
+       0.8,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "बोला था ना! कमेंट्स पढ़!",
+     "emo": "happy",
+     "emote": "sparkle"
+    },
+    {
+     "who": "guddu",
+     "say": "पहला कमेंट... 'पीछे समोसे वाला भाई कौन है?'",
+     "music_cut": true,
+     "react": {
+      "bablu": "shock"
+     },
+     "sfx": [
+      [
+       "record_scratch",
+       2.6,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "दूसरा... 'आगे वाले को हटाओ।'",
+     "music_cut": true,
+     "react": {
+      "bablu": "sad"
+     },
+     "emote": {
+      "bablu": "tears"
+     },
+     "sfx": [
+      [
+       "sad_trombone",
+       1.6,
+       0.45
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "मेरा फैन क्लब बन गया!",
+     "emo": "happy",
+     "emote": "sparkle",
+     "fx": [
+      "zoom"
+     ],
+     "react": {
+      "bablu": "angry"
+     },
+     "sfx": [
+      [
+       "sparkle",
+       0.4,
+       0.6
+      ],
+      [
+       "bholu_boing",
+       1.4,
+       0.6
+      ]
+     ],
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}
