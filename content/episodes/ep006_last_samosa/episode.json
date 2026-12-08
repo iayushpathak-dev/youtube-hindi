@@ -12,7 +12,7 @@
  "premise": "Bablu and Guddu fight over who gets the potato middle of one samosa; they make Bholu the judge; the judge eats the evidence.",
  "payoff": "«केस खत्म। ना रहेगा समोसा, ना होगा झगड़ा।» → Guddu's catchphrase misfires → «अगली सुनवाई... जलेबी पे होगी।» → chappal.",
  "hypothesis": "v3: escalating argument + role-play twist (Bholu as judge) + tag line beats the v2 'he just ate it' joke.",
- "hook_text": "समोसे का मुकदमा ⚖️",
+ "hook_text": "समोसे का मुकदमा!",
  "description": "एक समोसा, दो दावेदार, और जज भोलू। फैसला सुनकर हँसी नहीं रुकेगी।",
  "pinned_comment": "तुम्हारे ग्रुप का 'जज भोलू' कौन है? टैग करो 👇",
  "music": "sneaky",
@@ -303,7 +303,7 @@
     },
     {
      "who": "guddu",
-     "say": "मन में।",
+     "say": "मन में बोला था।",
      "emo": "smug",
      "shot": "close:guddu",
      "sfx": [

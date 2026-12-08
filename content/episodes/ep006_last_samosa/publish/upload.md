@@ -2,7 +2,7 @@
 
 **Day / slot:** 6 · Tue 15 Dec, 7:00 PM IST
 **Series:** 10 सेकंड बकचोदी
-**Length:** 58.2s
+**Length:** 43.4s
 
 ## YouTube Short
 
