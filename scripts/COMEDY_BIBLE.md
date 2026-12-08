@@ -66,3 +66,13 @@ Short gags (10 सेकंड बकचोदी) collapse this to HOOK → TUR
 - [ ] Every line ≤12 words, Devanagari, read aloud once.
 - [ ] Nothing copied: no existing meme audio, scene, character or catchphrase.
 - [ ] Title, pinned comment and hook text written (in `episode.json`).
+
+
+## Silent beats and movement (added 2026-12-08, see learning/case_studies/2026-12-08-top-shorts-visual-study.md)
+- Every Short gets at least one **dialogue-free action beat** (`"act"` beat): sneak, prop slide, chappal throw, faint, door slam.
+- Show the viewer the "crime" while the other characters are busy (dramatic irony), then let the dialogue confess it.
+- On the peak, use a `freeze`/`speedlines` fx plus a 2–3 word text card.
+- End on a physical button after the last line.
+- Beat fields: `"move": {"bholu": "faint_left"}`, `"move_dur"`; prop `"path": {"to": [x, y], "dur", "arc", "spin", "delay", "vanish"}`;
+  `"fx": ["freeze", "spotlight", "speedlines"]` (`"spot": [x, y, r]`); emotes `halo`, `rain`, `stars`, `drool`; prop `sign` with `"label"`.
+- Behind a table, faint toward the centre of frame (a character on the right side uses `faint_left`).

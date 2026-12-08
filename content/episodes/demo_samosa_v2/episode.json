@@ -1,0 +1,337 @@
+{
+ "id": "demo_samosa_v2",
+ "day": "demo",
+ "slot": "demo",
+ "series": "10 सेकंड बकचोदी",
+ "title": "DEMO v2: samosa restaged with story + movement (old Codex voice takes)",
+ "premise": "Bablu and Guddu argue about how to split one samosa; while they argue it slides to Bholu.",
+ "payoff": "Bholu asks for a 5-star review; a chappal answers.",
+ "hypothesis": "Silent visual beats (sneak, freeze, chappal) add laughs that the dialogue alone did not.",
+ "hook_text": "1 समोसा, 3 दोस्त",
+ "description": "तीन दोस्त, एक समोसा, और भोलू का 'क्वालिटी चेक'।",
+ "pinned_comment": "तुम्हारे ग्रुप में समोसा कौन 'चेक' करता है? 👇",
+ "cast": [
+  "bablu",
+  "guddu",
+  "bholu"
+ ],
+ "music": "sneaky",
+ "music_volume": 0.18,
+ "tail": 0.5,
+ "scenes": [
+  {
+   "set": "kitchen",
+   "table": "wood",
+   "beats": [
+    {
+     "who": "bholu",
+     "say": "ये समोसा किसका है?",
+     "audio": "voice/takes/demo_samosa_reedit/01_bholu.mp3",
+     "emo": "happy",
+     "emote": "drool",
+     "move": {
+      "bholu": "lean_in"
+     },
+     "move_dur": 1.2,
+     "props": [
+      {
+       "name": "samosa",
+       "slot": "center",
+       "size": 300
+      }
+     ],
+     "fx": [
+      "spotlight"
+     ],
+     "spot": [
+      540,
+      1060,
+      300
+     ],
+     "sfx": [
+      [
+       "bholu_sting",
+       0.0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "तीनों का है। आराम से बाँटेंगे।",
+     "audio": "voice/takes/demo_samosa_reedit/02_bablu.mp3",
+     "emo": "point",
+     "props": [
+      {
+       "name": "sign",
+       "label": "मत छूना!",
+       "slot": "left",
+       "size": 260
+      }
+     ],
+     "sfx": [
+      [
+       "bablu_sting",
+       0.0,
+       0.45
+      ],
+      [
+       "pop",
+       0.9,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "बराबर मतलब पहले तौलेंगे।",
+     "audio": "voice/takes/demo_samosa_reedit/03_guddu.mp3",
+     "emote": "idea",
+     "sfx": [
+      [
+       "guddu_calc",
+       0.6,
+       0.6
+      ]
+     ]
+    },
+    {
+     "act": 2.2,
+     "shot": "wide",
+     "react": {
+      "bablu": "angry",
+      "guddu": "angry",
+      "bholu": "happy"
+     },
+     "emote": {
+      "bholu": "halo"
+     },
+     "text": "बहस जारी है...",
+     "text_size": 96,
+     "props": [
+      {
+       "name": "samosa",
+       "slot": "center",
+       "size": 220,
+       "x": 540,
+       "y": 1060,
+       "path": {
+        "to": [
+         870,
+         1000
+        ],
+        "dur": 0.5,
+        "delay": 0.9,
+        "vanish": true
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "tick_tock",
+       0.0,
+       0.5
+      ],
+      [
+       "whoosh_fast",
+       0.9,
+       0.7
+      ],
+      [
+       "bite",
+       1.6,
+       0.9
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "मैंने बस क्वालिटी चेक की है।",
+     "audio": "voice/takes/demo_samosa_reedit/04_bholu.mp3",
+     "emo": "eat",
+     "emote": "halo",
+     "clear_props": true,
+     "props": [
+      {
+       "name": "plate",
+       "slot": "center",
+       "size": 330
+      }
+     ],
+     "sfx": [
+      [
+       "sparkle",
+       0.2,
+       0.5
+      ]
+     ]
+    },
+    {
+     "act": 1.3,
+     "shot": "wide",
+     "react": {
+      "bablu": "shock",
+      "guddu": "shock",
+      "bholu": "eat"
+     },
+     "move": {
+      "bablu": "jump",
+      "guddu": "jump"
+     },
+     "fx": [
+      "speedlines",
+      "shake"
+     ],
+     "sfx": [
+      [
+       "record_scratch",
+       0.0,
+       0.7
+      ],
+      [
+       "shock_sting",
+       0.15,
+       0.6
+      ]
+     ],
+     "music_cut": true,
+     "text": "समोसा ???"
+    },
+    {
+     "who": "guddu",
+     "say": "समोसा कहाँ है?",
+     "audio": "voice/takes/demo_samosa_reedit/05_guddu.mp3",
+     "emo": "angry",
+     "emote": "anger",
+     "move": {
+      "guddu": "tremble"
+     },
+     "music_cut": true
+    },
+    {
+     "who": "bholu",
+     "say": "क्वालिटी पास। क्वांटिटी... गायब।",
+     "audio": "voice/takes/demo_samosa_reedit/06_bholu.mp3",
+     "emo": "happy",
+     "emote": "stars",
+     "music_cut": true,
+     "sfx": [
+      [
+       "punchline_pop",
+       2.6,
+       0.7
+      ]
+     ],
+     "pause": 0.35
+    },
+    {
+     "who": "bablu",
+     "say": "और हमारा हिस्सा?",
+     "audio": "voice/takes/demo_samosa_reedit/07_bablu.mp3",
+     "emo": "sad",
+     "emote": "rain",
+     "sfx": [
+      [
+       "sad_trombone",
+       1.0,
+       0.5
+      ]
+     ],
+     "shot": "wide",
+     "react": {
+      "guddu": "sad",
+      "bholu": "happy"
+     }
+    },
+    {
+     "who": "bholu",
+     "say": "समोसा तो गया... रिव्यू पाँच स्टार का देना!",
+     "audio": "voice/takes/demo_samosa_reedit/08_bholu.mp3",
+     "emo": "happy",
+     "emote": "sparkle",
+     "react": {
+      "guddu": "angry",
+      "bablu": "angry"
+     },
+     "sfx": [
+      [
+       "ding_up",
+       1.6,
+       0.5
+      ]
+     ],
+     "pause": 0.2
+    },
+    {
+     "act": 0.55,
+     "shot": "wide",
+     "react": {
+      "guddu": "angry",
+      "bholu": "happy"
+     },
+     "clear_props": true,
+     "props": [
+      {
+       "name": "chappal",
+       "slot": "top",
+       "size": 200,
+       "x": 560,
+       "y": 820,
+       "path": {
+        "to": [
+         880,
+         780
+        ],
+        "dur": 0.42,
+        "arc": 260,
+        "spin": 900,
+        "vanish": true
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "chappal_throw",
+       0.0,
+       0.8
+      ]
+     ]
+    },
+    {
+     "act": 1.7,
+     "shot": "wide",
+     "react": {
+      "guddu": "smug",
+      "bablu": "smug"
+     },
+     "move": {
+      "bholu": "faint_left"
+     },
+     "move_dur": 0.5,
+     "emote": {
+      "bholu": "stars"
+     },
+     "fx": [
+      "shake",
+      "flash"
+     ],
+     "text": "रिव्यू: 1 स्टार",
+     "text_size": 110,
+     "sfx": [
+      [
+       "bonk",
+       0.0,
+       1.0
+      ],
+      [
+       "slide_down",
+       0.25,
+       0.5
+      ]
+     ],
+     "music_cut": true
+    }
+   ]
+  }
+ ]
+}

@@ -291,6 +291,8 @@ class Renderer:
     def _scene_state(self):
         self.beat_layout = []
         self.beat_props = []
+        self.beat_hidden = []
+        hidden: set[str] = set()
         props: dict[str, dict] = {}
         last_amount = 0
         prev_scene = -1
@@ -298,7 +300,15 @@ class Renderer:
             scene = self.ep["scenes"][b.scene]
             if b.scene != prev_scene:
                 props = {}
+                hidden = set()
                 prev_scene = b.scene
+            for n_, mv in (b.data.get("move") or {}).items():
+                if mv.startswith("enter_"):
+                    hidden.discard(n_)
+            self.beat_hidden.append(set(hidden))
+            for n_, mv in (b.data.get("move") or {}).items():
+                if mv.startswith(("exit_", "run_")):
+                    hidden.add(n_)
             cast = scene.get("cast", self.cast_default)
             d = b.data
             speaker = b.who if b.who in cast else None
@@ -374,9 +384,55 @@ class Renderer:
             tint = "blue"
         elif emo == "sick":
             tint = "green"
+        flip_spin = False
+        move = (d.get("move") or {}).get(name)
+        if move:
+            dur = float(d.get("move_dur", 0.45))
+            u = min(1.0, max(0.0, lt / dur))
+            side = 1 if move.endswith("right") else -1
+            if move.startswith("enter_"):
+                x += side * 760 * (1 - ease(u))
+                y -= 40 * abs(math.sin(u * math.pi * 3)) * (1 - u)
+            elif move.startswith(("exit_", "run_")):
+                x += side * 1300 * u ** 1.6
+                angle = -side * 9
+                y -= 18 * abs(math.sin(lt * 18))
+            elif move.startswith("sneak_"):
+                x += side * 150 * u
+                y -= 10 * abs(math.sin(lt * 9))
+            elif move == "jump":
+                y -= 190 * math.sin(math.pi * u)
+                h *= 1 - 0.07 * math.exp(-max(0.0, lt - dur) * 12) * (lt > dur)
+            elif move.startswith("faint"):
+                fs = -1 if move.endswith("left") else 1
+                # behind a table the feet are hidden, so a big tilt would sink the body out of frame
+                tilt = 32 if self.ep["scenes"][b.scene].get("table") else 84
+                angle = -fs * int(tilt * ease(u) + 3 * math.sin(lt * 6) * (u >= 1))
+                x += fs * h * 0.12 * ease(u)
+                y += h * 0.05 * ease(u)
+                x = min(max(x, 140), W - 140)
+            elif move == "spin":
+                flip_spin = int(lt / 0.07) % 2 == 1 and lt < 0.7
+                y -= 30 * math.sin(min(1.0, lt / 0.7) * math.pi)
+            elif move.startswith("knock"):
+                ks = -1 if move.endswith("left") else 1
+                x += ks * 110 * math.exp(-lt * 4) * min(1.0, lt * 10)
+                angle = -ks * int(12 * math.exp(-lt * 3))
+            elif move == "shrink":
+                h *= 1 - 0.32 * ease(u)
+            elif move == "grow":
+                h *= 1 + 0.35 * ease(u)
+            elif move == "tremble":
+                x += 6 * math.sin(lt * 95)
+            elif move == "float":
+                y -= 60 * ease(u) + 12 * math.sin(lt * 4)
+            elif move == "lean_in":
+                x += (540 - x) * 0.3 * ease(u)
+                h *= 1 + 0.1 * ease(u)
         pose = POSE_FOR_EMO.get(emo, "base") if emo else "base"
         if pose not in char_art(name).poses():
             pose = "base"
+        self._flip_spin = flip_spin
         return x, y, h * sy, mouth, pose, angle, tint, emo
 
     def draw_characters(self, frame: Image.Image, i_beat: int, t: float) -> dict:
@@ -393,8 +449,12 @@ class Renderer:
             if name == "bhoot":
                 heads[name] = self.draw_bhoot(frame, place, i_beat, t)
                 continue
+            if name in self.beat_hidden[i_beat]:
+                continue
             x, y, h, mouth, pose, angle, tint, emo = self.char_state(name, place, i_beat, t)
-            flip = bool(self.ep["scenes"][b.scene].get("flip", {}).get(name, False))
+            flip = bool(self.ep["scenes"][b.scene].get("flip", {}).get(name, False)) ^ self._flip_spin
+            if angle and abs(angle) > 30:
+                angle = int(round(angle / 3) * 3)
             im = sprite(name, pose, mouth, int(h), tint, angle, flip)
             left = int(x - im.width / 2)
             top = int(y - im.height)
@@ -453,8 +513,24 @@ class Renderer:
                 cx, cy = p.get("x", 540), p.get("y", 400)
                 paste_center(frame, im, cx, cy + float_y, scale, -3)
             else:
-                im = art.prop_image(p["name"], size)
-                paste_center(frame, im, cx, cy + float_y, 0.4 + 0.6 * pop, p.get("angle", 0))
+                im = art.prop_image(p["name"], size, p.get("label", ""))
+                ang = p.get("angle", 0)
+                scale = 0.4 + 0.6 * pop
+                path = p.get("path")
+                if path:
+                    pdur = float(path.get("dur", 0.6))
+                    pu = min(1.0, max(0.0, (age - float(path.get("delay", 0))) / pdur))
+                    tx, ty = path["to"]
+                    e = pu if path.get("linear") else ease(pu)
+                    x0, y0 = cx, cy
+                    cx = x0 + (tx - x0) * e
+                    cy = y0 + (ty - y0) * e - float(path.get("arc", 0)) * math.sin(math.pi * pu)
+                    ang = ang + float(path.get("spin", 0)) * pu
+                    scale = 1.0
+                    if pu >= 1.0 and path.get("vanish"):
+                        continue
+                    float_y = 0
+                paste_center(frame, im, cx, cy + float_y, scale, ang)
 
     def draw_emotes(self, frame, i_beat, t, heads):
         b = self.beats[i_beat]
@@ -534,6 +610,17 @@ class Renderer:
             frame = frame.resize((W, H), Image.Resampling.BILINEAR, box=box)
         if flash:
             frame = Image.blend(frame, Image.new(frame.mode, frame.size, (255, 255, 255, 255)), flash)
+        if "freeze" in fx:
+            frame = ImageEnhance.Contrast(ImageEnhance.Color(frame).enhance(0.15)).enhance(1.15)
+        if "spotlight" in fx:
+            sxy = b.data.get("spot", [540, 900, 330])
+            mask = Image.new("L", (W, H), 200)
+            ImageDraw.Draw(mask).ellipse((sxy[0] - sxy[2], sxy[1] - sxy[2], sxy[0] + sxy[2], sxy[1] + sxy[2]), fill=0)
+            dark = Image.new("RGBA", (W, H), (0, 0, 10, 255))
+            dark.putalpha(mask.filter(ImageFilter.GaussianBlur(40)))
+            frame.alpha_composite(dark)
+        if "speedlines" in fx:
+            frame.alpha_composite(speedlines(int(t * 15), focus))
         return frame
 
     def frame(self, t: float) -> Image.Image:
@@ -642,6 +729,25 @@ class Renderer:
         write_srt(self.tl, pub / "subtitles.srt")
         write_publishing(self.tl, pub / "upload.md")
         return video
+
+
+@lru_cache(maxsize=32)
+def speedlines(seed: int, focus) -> Image.Image:
+    """Anime concentration lines aimed at the focus point (changes every 1/15 s)."""
+    rng = np.random.default_rng(seed)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    fx_, fy_ = int(focus[0]), int(focus[1])
+    for _ in range(70):
+        a = rng.uniform(0, 2 * math.pi)
+        r0 = rng.uniform(330, 520)
+        r1 = 1500
+        wdt = rng.uniform(0.006, 0.02)
+        p0 = (fx_ + math.cos(a) * r0, fy_ + math.sin(a) * r0)
+        p1 = (fx_ + math.cos(a - wdt) * r1, fy_ + math.sin(a - wdt) * r1)
+        p2 = (fx_ + math.cos(a + wdt) * r1, fy_ + math.sin(a + wdt) * r1)
+        d.polygon([p0, p1, p2], fill=(255, 255, 255, int(rng.uniform(120, 220))))
+    return im
 
 
 @lru_cache(maxsize=64)

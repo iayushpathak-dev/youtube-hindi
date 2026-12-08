@@ -478,10 +478,21 @@ PROPS = {
 }
 
 
+def prop_sign(label: str = "मत छूना!") -> Image.Image:
+    """A small handwritten table sign (folded card)."""
+    im, d = _canvas()
+    d.polygon([(40, 300), (360, 300), (330, 120), (70, 120)], fill=(255, 250, 230), outline=(120, 100, 70))
+    f = font(64 if len(label) < 10 else 48, "Bold")
+    d.text((200, 212), label, font=f, fill=(200, 40, 40), anchor="mm")
+    return im
+
+
 @lru_cache(maxsize=64)
-def prop_image(name: str, size: int) -> Image.Image:
+def prop_image(name: str, size: int, label: str = "") -> Image.Image:
     custom = ROOT / "props" / f"{name}.png"
-    if custom.exists():
+    if name == "sign":
+        im = prop_sign(label or "मत छूना!")
+    elif custom.exists():
         im = Image.open(custom).convert("RGBA")
     elif name in PROPS:
         im = PROPS[name]()
@@ -577,6 +588,34 @@ def draw_emote(canvas: Image.Image, kind: str, cx: float, cy: float, r: float, u
             x = cx + (i - 1) * r * 0.9
             y = cy - r * 1.3 - ((t * 160 + i * 50) % (r * 0.8))
             d.text((x, y), "₹", font=font(int(s * 0.8)), fill=(80, 220, 120), anchor="mm", stroke_width=4, stroke_fill=INK)
+    elif kind == "halo":
+        y = cy - r * 1.25 + 6 * math.sin(t * 4)
+        d.ellipse((cx - r * 0.75, y - r * 0.2, cx + r * 0.75, y + r * 0.2), outline=(255, 236, 120, 255), width=max(6, int(r * 0.12)))
+    elif kind == "rain":
+        y0 = cy - r * 1.9
+        for dx, rr in ((-0.6, 0.45), (0, 0.6), (0.6, 0.45)):
+            d.ellipse((cx + dx * r - rr * r, y0 - rr * r * 0.7, cx + dx * r + rr * r, y0 + rr * r * 0.7), fill=(110, 120, 140, 240))
+        for k in range(7):
+            x = cx - r * 0.9 + k * r * 0.3
+            yy = y0 + r * 0.4 + ((t * 600 + k * 37) % (r * 1.2))
+            d.line((x, yy, x - 6, yy + 22), fill=(140, 190, 255, 230), width=5)
+    elif kind == "stars":
+        n_on = min(5, int(u * 12) + 1)
+        for k in range(5):
+            x = cx + (k - 2) * r * 0.62
+            y = cy - r * 1.45
+            k2 = r * 0.28
+            pts = []
+            for j in range(10):
+                rad = k2 if j % 2 == 0 else k2 * 0.45
+                a = math.radians(-90 + j * 36)
+                pts.append((x + math.cos(a) * rad, y + math.sin(a) * rad))
+            d.polygon(pts, fill=(255, 214, 64, 255) if k < n_on else (90, 90, 110, 200), outline=INK)
+    elif kind == "drool":
+        x, y = cx + r * 0.15, cy + r * 0.55
+        ln = r * 0.5 * min(1.0, u * 3)
+        d.line((x, y, x, y + ln), fill=(190, 230, 255, 230), width=7)
+        d.ellipse((x - 7, y + ln - 7, x + 7, y + ln + 7), fill=(190, 230, 255, 230))
     elif kind == "cold":
         for i in range(5):
             a = t * 2 + i * 1.25
