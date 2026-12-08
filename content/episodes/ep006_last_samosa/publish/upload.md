@@ -2,22 +2,22 @@
 
 **Day / slot:** 6 · Tue 15 Dec, 7:00 PM IST
 **Series:** 10 सेकंड बकचोदी
-**Length:** 32.5s
+**Length:** 58.2s
 
 ## YouTube Short
 
-**Title:** 1 समोसा, 3 दोस्त 🥟 Quality pass, quantity gayab 😭
+**Title:** समोसे का मुकदमा ⚖️🥟 जज भोलू ने सबूत ही खा लिया 😭
 
 **Description:**
 
 ```
-तीन दोस्त, एक समोसा, और भोलू का 'क्वालिटी चेक'।
+एक समोसा, दो दावेदार, और जज भोलू। फैसला सुनकर हँसी नहीं रुकेगी।
 
 रोज़ नया सीन — subscribe करो 🔔
 #modemittar #hindicomedy #shorts
 ```
 
-**Pinned comment:** तुम्हारे ग्रुप में समोसा कौन 'चेक' करता है? टैग करो 👇
+**Pinned comment:** तुम्हारे ग्रुप का 'जज भोलू' कौन है? टैग करो 👇
 
 **Related video:** previous episode of the same series
 
@@ -26,9 +26,9 @@
 ## Instagram Reel
 
 ```
-1 समोसा, 3 दोस्त 🥟 Quality pass, quantity gayab 😭
+समोसे का मुकदमा ⚖️🥟 जज भोलू ने सबूत ही खा लिया 😭
 
-तीन दोस्त, एक समोसा, और भोलू का 'क्वालिटी चेक'।
+एक समोसा, दो दावेदार, और जज भोलू। फैसला सुनकर हँसी नहीं रुकेगी।
 
 #modemittar #hindicomedy #desicomedy #animation #reels
 ```

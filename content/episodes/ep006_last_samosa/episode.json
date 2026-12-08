@@ -3,158 +3,400 @@
  "day": 6,
  "slot": "Tue 15 Dec, 7:00 PM IST",
  "series": "10 सेकंड बकचोदी",
- "title": "1 समोसा, 3 दोस्त 🥟 Quality pass, quantity gayab 😭",
- "premise": "Guddu wants to split one samosa into exact thirds; Bholu 'checks if it's hot' and eats all of it.",
- "payoff": "«क्वालिटी पास। क्वांटिटी... गायब।» then Bholu volunteers to 'check' the delivery too.",
- "hypothesis": "v2 of Short 002: frame-1 conflict, visible eating gag, and a second escalation make the same joke land harder.",
- "hook_text": "1 समोसा, 3 दोस्त",
- "description": "तीन दोस्त, एक समोसा, और भोलू का 'क्वालिटी चेक'।",
- "pinned_comment": "तुम्हारे ग्रुप में समोसा कौन 'चेक' करता है? टैग करो 👇",
  "cast": [
   "bablu",
   "guddu",
   "bholu"
  ],
+ "title": "समोसे का मुकदमा ⚖️🥟 जज भोलू ने सबूत ही खा लिया 😭",
+ "premise": "Bablu and Guddu fight over who gets the potato middle of one samosa; they make Bholu the judge; the judge eats the evidence.",
+ "payoff": "«केस खत्म। ना रहेगा समोसा, ना होगा झगड़ा।» → Guddu's catchphrase misfires → «अगली सुनवाई... जलेबी पे होगी।» → chappal.",
+ "hypothesis": "v3: escalating argument + role-play twist (Bholu as judge) + tag line beats the v2 'he just ate it' joke.",
+ "hook_text": "समोसे का मुकदमा ⚖️",
+ "description": "एक समोसा, दो दावेदार, और जज भोलू। फैसला सुनकर हँसी नहीं रुकेगी।",
+ "pinned_comment": "तुम्हारे ग्रुप का 'जज भोलू' कौन है? टैग करो 👇",
  "music": "sneaky",
- "music_volume": 0.18,
- "tail": 0.3,
+ "music_volume": 0.17,
+ "tail": 0.5,
  "scenes": [
   {
    "set": "kitchen",
    "table": "wood",
    "beats": [
     {
-     "who": "guddu",
-     "say": "एक समोसा, तीन दोस्त। तैंतीस प्रतिशत हर एक का।",
-     "emote": "idea",
+     "who": "bablu",
+     "say": "आज इस समोसे का फैसला होगा!",
+     "emo": "angry",
      "props": [
       {
        "name": "samosa",
-       "slot": "center"
+       "slot": "center",
+       "size": 300
       }
      ],
      "fx": [
+      "spotlight",
       "zoom"
+     ],
+     "spot": [
+      540,
+      1060,
+      300
      ],
      "sfx": [
       [
+       "door_knock",
+       0.0,
+       0.9
+      ],
+      [
+       "dramatic_hit",
+       0.1,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "आसान है। तीन कोने, तीन लोग। एक-एक कोना।",
+     "emote": "idea",
+     "sfx": [
+      [
        "guddu_calc",
-       0.2,
+       0.3,
        0.6
       ]
      ]
     },
     {
      "who": "bablu",
-     "say": "मेरा वाला बड़ा काटना। प्लान मेरा था।",
-     "emo": "smug"
-    },
-    {
-     "who": "bholu",
-     "say": "रुको! पहले चेक कर लूँ... गरम है या नहीं।",
-     "emo": "happy",
-     "emote": "heart"
-    },
-    {
-     "act": 1.1,
-     "shot": "wide",
-     "props": [
-      {
-       "name": "plate",
-       "slot": "center"
-      }
-     ],
-     "react": {
-      "bholu": "eat",
-      "bablu": "shock",
-      "guddu": "shock"
-     },
-     "fx": [
-      "shake"
-     ],
-     "text": "समोसा ???",
-     "music_cut": true,
+     "say": "कोने में आलू नहीं होता भाई। बीच वाला मेरा। प्लान मेरा था!",
+     "emo": "smug",
+     "emote": "money",
      "sfx": [
       [
-       "bite",
-       0.0,
-       0.9
-      ],
-      [
-       "bite",
-       0.35,
-       0.9
-      ],
-      [
-       "record_scratch",
-       0.6,
-       0.7
+       "bablu_kaching",
+       0.4,
+       0.5
       ]
      ]
     },
     {
      "who": "guddu",
-     "say": "रिपोर्ट?",
+     "say": "पैसे मेरे थे! अठारह रुपये। लिख के रखे हैं!",
      "emo": "angry",
      "emote": "anger",
+     "move": {
+      "guddu": "tremble"
+     },
+     "sfx": [
+      [
+       "printer",
+       0.4,
+       0.5
+      ]
+     ]
+    },
+    {
+     "act": 1.8,
+     "shot": "wide",
+     "react": {
+      "bablu": "angry",
+      "guddu": "angry",
+      "bholu": "confused"
+     },
+     "emote": {
+      "bholu": "sweat"
+     },
+     "fx": [
+      "speedlines",
+      "shake"
+     ],
+     "text": "बहस: लेवल 100",
+     "text_size": 100,
+     "sfx": [
+      [
+       "anger_pulse",
+       0.0,
+       0.6
+      ],
+      [
+       "tick_tock",
+       0.6,
+       0.4
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "भोलू! तू जज बन। फैसला तू करेगा।",
+     "emo": "point",
+     "react": {
+      "bholu": "shock"
+     }
+    },
+    {
+     "who": "bholu",
+     "say": "ठीक है। सबूत पेश किया जाए।",
+     "emo": "smug",
+     "emote": "sparkle",
+     "props": [
+      {
+       "name": "sign",
+       "label": "जज भोलू",
+       "slot": "right",
+       "size": 260
+      }
+     ],
+     "sfx": [
+      [
+       "door_knock",
+       1.2,
+       0.9
+      ]
+     ]
+    },
+    {
+     "act": 2.0,
+     "shot": "wide",
+     "react": {
+      "bablu": "happy",
+      "guddu": "happy",
+      "bholu": "eat"
+     },
+     "emote": {
+      "bholu": "drool"
+     },
+     "text": "सबूत की जाँच...",
+     "text_size": 96,
+     "props": [
+      {
+       "name": "samosa",
+       "slot": "center",
+       "size": 220,
+       "x": 540,
+       "y": 1060,
+       "path": {
+        "to": [
+         870,
+         960
+        ],
+        "dur": 0.4,
+        "delay": 0.5,
+        "vanish": true
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "whoosh_fast",
+       0.5,
+       0.7
+      ],
+      [
+       "bite",
+       1.0,
+       0.9
+      ],
+      [
+       "bite",
+       1.35,
+       0.9
+      ],
+      [
+       "bite",
+       1.65,
+       1.0
+      ]
+     ]
+    },
+    {
+     "act": 1.0,
+     "shot": "wide",
+     "react": {
+      "bablu": "shock",
+      "guddu": "shock",
+      "bholu": "eat"
+     },
+     "move": {
+      "bablu": "jump",
+      "guddu": "jump"
+     },
+     "clear_props": true,
+     "props": [
+      {
+       "name": "plate",
+       "slot": "center",
+       "size": 330
+      }
+     ],
+     "fx": [
+      "freeze",
+      "speedlines"
+     ],
+     "text": "सबूत ???",
+     "sfx": [
+      [
+       "record_scratch",
+       0.0,
+       0.8
+      ]
+     ],
+     "music_cut": true
+    },
+    {
+     "who": "guddu",
+     "say": "ये क्या किया?!",
+     "emo": "shock",
      "music_cut": true
     },
     {
      "who": "bholu",
-     "say": "क्वालिटी पास। क्वांटिटी... गायब।",
+     "say": "केस खत्म। ना रहेगा समोसा, ना होगा झगड़ा।",
      "emo": "happy",
-     "emote": "sparkle",
+     "emote": "halo",
      "music_cut": true,
      "sfx": [
       [
-       "punchline_pop",
+       "door_knock",
        2.4,
-       0.7
-      ]
-     ],
-     "pause": 0.35
-    },
-    {
-     "who": "bablu",
-     "say": "ठीक है। ऑनलाइन तीन और मँगाता हूँ।",
-     "emo": "sad",
-     "emote": "tears",
-     "props": [
-      {
-       "name": "phone",
-       "slot": "center"
-      }
-     ]
-    },
-    {
-     "who": "bholu",
-     "say": "डिलीवरी भी मैं ही चेक करूँगा!",
-     "emo": "happy",
-     "emote": "sparkle",
-     "fx": [
-      "zoom"
-     ]
-    },
-    {
-     "who": "bablu",
-     "say": "नहीं!!!",
-     "emo": "angry",
-     "shot": "wide",
-     "react": {
-      "guddu": "angry",
-      "bholu": "shock"
-     },
-     "fx": [
-      "shake"
-     ],
-     "sfx": [
+       0.9
+      ],
       [
-       "chappal_throw",
-       0.3,
+       "punchline_pop",
+       2.6,
        0.7
       ]
      ],
      "pause": 0.4
+    },
+    {
+     "who": "bablu",
+     "say": "...बात तो सही है।",
+     "emo": "confused",
+     "react": {
+      "guddu": "angry"
+     },
+     "emote": "question",
+     "sfx": [
+      [
+       "crickets",
+       0.0,
+       0.5
+      ]
+     ],
+     "pause": 0.3
+    },
+    {
+     "who": "guddu",
+     "say": "मैंने पहले ही बोला था! इसको जज मत बनाओ!",
+     "emo": "angry",
+     "react": {
+      "bablu": "confused"
+     }
+    },
+    {
+     "who": "bablu",
+     "say": "तूने कब बोला?",
+     "emo": "confused",
+     "shot": "two:bablu,guddu"
+    },
+    {
+     "who": "guddu",
+     "say": "मन में।",
+     "emo": "smug",
+     "shot": "close:guddu",
+     "sfx": [
+      [
+       "ding",
+       0.5,
+       0.5
+      ]
+     ],
+     "pause": 0.3
+    },
+    {
+     "who": "bholu",
+     "say": "अगली सुनवाई... जलेबी पे होगी।",
+     "emo": "happy",
+     "emote": "stars",
+     "sfx": [
+      [
+       "ding_up",
+       1.2,
+       0.5
+      ]
+     ]
+    },
+    {
+     "act": 0.55,
+     "shot": "wide",
+     "react": {
+      "guddu": "angry",
+      "bablu": "angry",
+      "bholu": "happy"
+     },
+     "clear_props": true,
+     "props": [
+      {
+       "name": "chappal",
+       "slot": "top",
+       "size": 200,
+       "x": 560,
+       "y": 820,
+       "path": {
+        "to": [
+         880,
+         780
+        ],
+        "dur": 0.42,
+        "arc": 260,
+        "spin": 900,
+        "vanish": true
+       }
+      }
+     ],
+     "sfx": [
+      [
+       "chappal_throw",
+       0.0,
+       0.8
+      ]
+     ]
+    },
+    {
+     "act": 1.7,
+     "shot": "wide",
+     "react": {
+      "guddu": "smug",
+      "bablu": "smug"
+     },
+     "move": {
+      "bholu": "faint_left"
+     },
+     "move_dur": 0.5,
+     "emote": {
+      "bholu": "stars"
+     },
+     "fx": [
+      "shake",
+      "flash"
+     ],
+     "text": "अदालत बर्खास्त!",
+     "text_size": 104,
+     "sfx": [
+      [
+       "bonk",
+       0.0,
+       1.0
+      ],
+      [
+       "slide_down",
+       0.25,
+       0.5
+      ]
+     ],
+     "music_cut": true
     }
    ]
   }

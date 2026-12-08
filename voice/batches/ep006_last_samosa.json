@@ -1,17 +1,8 @@
 [
  {
   "lang": "hi",
-  "text": "एक समोसा, तीन दोस्त। तैंतीस प्रतिशत हर एक का।",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/01_guddu.mp3",
-  "char": "guddu",
-  "exaggeration": 0.34,
-  "cfg_weight": 0.32,
-  "speed": 0.95
- },
- {
-  "lang": "hi",
-  "text": "मेरा वाला बड़ा काटना। प्लान मेरा था।",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/02_bablu.mp3",
+  "text": "आज इस समोसे का फैसला होगा!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/01_bablu.mp3",
   "char": "bablu",
   "exaggeration": 0.5,
   "cfg_weight": 0.35,
@@ -19,16 +10,25 @@
  },
  {
   "lang": "hi",
-  "text": "रुको! पहले चेक कर लूँ... गरम है या नहीं।",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/03_bholu.mp3",
-  "char": "bholu",
-  "exaggeration": 0.44,
+  "text": "आसान है। तीन कोने, तीन लोग। एक-एक कोना।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/02_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
   "cfg_weight": 0.32,
   "speed": 0.95
  },
  {
   "lang": "hi",
-  "text": "रिपोर्ट?",
+  "text": "कोने में आलू नहीं होता भाई। बीच वाला मेरा। प्लान मेरा था!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/03_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "पैसे मेरे थे! अठारह रुपये। लिख के रखे हैं!",
   "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/04_guddu.mp3",
   "char": "guddu",
   "exaggeration": 0.34,
@@ -37,17 +37,8 @@
  },
  {
   "lang": "hi",
-  "text": "क्वालिटी पास। क्वांटिटी... गायब।",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/05_bholu.mp3",
-  "char": "bholu",
-  "exaggeration": 0.44,
-  "cfg_weight": 0.32,
-  "speed": 0.95
- },
- {
-  "lang": "hi",
-  "text": "ठीक है। ऑनलाइन तीन और मँगाता हूँ।",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/06_bablu.mp3",
+  "text": "भोलू! तू जज बन। फैसला तू करेगा।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/05_bablu.mp3",
   "char": "bablu",
   "exaggeration": 0.5,
   "cfg_weight": 0.35,
@@ -55,8 +46,8 @@
  },
  {
   "lang": "hi",
-  "text": "डिलीवरी भी मैं ही चेक करूँगा!",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/07_bholu.mp3",
+  "text": "ठीक है। सबूत पेश किया जाए।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/06_bholu.mp3",
   "char": "bholu",
   "exaggeration": 0.44,
   "cfg_weight": 0.32,
@@ -64,11 +55,65 @@
  },
  {
   "lang": "hi",
-  "text": "नहीं!!!",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/08_bablu.mp3",
+  "text": "ये क्या किया?!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/07_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "केस खत्म। ना रहेगा समोसा, ना होगा झगड़ा।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/08_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "...बात तो सही है।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/09_bablu.mp3",
   "char": "bablu",
   "exaggeration": 0.5,
   "cfg_weight": 0.35,
   "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "मैंने पहले ही बोला था! इसको जज मत बनाओ!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/10_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "तूने कब बोला?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/11_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "मन में।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/12_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "अगली सुनवाई... जलेबी पे होगी।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep006_last_samosa/13_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
  }
 ]
