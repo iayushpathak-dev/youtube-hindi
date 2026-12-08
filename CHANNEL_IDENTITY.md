@@ -1,8 +1,16 @@
-# Channel identity: Bhasadpur
+# Channel identity: Mode Mittar
 
-**Recommended channel name:** **Bhasadpur**  
-**Tagline:** *Har din naya scene, har banda thoda hero.*  
-**Status:** Working name chosen from the niche research. YouTube handle availability has not been checked; confirm it during channel setup.
+**Selected channel name:** **Mode Mittar**  
+**Tagline:** Teen yaar. Roz naya scene.  
+**Status:** The user said they made the channel as **Mode Mittar**.
+
+## Visual identity
+
+- **Brand line:** Teen yaar. Roz naya scene.
+- **Palette:** midnight navy `#0E1436`, warm orange `#FF8B25`, bright teal `#24C8C1`, warm white `#FFF7E8`.
+- **Visual style:** polished stylized 3D CGI; keep the trio's colors, hair, outfits, and recognizable silhouettes consistent.
+- **Channel art and copy:** [Branding folder](branding/ABOUT_AND_DESCRIPTIONS.md).
+- **Upload-ready profile, banner, and watermark files:** see the same guide.
 
 ## Research conclusion
 
@@ -16,19 +24,19 @@ The useful shared craft pattern is:
 4. A quick escalation and a clear final reversal or punchline.
 5. Recurring characters that make viewers want another episode.
 
-## Why Bhasadpur
+## Channel premise
 
-Make the channel feel like an original animated neighborhood with a recurring cast. Ordinary situations become ridiculous because of the characters' personalities. This gives the series a recognizable home and lets the jokes work without references to existing anime franchises. The title is short, Hindi-flavoured, flexible across Shorts and longer videos, and does not lock the channel to one anime, one meme, or one character.
+The channel follows three original, recurring friends. Their personalities clash and turn everyday situations into ridiculous comedy. Other characters can show up as guests, while the trio stays at the center of the stories. The channel can use this premise for Shorts and longer videos without being tied to one anime franchise, meme, or character.
 
 ## Creative promise
 
-**Bhasadpur turns everyday Hindi-speaking life into over-the-top animated comedy, using original characters, original scripts, recorded or permitted voices, and manually assembled animation.**
+The channel turns everyday Hindi-speaking life into over-the-top animated comedy through three recurring original friends, original scripts, recorded or permitted voices, and manually assembled animation.
 
 No copied anime characters, footage, dialogue, soundtrack, or another creator's joke sequence. No AI-generated video. Use high-level lessons from reference videos only: hook clarity, character contrast, pacing, escalation, and payoff.
 
 ## First repeatable formats to test
 
-- **Bhasadpur ka normal din:** one everyday problem becomes an overblown quest.
+- **A normal day with the trio:** one everyday problem becomes an overblown quest.
 - **Hero vs. practical dost:** the hero invents a dramatic solution; the friend exposes the obvious one.
 - **Mohalle ka challenge:** a simple local challenge escalates through original character flaws.
 

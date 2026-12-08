@@ -1,0 +1,23 @@
+.venv*/
+__pycache__/
+hf_cache/
+*.mp4
+*.mov
+*.wav
+*.f32
+*.tmp.*
+out/
+# Voice samples and generated audition takes stay local unless explicitly approved for publication.
+voice/reference_samples/
+voice/auditions/
+
+# Keep the first intro Short export in the project.
+!content/shorts/short_002_character_intro/mode_mittar_intro_v1.mp4
+!content/shorts/short_002_character_intro/mode_mittar_intro_v2_text_sfx_draft.mp4
+!content/shorts/short_002_character_intro/mode_mittar_intro_v3_voice_review.mp4
+
+# Reusable original sound IDs belong to the project; voice references and takes stay private.
+!audio/sound_ids/
+!audio/sound_ids/v1/
+!audio/sound_ids/v1/*.wav
+

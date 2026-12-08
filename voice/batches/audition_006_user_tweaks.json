@@ -1,0 +1,25 @@
+[
+  {
+    "char": "gpt",
+    "lang": "hi",
+    "text": "अरे यार, मैंने तो बस एक छोटा-सा प्लान बनाया था!",
+    "speed": 1.15,
+    "out": "voice/auditions/2026-12-08/candidate_gpt_hi_faster.mp3"
+  },
+  {
+    "char": "claude",
+    "lang": "hi",
+    "text": "अरे यार, मैंने तो बस एक छोटा-सा प्लान बनाया था!",
+    "speed": 1.12,
+    "out": "voice/auditions/2026-12-08/candidate_claude_hi_faster.mp3"
+  },
+  {
+    "char": "gemini",
+    "lang": "hi",
+    "text": "अरे यार... मैंने तो बस छोटा-सा प्लान ही बनाया था!",
+    "temperature": 0.72,
+    "repetition_penalty": 1.8,
+    "speed": 1.08,
+    "out": "voice/auditions/2026-12-08/candidate_gemini_hi_polished.mp3"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "char": "guddu",
+    "lang": "hi",
+    "text": "अरे भाई, मैं तो बस पाँच मिनट के लिए आँख बंद करके लेटा था। अब सब बोल रहे हैं, उठ जा, सुबह हो गई!",
+    "out": "voice/auditions/2026-12-08/candidate_guddu_clone_demo.mp3"
+  },
+  {
+    "char": "bholu",
+    "lang": "hi",
+    "text": "मैंने पढ़ाई का पूरा प्लान बना लिया है। अब बस पढ़ाई शुरू करनी बाकी है... कल से पक्का!",
+    "out": "voice/auditions/2026-12-08/candidate_bholu_clone_demo.mp3"
+  }
+]

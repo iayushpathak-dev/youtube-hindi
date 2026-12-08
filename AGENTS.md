@@ -9,7 +9,8 @@ Read this file before doing work in this repository. The user is building a Hind
 - No AI-generated video. Create and edit the animation from original drawings/character assets and manually arranged frames, poses, camera moves, and sound.
 - Static character artwork may be created for this project; any image generation must produce a distinctive original design and must not imitate a named franchise or artist. Keep the original source files in `characters/`.
 - Prefer free desktop tools and assets made by us. For any third-party audio/asset that is intentionally used, store its source URL, license, attribution text, and date checked in `content/assets/credits.md` before use.
-- Never clone or imitate a real person's voice without their permission. Start with an original recorded voice; a permitted synthetic voice can be considered as a separate option.
+- Never clone or imitate a real person's voice without their permission. Start with an original recorded voice; a permitted synthetic voice can be considered as a separate option. The user has confirmed the supplied `papa`, `gpt`, `claude`, and `gemini` reference WAVs are their own or cleared for cloning; use them only for this project and do not present them as final character assignments until reviewed.
+- For Chatterbox Hindi generation, provide Devanagari text. The first Roman-Hindi audition sounded unnatural to the user; use the Devanagari batch as the current comparison and do not assign voices until the user reviews it.
 
 ## Channel and production decisions
 
@@ -22,6 +23,7 @@ Read this file before doing work in this repository. The user is building a Hind
 
 ## Memory and source of truth
 
+- Use PROJECT_INDEX.md as the repository hub. Keep all channel-related work, source files, research, voice materials, drafts, and exports under this repository's matching folders. When a project decision or file location changes, update the owning file plus relevant indexes/READMEs; avoid creating a second working copy elsewhere under D:\practise.
 - Read `learning/reports/hindi-anime-comedy-growth.md` for the channel growth research and its limits.
 - Read `learning/free-tools-and-production-workflow.md` for the no-AI-video tool chain and voice notes.
 - Store new evidence and links under `learning/research_notes/` or `learning/case_studies/` and summarize useful decisions here only after sources have been checked.
@@ -36,6 +38,6 @@ Read this file before doing work in this repository. The user is building a Hind
 
 ## Current channel brand
 
-- The working name chosen from the research is **Bhasadpur**; see CHANNEL_IDENTITY.md. It is not confirmed as a YouTube handle until setup checks availability.
-- The core concept is an original animated neighbourhood where everyday Hindi-speaking situations become over-the-top comedy through recurring characters.
+- The user said they made the channel **Mode Mittar**; use that exact display name in project materials unless they correct it. See CHANNEL_IDENTITY.md.
+- The core cast is three original recurring friends named **Bablu, Guddu, and Bholu**. Their personalities, roles, designs, and voice assignments are still open. Other characters may appear as guests, but the three friends remain the center of the channel.
 

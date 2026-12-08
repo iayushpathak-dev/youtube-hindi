@@ -1,0 +1,7 @@
+[
+  {"char":"papa","lang":"hi","text":"Arre, maine toh bas ek chhota sa plan banaya tha!","out":"voice/auditions/2026-12-08/candidate_papa_hi.mp3"},
+  {"char":"gpt","lang":"hi","text":"Arre, maine toh bas ek chhota sa plan banaya tha!","out":"voice/auditions/2026-12-08/candidate_gpt_hi.mp3"},
+  {"char":"claude","lang":"hi","text":"Arre, maine toh bas ek chhota sa plan banaya tha!","out":"voice/auditions/2026-12-08/candidate_claude_hi.mp3"},
+  {"char":"gemini","lang":"hi","text":"Arre, maine toh bas ek chhota sa plan banaya tha!","out":"voice/auditions/2026-12-08/candidate_gemini_hi.mp3"},
+  {"char":"gemini_in_alt","lang":"hi","text":"Arre, maine toh bas ek chhota sa plan banaya tha!","out":"voice/auditions/2026-12-08/candidate_gemini_alt_hi.mp3"}
+]

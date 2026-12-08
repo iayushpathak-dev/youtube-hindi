@@ -1,0 +1,7 @@
+[
+  {"char":"papa","lang":"hi","text":"अरे यार, मैंने तो बस छोटा-सा प्लान बनाया था!","exaggeration":0.35,"temperature":0.62,"speed":1.08,"out":"voice/auditions/2026-12-08/candidate_papa_hi_natural_fast.mp3"},
+  {"char":"gpt","lang":"hi","text":"अरे यार, मैंने तो बस छोटा-सा प्लान बनाया था!","exaggeration":0.35,"temperature":0.62,"speed":1.08,"out":"voice/auditions/2026-12-08/candidate_gpt_hi_natural_fast.mp3"},
+  {"char":"claude","lang":"hi","text":"अरे यार, मैंने तो बस छोटा-सा प्लान बनाया था!","exaggeration":0.35,"temperature":0.62,"speed":1.08,"out":"voice/auditions/2026-12-08/candidate_claude_hi_natural_fast.mp3"},
+  {"char":"gemini","lang":"hi","text":"अरे यार, मैंने तो बस छोटा-सा प्लान बनाया था!","exaggeration":0.35,"temperature":0.62,"speed":1.08,"out":"voice/auditions/2026-12-08/candidate_gemini_hi_natural_fast.mp3"},
+  {"char":"gemini_in_alt","lang":"hi","text":"अरे यार, मैंने तो बस छोटा-सा प्लान बनाया था!","exaggeration":0.35,"temperature":0.62,"speed":1.08,"out":"voice/auditions/2026-12-08/candidate_gemini_alt_hi_natural_fast.mp3"}
+]
