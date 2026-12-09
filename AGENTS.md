@@ -44,3 +44,4 @@ Read this file before doing work in this repository. The user is building a Hind
 
 
 - Monetization deadline and long-form plan: `strategy/MONETIZATION_FEB.md` (YPP thresholds double on 1 Feb 2027). New episode batches go through the two agents in `.claude/agents/` via `/next-episodes`.
+- **Before any episode, read `learning/LEARNINGS.md`; after any feedback, numbers or research, add to it.** The creator asked that every day's content be built from what was learned.
