@@ -131,7 +131,7 @@ Full scripts exist for the first ten (`content/episodes/`). The rest are premise
 
 | Day | Date | Series | Episode (working title) | Status |
 |---:|---|---|---|---|
-| 1 | Thu 10 Dec | बिल फाड़ | Free Wi-Fi ka bill ₹1,840 | script ✅ |
+| 1 | Thu 10 Dec | बिल फाड़ | Free Wi-Fi ka password ₹1,880 ka (v2) | script ✅ |
 | 2 | Fri 11 Dec | 10 सेकंड | Uppercase ka chakkar (giant B) | script ✅ |
 | 3 | Sat 12 Dec | भूत बंगला | ₹500 ka haunted PG | script ✅ |
 | 4 | Sun 13 Dec | घर वाले | Mummy ka "bas 5 minute" | script ✅ |
