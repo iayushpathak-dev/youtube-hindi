@@ -627,8 +627,11 @@ def draw_emote(canvas: Image.Image, kind: str, cx: float, cy: float, r: float, u
 
 
 # ---------------------------------------------------------------- bhoot
-def draw_bhoot(height: int, mouth: float, t: float, mood: str = "neutral") -> Image.Image:
-    """Original white-sheet ghost. mouth 0..1 drives the lip-sync."""
+def draw_bhoot(height: int, mouth: float, t: float, mood: str = "neutral", style: str = "classic") -> Image.Image:
+    """Original white-sheet ghost. mouth 0..1 drives the lip-sync.
+
+    style "bhootu": the recurring haveli ghost Bhootu (handlebar moustache, little orange pagdi);
+    mood "spicy" turns him red with steam puffs."""
     w = int(height * 0.72)
     im = Image.new("RGBA", (w, height), (0, 0, 0, 0))
     d = ImageDraw.Draw(im, "RGBA")
@@ -639,8 +642,13 @@ def draw_bhoot(height: int, mouth: float, t: float, mood: str = "neutral") -> Im
         x = w * 0.06 + (w * 0.88) * i / (n * 8)
         y = body_bottom + height * 0.05 * math.sin(i / 8 * 2 * math.pi + t * 5)
         pts.append((x, y))
-    d.polygon([(w * 0.06, height * 0.35)] + pts + [(w * 0.94, height * 0.35)], fill=(245, 247, 255, 235))
-    d.ellipse((w * 0.06, height * 0.02, w * 0.94, height * 0.7), fill=(245, 247, 255, 235))
+    body = (245, 247, 255, 235)
+    if style == "bhootu":
+        body = (236, 232, 255, 238)
+    if mood == "spicy":
+        body = (255, 120, 100, 240)
+    d.polygon([(w * 0.06, height * 0.35)] + pts + [(w * 0.94, height * 0.35)], fill=body)
+    d.ellipse((w * 0.06, height * 0.02, w * 0.94, height * 0.7), fill=body)
     ey = height * 0.3
     eye_h = height * (0.11 if mood != "shock" else 0.15)
     for ex in (w * 0.36, w * 0.64):
@@ -655,6 +663,25 @@ def draw_bhoot(height: int, mouth: float, t: float, mood: str = "neutral") -> Im
     mh = height * (0.02 + 0.09 * mouth)
     my = height * 0.46
     d.ellipse((w * 0.5 - w * 0.07, my - mh / 2, w * 0.5 + w * 0.07, my + mh / 2), fill=(40, 20, 40))
+    if style == "bhootu":
+        # handlebar moustache: two curled lobes over the mouth
+        mt = my - height * 0.045
+        for sgn in (-1, 1):
+            cx = w * 0.5 + sgn * w * 0.12
+            d.ellipse((cx - w * 0.13, mt - height * 0.03, cx + w * 0.13, mt + height * 0.035), fill=INK)
+            tip = w * 0.5 + sgn * w * 0.27
+            d.ellipse((tip - w * 0.05, mt - height * 0.075, tip + w * 0.05, mt - height * 0.005), outline=INK, width=max(6, int(w * 0.03)))
+        # small orange pagdi on top
+        d.ellipse((w * 0.3, -height * 0.01, w * 0.7, height * 0.11), fill=(255, 139, 37, 255))
+        d.ellipse((w * 0.46, height * 0.0, w * 0.54, height * 0.06), fill=(36, 200, 193, 255))
+    if mood == "spicy":
+        for sgn in (-1, 1):
+            for k in range(3):
+                ph = (t * 3 + k / 3) % 1
+                sx = w * 0.5 + sgn * w * (0.4 + 0.08 * ph)
+                sy = height * (0.25 - 0.22 * ph)
+                r = w * (0.04 + 0.05 * ph)
+                d.ellipse((sx - r, sy - r, sx + r, sy + r), fill=(230, 230, 230, int(200 * (1 - ph))))
     shadow = Image.new("RGBA", im.size, (0, 0, 0, 0))
     shadow.paste((150, 180, 255, 110), (0, 0), im.getchannel("A"))
     out = Image.new("RGBA", im.size, (0, 0, 0, 0))

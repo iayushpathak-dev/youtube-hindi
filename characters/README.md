@@ -60,7 +60,7 @@ Guests are drawn simply or kept off-screen. Their lines are short so one voice r
 |---|---|---|
 | **मम्मी** (Bablu's mummy) | Off-screen voice + a flying chappal prop | The final boss. Her "5 minute" is 2 hours. |
 | **पापा** | Off-screen voice / newspaper prop | The TV-remote owner; one-word answers. |
-| **भूतनाथ** (the bhoot) | Procedural white-sheet ghost with big eyes (drawn by the renderer) | A tired, polite ghost who keeps losing to desi logic. Series star of भूत बंगला. |
+| **भूतू (Bhootu)** — the bhoot, added 2026-12-09 | Procedural lavender ghost with big eyes, a black handlebar moustache and a small orange pagdi (`art.draw_bhoot`, style `bhootu`); mood `spicy` turns him red with steam | A 150-year-old haveli ghost who thinks he is terrifying and loses every time to desi logic, mirchi and Bablu's pricing. Filmy, dramatic, secretly a mummy's boy («मम्मी, यहाँ इंसान डरावने हैं»). Catchphrase: «वूऊऊ... मैं भूतू!». Series star of भूत बंगला. |
 | **शर्मा आंटी** | Off-screen voice | The rishtedaar who asks «आगे का क्या प्लान है?» |
 | **काउंटर वाला भैया** | Off-screen voice + bill printer prop | Delivers every बिल फाड़ total. |
 

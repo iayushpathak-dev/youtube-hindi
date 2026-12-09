@@ -1,0 +1,146 @@
+[
+ {
+  "lang": "hi",
+  "text": "वूऊऊ... मैं भूतू! इस हवेली का डेढ़ सौ साल पुराना भूत!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/01_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.3,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "गुड्डू, तू आगे जा। तू टॉपर है!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/02_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "टेक्निकली, भूत का कोई प्रूफ़ नहीं होता।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/03_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "मैं सामने खड़ा हूँ भाई!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/04_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.3,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "आधार कार्ड दिखाओ।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/05_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "मरे हुए का आधार नहीं बनता!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/06_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.3,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "भूतू भैया... समोसा खाओगे?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/07_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "डेढ़ सौ साल से कुछ नहीं खाया... ला!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/08_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.3,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "अरे, मम्मी की हरी चटनी वाला था।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/09_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "आग! आग! पानी!!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/10_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.3,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "पानी है... बीस रुपये का।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/11_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "भूत से पैसे?!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/12_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.3,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "भूत के लिए पचास।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/13_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "जीएसटी अलग।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/14_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "मम्मी... वहाँ इंसान बहुत डरावने हैं।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/15_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.4,
+  "cfg_weight": 0.3,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "भूतू भैया... दूसरा समोसा?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/16_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ }
+]

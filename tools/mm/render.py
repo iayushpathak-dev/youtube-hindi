@@ -483,7 +483,7 @@ class Renderer:
                 mouth = 1.0 if (lt * 3.6) % 1 < 0.45 else 0.2
         emo = b.data.get("emo") if b.who == "bhoot" else (b.data.get("react") or {}).get("bhoot", "neutral")
         h = int(place.height * 0.82 / 12) * 12
-        im = draw_bhoot_cached(h, round(mouth * 2) / 2, round(t * 6) / 6, emo or "neutral")
+        im = draw_bhoot_cached(h, round(mouth * 2) / 2, round(t * 6) / 6, emo or "neutral", self.ep.get("bhoot_style", "bhootu"))
         x = place.cx
         y = place.foot - place.height * 0.18 - 25 * math.sin(t * 2.2)
         if emo == "shock":
@@ -751,8 +751,8 @@ def speedlines(seed: int, focus) -> Image.Image:
 
 
 @lru_cache(maxsize=64)
-def draw_bhoot_cached(h, mouth, t, mood):
-    return art.draw_bhoot(h, mouth, t, mood)
+def draw_bhoot_cached(h, mouth, t, mood, style="classic"):
+    return art.draw_bhoot(h, mouth, t, mood, style)
 
 
 @lru_cache(maxsize=128)

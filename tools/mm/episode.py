@@ -41,7 +41,7 @@ VOICE_FX = {
 }
 
 LABELS = {
-    "bablu": "BABLU", "guddu": "GUDDU", "bholu": "BHOLU", "bhoot": "भूतनाथ",
+    "bablu": "BABLU", "guddu": "GUDDU", "bholu": "BHOLU", "bhoot": "भूतू",
     "mummy": "मम्मी", "papa": "पापा", "aunty": "शर्मा आंटी", "bhaiya": "काउंटर वाला भैया",
 }
 COLORS = {
