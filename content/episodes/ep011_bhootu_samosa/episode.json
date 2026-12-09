@@ -52,9 +52,9 @@
      ],
      "sfx": [
       [
-       "ghost_wooo",
+       "bhootu_sting",
        0,
-       0.5
+       0.6
       ]
      ]
     },
@@ -147,7 +147,12 @@
       [
        "dramatic_hit",
        0,
-       0.8
+       0.7
+      ],
+      [
+       "bhootu_spicy",
+       0.15,
+       0.7
       ]
      ],
      "props": [
@@ -325,7 +330,12 @@
       [
        "shock_sting",
        0,
-       0.8
+       0.7
+      ],
+      [
+       "bhootu_sting",
+       0.3,
+       0.5
       ]
      ],
      "text": "फिर से?!"

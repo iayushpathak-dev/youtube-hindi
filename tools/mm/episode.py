@@ -31,7 +31,7 @@ VOICES = {
     "aunty": {"char": "gemini_in_alt", "exaggeration": 0.55, "cfg_weight": 0.28, "speed": 1.00},
     "papa": {"char": "papa", "exaggeration": 0.40, "cfg_weight": 0.22, "speed": 0.95},
     "bhaiya": {"char": "gpt", "exaggeration": 0.45, "cfg_weight": 0.30, "speed": 1.00},
-    "bhoot": {"char": "claude", "exaggeration": 0.40, "cfg_weight": 0.30, "speed": 0.95},
+    "bhoot": {"char": "claude", "exaggeration": 0.62, "cfg_weight": 0.28, "speed": 0.92},
 }
 
 # Post-processing applied when the renderer decodes a voice line (ffmpeg -af).

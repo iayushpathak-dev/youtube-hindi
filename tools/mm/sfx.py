@@ -382,6 +382,26 @@ def bhoot_boo():
     return mix(ghost_wooo() * 0.8, boing(120, 0.6) * 0.6, offsets=[0, 1.1])
 
 
+def bhootu_sting():
+    """Bhootu's entrance: a dramatic minor 'haveli organ' stab that wobbles into a silly squeak."""
+    stab = mix(*[tone(f, 1.1, "saw", (1.0, 0.5, 0.25)) * env_adsr(int(1.1 * SR), 0.01, 0.3, 0.5, 0.4) for f in (110, 130.8, 164.8, 220)])
+    stab = reverb(lowpass_fast(stab, 2200), 0.4, 1.0)
+    t = t_axis(0.9)
+    f = 520 + 160 * np.sin(2 * np.pi * 7 * t)
+    wob = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_adsr(len(t), 0.05, 0.2, 0.7, 0.3) * 0.5
+    squeak = sweep(900, 2200, 0.18) * env_exp(int(0.18 * SR), 0.06) * 0.6
+    return mix(stab * 0.8, wob, squeak, offsets=[0, 0.7, 1.55])
+
+
+def bhootu_spicy():
+    """Mirchi hits Bhootu: kettle whistle rising + steam hiss."""
+    t = t_axis(1.4)
+    f = np.linspace(1200, 2600, len(t)) + 40 * np.sin(2 * np.pi * 11 * t)
+    whistle = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_adsr(len(t), 0.2, 0.2, 0.8, 0.3) * 0.45
+    hiss = bandpass_fast(noise(1.4), 3000, 9000)[: len(t)] * np.linspace(0.2, 0.7, len(t))
+    return mix(whistle, hiss * 0.5)
+
+
 def tension_riser(dur=2.0):
     t = t_axis(dur)
     r = sweep(120, 900, dur, "saw") * 0.3 + bandpass_fast(noise(dur), 1000, 8000)[: len(t)] * np.linspace(0, 0.6, len(t))
@@ -403,6 +423,7 @@ SFX = {
     "tension_riser": tension_riser,
     # character kits
     "bablu_kaching": bablu_kaching, "guddu_calc": guddu_calc, "bholu_boing": bholu_boing, "bhoot_boo": bhoot_boo,
+    "bhootu_sting": bhootu_sting, "bhootu_spicy": bhootu_spicy,
 }
 
 # Existing original sound IDs (audio/sound_ids/v1) are exposed under these cue names.

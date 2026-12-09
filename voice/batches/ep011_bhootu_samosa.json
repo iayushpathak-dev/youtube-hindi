@@ -4,9 +4,9 @@
   "text": "वूऊऊ... मैं भूतू! इस हवेली का डेढ़ सौ साल पुराना भूत!",
   "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/01_bhoot.mp3",
   "char": "claude",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.3,
-  "speed": 0.95
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
  },
  {
   "lang": "hi",
@@ -31,9 +31,9 @@
   "text": "मैं सामने खड़ा हूँ भाई!",
   "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/04_bhoot.mp3",
   "char": "claude",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.3,
-  "speed": 0.95
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
  },
  {
   "lang": "hi",
@@ -49,9 +49,9 @@
   "text": "मरे हुए का आधार नहीं बनता!",
   "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/06_bhoot.mp3",
   "char": "claude",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.3,
-  "speed": 0.95
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
  },
  {
   "lang": "hi",
@@ -67,9 +67,9 @@
   "text": "डेढ़ सौ साल से कुछ नहीं खाया... ला!",
   "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/08_bhoot.mp3",
   "char": "claude",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.3,
-  "speed": 0.95
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
  },
  {
   "lang": "hi",
@@ -85,9 +85,9 @@
   "text": "आग! आग! पानी!!",
   "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/10_bhoot.mp3",
   "char": "claude",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.3,
-  "speed": 0.95
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
  },
  {
   "lang": "hi",
@@ -103,9 +103,9 @@
   "text": "भूत से पैसे?!",
   "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/12_bhoot.mp3",
   "char": "claude",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.3,
-  "speed": 0.95
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
  },
  {
   "lang": "hi",
@@ -130,9 +130,9 @@
   "text": "मम्मी... वहाँ इंसान बहुत डरावने हैं।",
   "out": "D:/practise/youtube-hindi/voice/takes/ep011_bhootu_samosa/15_bhoot.mp3",
   "char": "claude",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.3,
-  "speed": 0.95
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
  },
  {
   "lang": "hi",
