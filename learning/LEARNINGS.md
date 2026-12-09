@@ -29,11 +29,11 @@ So: **every new episode starts by reading this file, and every day ends by addin
 ## 6. Our numbers (fill from learning/stats/)
 - 2026-12-09 · Pre-series Short "1 समोसा, 2 दावेदार" ≈ 35 views, 91.5% avg viewed, 4 subs total. Tiny sample. · Studio dashboard
 
-## 7. Competitor lessons (add 1–3 per research pass, with link)
+## 7. Competitor lessons — same niche, channels that grew (add 1–3 per research pass, with link)
 - 2026-12-08 · Horror-comedy is the top theme; same frame daily causes fatigue → rotate. · research_notes/2026-12-08-competitor-shorts-scan.md
 
 ## Daily routine (Claude)
 1. Read this file + newest `learning/stats/` + creator's last feedback.
-2. Research 2–3 recent Hindi animated comedy Shorts that are doing well; write what made the hook/joke work (craft only, never copy).
+2. Research 2–3 recent Shorts from **same-niche channels that actually grew fast** (Hindi/Hinglish animated comedy with recurring characters, e.g. the ones in `learning/research_notes/recent-six-month-hindi-anime-comedy-channels.md` and the 2026-12-08 scan: AniMischief, Make Joke Of, Kadalasmation). Pick videos that beat their own channel median; note subs gained if visible; write what made the hook/joke work (craft only, never copy).
 3. Write today's episode applying at least one lesson from this file; name which one in the episode's `hypothesis`.
 4. After 48h, compare the numbers to the hypothesis and add the result here.
