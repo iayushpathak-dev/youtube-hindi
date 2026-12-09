@@ -1,0 +1,418 @@
+{
+ "id": "ep012_bhootu_influencer",
+ "day": 2,
+ "slot": "Fri 11 Dec",
+ "series": "भूत बंगला",
+ "title": "भूत बंगला | Bhoot bana influencer... camera mein dikha hi nahi 👻📱😂",
+ "premise": "Bhootu wants to be a scary influencer. Bablu becomes his 100% manager, Bholu films — and ghosts don't show on camera.",
+ "payoff": "The 'double chaadar' video goes viral, but every comment asks about Bholu eating a samosa in the background. Bhootu calls mummy again.",
+ "hypothesis": "Part 2 of Day 1 with the same guest ghost and callback ending tests whether a recurring guest + callback lifts returning viewers.",
+ "related": "ep011_bhootu_samosa",
+ "hook_text": "भूत बना इन्फ्लुएंसर",
+ "hook_size": 115,
+ "description": "भूतू अब डराता नहीं... रील बनाता है। बस एक प्रॉब्लम है — कैमरे में दिखता ही नहीं। 😭",
+ "pinned_comment": "भूतू का पहला ब्रांड डील किसके साथ होना चाहिए? 👇",
+ "cast": [
+  "bablu",
+  "guddu",
+  "bholu",
+  "bhoot"
+ ],
+ "music": "sneaky",
+ "scenes": [
+  {
+   "set": "haunted",
+   "beats": [
+    {
+     "act": 0.7,
+     "shot": "wide",
+     "react": {
+      "bhoot": "happy"
+     },
+     "fx": [
+      "flash",
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "bhootu_sting",
+       0,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bhoot",
+     "say": "डराना पुराना हो गया। अब मैं इन्फ्लुएंसर बनूँगा!",
+     "emo": "happy",
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "sparkle",
+       0.2,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "मैनेजर मैं! कमाई का सत्तर परसेंट मेरा।",
+     "emo": "smug",
+     "emote": "money",
+     "move": {
+      "bablu": "jump"
+     },
+     "sfx": [
+      [
+       "bablu_kaching",
+       0.9,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "और बाकी तीस?",
+     "emo": "confused",
+     "emote": "question"
+    },
+    {
+     "who": "bablu",
+     "say": "वो भी मेरा... जीएसटी में।",
+     "emo": "smug",
+     "react": {
+      "guddu": "facepalm"
+     },
+     "sfx": [
+      [
+       "calc_beeps",
+       0.6,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "रिकॉर्डिंग चालू!",
+     "emo": "happy",
+     "props": [
+      {
+       "name": "camera",
+       "slot": "center"
+      }
+     ],
+     "sfx": [
+      [
+       "camera_shutter",
+       0.3,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bhoot",
+     "say": "वूऊऊ... डरो मुझसे!",
+     "emo": "angry",
+     "fx": [
+      "shake",
+      "flash"
+     ],
+     "react_all": "shock",
+     "sfx": [
+      [
+       "ghost_wooo",
+       0,
+       0.5
+      ],
+      [
+       "thunder",
+       0.2,
+       0.5
+      ]
+     ]
+    },
+    {
+     "act": 0.7,
+     "shot": "close:bholu",
+     "music_cut": true,
+     "emote": {
+      "bholu": "question"
+     },
+     "sfx": [
+      [
+       "crickets",
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "भूतू भैया... कैमरे में तो आप दिख ही नहीं रहे।",
+     "emo": "confused",
+     "props": [
+      {
+       "name": "camera",
+       "slot": "center",
+       "remove": true
+      },
+      {
+       "name": "phone",
+       "slot": "center"
+      }
+     ]
+    },
+    {
+     "who": "bhoot",
+     "say": "क्या?! डेढ़ सौ साल में किसी ने बताया नहीं!",
+     "emo": "shock",
+     "fx": [
+      "zoom",
+      "shake"
+     ],
+     "sfx": [
+      [
+       "record_scratch",
+       0,
+       0.7
+      ]
+     ],
+     "props": [
+      {
+       "name": "phone",
+       "slot": "center",
+       "remove": true
+      }
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "टेक्निकली, भूत की फ़ोटो नहीं आती। साइंस है।",
+     "emo": "smug",
+     "emote": "idea",
+     "sfx": [
+      [
+       "ding",
+       1.0,
+       0.4
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "जुगाड़! इसके ऊपर चादर डाल दो!",
+     "emo": "happy",
+     "emote": "idea",
+     "move": {
+      "bablu": "jump"
+     },
+     "sfx": [
+      [
+       "sparkle",
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "act": 1.0,
+     "shot": "close:bablu",
+     "music_cut": true,
+     "react": {
+      "bablu": "confused",
+      "bhoot": "angry"
+     },
+     "sfx": [
+      [
+       "crickets",
+       0,
+       0.4
+      ]
+     ]
+    },
+    {
+     "who": "bhoot",
+     "say": "मैं... ऑलरेडी... चादर हूँ।",
+     "emo": "angry",
+     "fx": [
+      "zoom"
+     ],
+     "pause": 0.4,
+     "sfx": [
+      [
+       "dramatic_hit",
+       1.6,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "तो दूसरी चादर! डबल चादर, डबल व्यूज़!",
+     "emo": "smug",
+     "emote": "money",
+     "move": {
+      "bablu": "spin"
+     },
+     "react": {
+      "guddu": "facepalm"
+     },
+     "sfx": [
+      [
+       "bablu_kaching",
+       1.4,
+       0.6
+      ]
+     ]
+    },
+    {
+     "card": "अगले दिन...",
+     "act": 0.9
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "music": "chill_bounce",
+   "beats": [
+    {
+     "who": "guddu",
+     "say": "वीडियो वायरल! दस लाख व्यूज़!",
+     "emo": "shock",
+     "move": {
+      "guddu": "jump"
+     },
+     "props": [
+      {
+       "name": "phone",
+       "slot": "center"
+      }
+     ],
+     "text": "10,00,000 VIEWS",
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "notification",
+       0,
+       0.6
+      ],
+      [
+       "ding_up",
+       0.4,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bhoot",
+     "say": "मैं फ़ेमस! मम्मी देखो!",
+     "emo": "happy",
+     "fx": [
+      "flash"
+     ],
+     "react_all": "happy",
+     "sfx": [
+      [
+       "sparkle",
+       0,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "पर सब एक ही कमेंट कर रहे हैं...",
+     "emo": "confused",
+     "music_cut": true,
+     "sfx": [
+      [
+       "tension_riser",
+       0,
+       0.4
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "पीछे समोसा खाने वाला लड़का कौन है?",
+     "emo": "smug",
+     "text": "पीछे वाला कौन है??",
+     "fx": [
+      "zoom"
+     ]
+    },
+    {
+     "act": 0.6,
+     "shot": "close:bholu",
+     "emo": "eat",
+     "props": [
+      {
+       "name": "phone",
+       "slot": "center",
+       "remove": true
+      },
+      {
+       "name": "samosa",
+       "slot": "center"
+      }
+     ],
+     "sfx": [
+      [
+       "samosa_bite",
+       0,
+       0.8
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "हाय दोस्तों!",
+     "emo": "happy",
+     "emote": "heart",
+     "shot": "close:bholu",
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "bholu_boing",
+       0.5,
+       0.6
+      ]
+     ]
+    },
+    {
+     "act": 0.8,
+     "shot": "wide",
+     "music_cut": true,
+     "react": {
+      "bhoot": "sad"
+     },
+     "react_all": "shock",
+     "fx": [
+      "shake"
+     ],
+     "sfx": [
+      [
+       "sad_trombone",
+       0,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "bhoot",
+     "say": "मम्मी... यहाँ इंसान फिर से डरावने हैं।",
+     "emo": "sad",
+     "emote": "tears",
+     "shot": "wide",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

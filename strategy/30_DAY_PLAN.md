@@ -132,7 +132,7 @@ Full scripts exist for the first ten (`content/episodes/`). The rest are premise
 | Day | Date | Series | Episode (working title) | Status |
 |---:|---|---|---|---|
 | 1 | Thu 10 Dec | भूत बंगला | Bhootu vs Bholu — mirchi wala samosa (ep011_bhootu_samosa; replaces Wi-Fi, which moves later) | script ✅ |
-| 2 | Fri 11 Dec | 10 सेकंड | Uppercase ka chakkar (giant B) | script ✅ |
+| 2 | Fri 11 Dec | भूत बंगला | Bhootu bana influencer (ep012_bhootu_influencer, Part 2 of Day 1; Uppercase moves later) | script ✅ |
 | 3 | Sat 12 Dec | भूत बंगला | ₹500 ka haunted PG | script ✅ |
 | 4 | Sun 13 Dec | घर वाले | Mummy ka "bas 5 minute" | script ✅ |
 | 5 | Mon 14 Dec | मास्टरप्लान | Thand mein naha ke dikhao challenge | script ✅ |

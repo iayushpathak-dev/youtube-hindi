@@ -1,0 +1,164 @@
+[
+ {
+  "lang": "hi",
+  "text": "डराना पुराना हो गया। अब मैं इन्फ्लुएंसर बनूँगा!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/01_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
+ },
+ {
+  "lang": "hi",
+  "text": "मैनेजर मैं! कमाई का सत्तर परसेंट मेरा।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/02_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "और बाकी तीस?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/03_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "वो भी मेरा... जीएसटी में।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/04_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "रिकॉर्डिंग चालू!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/05_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "वूऊऊ... डरो मुझसे!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/06_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
+ },
+ {
+  "lang": "hi",
+  "text": "भूतू भैया... कैमरे में तो आप दिख ही नहीं रहे।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/07_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "क्या?! डेढ़ सौ साल में किसी ने बताया नहीं!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/08_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
+ },
+ {
+  "lang": "hi",
+  "text": "टेक्निकली, भूत की फ़ोटो नहीं आती। साइंस है।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/09_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "जुगाड़! इसके ऊपर चादर डाल दो!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/10_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "मैं... ऑलरेडी... चादर हूँ।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/11_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
+ },
+ {
+  "lang": "hi",
+  "text": "तो दूसरी चादर! डबल चादर, डबल व्यूज़!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/12_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "वीडियो वायरल! दस लाख व्यूज़!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/13_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "मैं फ़ेमस! मम्मी देखो!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/14_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
+ },
+ {
+  "lang": "hi",
+  "text": "पर सब एक ही कमेंट कर रहे हैं...",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/15_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "पीछे समोसा खाने वाला लड़का कौन है?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/16_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "हाय दोस्तों!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/17_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "मम्मी... यहाँ इंसान फिर से डरावने हैं।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep012_bhootu_influencer/18_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
+ }
+]
