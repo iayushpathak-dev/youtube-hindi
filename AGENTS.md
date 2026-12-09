@@ -42,3 +42,5 @@ Read this file before doing work in this repository. The user is building a Hind
 - The core cast is three original recurring friends named **Bablu, Guddu, and Bholu**. Personalities were locked as v1 on 2026-12-08 at the user's request ("khud bana le jo chahiye"): see `characters/README.md`.
 - Production now runs through `tools/mm.py` (episode.json → voice batch → render). Read `tools/README.md`, `strategy/30_DAY_PLAN.md` and `scripts/COMEDY_BIBLE.md` before writing or rendering an episode. Other characters may appear as guests, but the three friends remain the center of the channel.
 
+
+- Monetization deadline and long-form plan: `strategy/MONETIZATION_FEB.md` (YPP thresholds double on 1 Feb 2027). New episode batches go through the two agents in `.claude/agents/` via `/next-episodes`.

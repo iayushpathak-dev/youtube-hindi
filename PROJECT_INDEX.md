@@ -13,6 +13,8 @@ This repository is the single working home for the Hindi animated comedy channel
 ## Start here (2026-12-08)
 
 - **Plan:** [30-day growth plan](strategy/30_DAY_PLAN.md) — target, maths, series, calendar, metrics.
+- **Monetization (deadline 31 Jan 2027):** [Feb monetization plan](strategy/MONETIZATION_FEB.md) — YPP rule change, long-form Sundays, Days 11–20 hooks.
+- **Pipeline:** run `/next-episodes` in Claude Code → `mm-analyst` writes a brief from `learning/stats/`, `mm-writer` turns it into episodes.
 - **Research:** [competitor Shorts scan](learning/research_notes/2026-12-08-competitor-shorts-scan.md).
 - **Who the trio are:** [character bible v1](characters/README.md) · **How we write jokes:** [comedy bible](scripts/COMEDY_BIBLE.md).
 - **Episodes (Days 1–10):** `content/episodes/<id>/episode.json`, readable scripts in `scripts/ep0*.md`.
