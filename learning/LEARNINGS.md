@@ -9,6 +9,11 @@ So: **every new episode starts by reading this file, and every day ends by addin
 - 2026-12-09 · Bhoot + bakchodi + a new ghost character → "mast hai". He wants absurd, chaotic, character-vs-character comedy, not observational. · creator feedback
 - 2026-12-09 · After v1 he still asked "thoda or funny, achi animation" → every script needs a joke every ~4s and visible motion (jump/shake/shrink) on most beats. · creator feedback
 
+## 1b. Editing reference from the creator (2026-12-10) — "aise editing chahiye"
+- https://youtube.com/shorts/TqsnVdBzZ0A · @Cartoonwala251 · "When Being Too Honest Gets You Into Trouble 🤣" (credits @LakhanGhotkarcomedy) · ~172K likes, 384 comments when checked.
+- Cloud browser hit YouTube's bot check, so the frames are NOT studied yet. TODO (laptop, signed-in Chrome): watch it 3×, write cut rate (cuts per 10s), camera moves, zoom/shake use, caption style (size, colour, position, word pop), SFX density, music, pauses before punch, how long each shot holds, and any meme-style inserts. Then turn each into a concrete renderer setting/episode rule below and apply it to every new episode.
+- Never copy its jokes, audio or characters; learn editing craft only.
+
 ## 2. Hooks
 - Frame 1 = the conflict already happening (ghost bursts in). Never an intro. · 30_DAY_PLAN §6
 - Concrete numbers/stakes in title and hook text work in this niche (₹70 → ₹7,070). · competitor scan 2026-12-08
