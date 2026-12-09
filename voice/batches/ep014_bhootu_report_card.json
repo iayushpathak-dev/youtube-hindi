@@ -1,0 +1,128 @@
+[
+ {
+  "lang": "hi",
+  "text": "बारह नंबर! सौ में से!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/01_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "और साइन पापा का चाहिए।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/02_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "पापा देखेंगे तो मैं गया!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/03_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "किसी को साइन चाहिए?",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/04_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
+ },
+ {
+  "lang": "hi",
+  "text": "भूतू! तू मेरा पापा बन जा!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/05_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "डेढ़ सौ साल में पहली बार... बाप बनूँगा!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/06_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
+ },
+ {
+  "lang": "hi",
+  "text": "मैडम ने साइन देखा...",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/07_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "मैडम बोलीं... साइन बहुत सुंदर है।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/08_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "बच गया!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/09_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
+ },
+ {
+  "lang": "hi",
+  "text": "बस साइन में लिखा है... भूतनाथ, उमर डेढ़ सौ साल।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/10_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "और मैडम... पैरेंट्स मीटिंग में बुला रही हैं।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/11_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "मीटिंग? मैं तो रात को ही निकलता हूँ!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/12_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
+ },
+ {
+  "lang": "hi",
+  "text": "मीटिंग... शाम सात बजे।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/13_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
+  "speed": 0.95
+ },
+ {
+  "lang": "hi",
+  "text": "...फिर तो आ जाऊँगा।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep014_bhootu_report_card/14_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
+ }
+]

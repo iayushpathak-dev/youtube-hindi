@@ -1,0 +1,307 @@
+{
+ "id": "ep014_bhootu_report_card",
+ "day": 0,
+ "slot": "TBD",
+ "series": "भूत बंगला",
+ "title": "भूत बंगला | Report card pe BHOOT ne sign kiya 👻📝😂",
+ "premise": "Bablu got 12/100 and needs papa's signature; Bhootu happily signs as papa — with his full ghost name and age.",
+ "payoff": "Madam calls the 'father' to a PTM at 7 PM; Bhootu is delighted because it's after dark.",
+ "hypothesis": "Creator's editing reference: fast cuts (close-up on every line), zoom punch on most beats, short pauses, shorter runtime. Tests whether faster editing lifts avg % viewed.",
+ "hook_text": "12/100",
+ "hook_size": 130,
+ "description": "बबलू के बारह नंबर आए... साइन करने आया भूतू। 👻 भूत वाली कॉमेडी।",
+ "pinned_comment": "तुम्हारे रिपोर्ट कार्ड पे किसने साइन किया था? 👀👇",
+ "cast": [
+  "bablu",
+  "guddu",
+  "bholu",
+  "bhoot"
+ ],
+ "music": "sneaky",
+ "scenes": [
+  {
+   "set": "room",
+   "cast": [
+    "bablu",
+    "guddu",
+    "bholu"
+   ],
+   "beats": [
+    {
+     "who": "bablu",
+     "say": "बारह नंबर! सौ में से!",
+     "emo": "shock",
+     "shot": "close:bablu",
+     "fx": [
+      "zoom",
+      "shake"
+     ],
+     "text": "12/100",
+     "sfx": [
+      [
+       "dramatic_hit",
+       0,
+       0.8
+      ]
+     ],
+     "pause": 0.05
+    },
+    {
+     "who": "guddu",
+     "say": "और साइन पापा का चाहिए।",
+     "emo": "smug",
+     "shot": "close:guddu",
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "ding",
+       0.4,
+       0.4
+      ]
+     ],
+     "pause": 0.05
+    },
+    {
+     "who": "bablu",
+     "say": "पापा देखेंगे तो मैं गया!",
+     "emo": "sad",
+     "emote": "sweat",
+     "shot": "close:bablu",
+     "move": {
+      "bablu": "tremble"
+     },
+     "fx": [
+      "shake"
+     ],
+     "pause": 0.05
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "beats": [
+    {
+     "act": 0.5,
+     "shot": "wide",
+     "react_all": "shock",
+     "fx": [
+      "flash",
+      "shake"
+     ],
+     "sfx": [
+      [
+       "bhootu_sting",
+       0,
+       0.7
+      ]
+     ],
+     "move": {
+      "bhoot": "enter_right"
+     }
+    },
+    {
+     "who": "bhoot",
+     "say": "किसी को साइन चाहिए?",
+     "emo": "happy",
+     "shot": "close:bhoot",
+     "fx": [
+      "zoom"
+     ],
+     "emote": "sparkle",
+     "pause": 0.05
+    },
+    {
+     "who": "bablu",
+     "say": "भूतू! तू मेरा पापा बन जा!",
+     "emo": "happy",
+     "shot": "close:bablu",
+     "move": {
+      "bablu": "jump"
+     },
+     "emote": "idea",
+     "sfx": [
+      [
+       "sparkle",
+       0,
+       0.5
+      ]
+     ],
+     "pause": 0.05
+    },
+    {
+     "who": "bhoot",
+     "say": "डेढ़ सौ साल में पहली बार... बाप बनूँगा!",
+     "emo": "happy",
+     "shot": "close:bhoot",
+     "emote": "tears",
+     "fx": [
+      "slowzoom"
+     ],
+     "pause": 0.05
+    },
+    {
+     "card": "अगले दिन, क्लास में...",
+     "act": 0.7
+    }
+   ]
+  },
+  {
+   "set": "classroom",
+   "music": "chill_bounce",
+   "beats": [
+    {
+     "who": "guddu",
+     "say": "मैडम ने साइन देखा...",
+     "emo": "confused",
+     "shot": "wide",
+     "music_cut": true,
+     "sfx": [
+      [
+       "tension_riser",
+       0,
+       0.5
+      ]
+     ],
+     "pause": 0.05
+    },
+    {
+     "act": 0.6,
+     "shot": "close:bablu",
+     "emo": "sad",
+     "emote": "sweat",
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "heartbeat",
+       0,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "मैडम बोलीं... साइन बहुत सुंदर है।",
+     "emo": "happy",
+     "shot": "close:bholu",
+     "fx": [
+      "zoom"
+     ],
+     "pause": 0.05
+    },
+    {
+     "who": "bablu",
+     "say": "बच गया!",
+     "emo": "happy",
+     "shot": "close:bablu",
+     "move": {
+      "bablu": "spin"
+     },
+     "fx": [
+      "flash"
+     ],
+     "sfx": [
+      [
+       "punchline_pop",
+       0,
+       0.6
+      ]
+     ],
+     "pause": 0.05
+    },
+    {
+     "who": "bholu",
+     "say": "बस साइन में लिखा है... भूतनाथ, उमर डेढ़ सौ साल।",
+     "emo": "happy",
+     "shot": "close:bholu",
+     "text": "भूतनाथ (उम्र 150)",
+     "fx": [
+      "zoom"
+     ],
+     "pause": 0.2
+    },
+    {
+     "act": 0.7,
+     "shot": "wide",
+     "react_all": "shock",
+     "music_cut": true,
+     "fx": [
+      "shake",
+      "flash"
+     ],
+     "sfx": [
+      [
+       "record_scratch",
+       0,
+       0.7
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "और मैडम... पैरेंट्स मीटिंग में बुला रही हैं।",
+     "emo": "smug",
+     "shot": "close:guddu",
+     "fx": [
+      "zoom"
+     ],
+     "pause": 0.05
+    },
+    {
+     "who": "bhoot",
+     "say": "मीटिंग? मैं तो रात को ही निकलता हूँ!",
+     "emo": "shock",
+     "shot": "close:bhoot",
+     "move": {
+      "bhoot": "shrink"
+     },
+     "fx": [
+      "shake"
+     ],
+     "pause": 0.05
+    },
+    {
+     "who": "guddu",
+     "say": "मीटिंग... शाम सात बजे।",
+     "emo": "smug",
+     "shot": "close:guddu",
+     "text": "शाम 7 बजे",
+     "pause": 0.4
+    },
+    {
+     "who": "bhoot",
+     "say": "...फिर तो आ जाऊँगा।",
+     "emo": "happy",
+     "shot": "close:bhoot",
+     "emote": "heart",
+     "sfx": [
+      [
+       "bholu_boing",
+       0.9,
+       0.6
+      ]
+     ]
+    },
+    {
+     "act": 0.6,
+     "shot": "close:bablu",
+     "emo": "sad",
+     "emote": "tears",
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "sad_trombone",
+       0,
+       0.5
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
