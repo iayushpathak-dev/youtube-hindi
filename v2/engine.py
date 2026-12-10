@@ -30,10 +30,16 @@ def ell(ctx, cx, cy, rx, ry):
     ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
 
 
+def px(ctx, v):
+    """Line width that looks the same on screen at any zoom (v = design units at scale 1 -> ~0.75 px each)."""
+    sc = math.hypot(*ctx.user_to_device_distance(1, 0)) or 1
+    return v * 0.75 / sc
+
+
 def fs(ctx, fill, lw=LW, ink=INK):
     ctx.set_source_rgba(*fill); ctx.fill_preserve()
     if lw:
-        ctx.set_source_rgba(*ink); ctx.set_line_width(lw); ctx.stroke()
+        ctx.set_source_rgba(*ink); ctx.set_line_width(px(ctx, lw)); ctx.stroke()
     else:
         ctx.new_path()
 
@@ -45,16 +51,31 @@ def rrect(ctx, x, y, w, h, r):
     ctx.close_path()
 
 
-def limb(ctx, p, a1, l1, a2, l2, col, w):
-    """Two-segment rounded limb. a=0 points down, a=90 points right. Returns end point."""
+def limb(ctx, p, a1, l1, a2, l2, col, w, sleeve=None):
+    """Two-segment rounded limb with a mitten hand. a=0 points down, a=90 points right. Returns hand point, angle."""
     d = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
     e = (p[0] + d(a1)[0] * l1, p[1] + d(a1)[1] * l1)
     h = (e[0] + d(a1 + a2)[0] * l2, e[1] + d(a1 + a2)[1] * l2)
     ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
-    for width, c in ((w + LW * 2, INK), (w, col)):
+    o = px(ctx, LW) * 2
+    for width, c in ((w + o, INK), (w, col)):
         ctx.move_to(*p); ctx.line_to(*e); ctx.line_to(*h)
         ctx.set_source_rgba(*c); ctx.set_line_width(width); ctx.stroke()
-    return h, a1 + a2
+    if sleeve:
+        m = (p[0] + d(a1)[0] * l1 * 0.42, p[1] + d(a1)[1] * l1 * 0.42)
+        ctx.set_line_cap(cairo.LINE_CAP_BUTT)
+        for width, c in ((w * 1.3 + o, INK), (w * 1.3, sleeve)):
+            ctx.move_to(*p); ctx.line_to(*m)
+            ctx.set_source_rgba(*c); ctx.set_line_width(width); ctx.stroke()
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    # mitten hand pointing along forearm
+    ang = a1 + a2
+    ctx.save(); ctx.translate(*h); ctx.rotate(math.radians(-ang))
+    r = w * 0.62
+    ell(ctx, 0, r * 0.35, r, r * 1.15); fs(ctx, col)
+    ell(ctx, r * 0.85, -r * 0.05, r * 0.38, r * 0.55); fs(ctx, col)
+    ctx.restore()
+    return h, ang
 
 
 def remote(ctx, x, y, ang, s=1.0, glow=0.0):
@@ -75,7 +96,7 @@ def eye(ctx, x, y, r, st, side, t):
     kind = st.get('eyes', 'open'); blink = st.get('blink', 0.0)
     look = st.get('look', (0, 0))
     if kind == 'closed' or blink > 0.85:
-        ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*INK); ctx.set_line_width(8)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*INK); ctx.set_line_width(px(ctx, 8))
         ctx.arc(x, y - r * 0.2, r * 0.8, math.radians(20), math.radians(160)); ctx.stroke(); return
     ry = r * (1 - blink)
     if kind == 'sleepy': ry *= 0.45
@@ -85,23 +106,23 @@ def eye(ctx, x, y, r, st, side, t):
     pr = r * (0.42 if kind != 'wide' else 0.3)
     if kind == 'angry': ctx.set_source_rgba(*INK)
     ctx.save(); ell(ctx, x, y, r * wide, ry * wide); ctx.clip()
-    px, py = x + look[0] * r * 0.4, y + look[1] * r * 0.4
-    ell(ctx, px, py, pr, pr); ctx.set_source_rgba(0.12, 0.08, 0.06, 1); ctx.fill()
-    ell(ctx, px - pr * 0.35, py - pr * 0.35, pr * 0.32, pr * 0.32); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
+    ex, ey = x + look[0] * r * 0.4, y + look[1] * r * 0.4
+    ell(ctx, ex, ey, pr, pr); ctx.set_source_rgba(0.12, 0.08, 0.06, 1); ctx.fill()
+    ell(ctx, ex - pr * 0.35, ey - pr * 0.35, pr * 0.32, pr * 0.32); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
     if kind == 'sparkle':
-        ell(ctx, px + pr * 0.4, py + pr * 0.3, pr * 0.18, pr * 0.18); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
+        ell(ctx, ex + pr * 0.4, ey + pr * 0.3, pr * 0.18, pr * 0.18); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
     ctx.restore()
     if kind == 'angry':  # heavy lid
         ctx.save(); ell(ctx, x, y, r * 1.02, ry * 1.02); ctx.clip()
         ctx.move_to(x - r * 1.2, y - ry * (0.95 if side < 0 else -0.1)); ctx.line_to(x + r * 1.2, y - ry * (-0.1 if side < 0 else 0.95))
         ctx.line_to(x + r * 1.2, y - ry * 2); ctx.line_to(x - r * 1.2, y - ry * 2); ctx.close_path()
         ctx.set_source_rgba(*st.get('skin', hexc('#c98b5e'))); ctx.fill(); ctx.restore()
-        ell(ctx, x, y, r, ry); ctx.set_source_rgba(*INK); ctx.set_line_width(6); ctx.stroke()
+        ell(ctx, x, y, r, ry); ctx.set_source_rgba(*INK); ctx.set_line_width(px(ctx, 6)); ctx.stroke()
 
 
 def brow(ctx, x, y, w, ang, side, thick=14):
     ctx.save(); ctx.translate(x, y); ctx.rotate(math.radians(-ang * side))
-    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*INK); ctx.set_line_width(thick)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*INK); ctx.set_line_width(thick * 0.85)
     ctx.move_to(-w / 2, 0); ctx.curve_to(-w / 4, -8, w / 4, -8, w / 2, 0); ctx.stroke(); ctx.restore()
 
 
@@ -109,28 +130,33 @@ BROWS = {'neutral': 0, 'angry': 22, 'sad': -18, 'raised': -6, 'smug': 10}
 
 
 def mouth(ctx, x, y, w, op, kind='talk', mw=1.0):
-    if kind == 'smile' and op < 0.08:
-        ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*INK); ctx.set_line_width(8)
-        ctx.arc(x, y - w * 0.5, w * 0.6, math.radians(35), math.radians(145)); ctx.stroke(); return
-    if kind == 'frown' and op < 0.08:
-        ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*INK); ctx.set_line_width(8)
-        ctx.arc(x, y + w * 0.5, w * 0.5, math.radians(215), math.radians(325)); ctx.stroke(); return
-    if kind == 'wavy' and op < 0.08:
-        ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*INK); ctx.set_line_width(7)
-        ctx.move_to(x - w * 0.5, y)
-        for i in range(1, 9): ctx.line_to(x - w * 0.5 + w * i / 8, y + (6 if i % 2 else -6))
+    """Cartoon mouth. Closed = curve; open = flat-top D shape (teeth on top, tongue at bottom). Never a round O."""
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    if op < 0.12:
+        ctx.set_source_rgba(*INK); ctx.set_line_width(px(ctx, 9))
+        if kind == 'smile':
+            ctx.move_to(x - w * 0.42, y - 6); ctx.curve_to(x - w * 0.15, y + 16, x + w * 0.15, y + 16, x + w * 0.42, y - 6)
+        elif kind == 'frown':
+            ctx.move_to(x - w * 0.35, y + 8); ctx.curve_to(x - w * 0.1, y - 10, x + w * 0.1, y - 10, x + w * 0.35, y + 8)
+        elif kind == 'wavy':
+            ctx.move_to(x - w * 0.42, y)
+            for i in range(1, 9): ctx.line_to(x - w * 0.42 + w * 0.84 * i / 8, y + (6 if i % 2 else -6))
+        else:
+            ctx.move_to(x - w * 0.36, y); ctx.curve_to(x - w * 0.1, y + 7, x + w * 0.1, y + 7, x + w * 0.36, y)
         ctx.stroke(); return
-    if op < 0.08:
-        ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*INK); ctx.set_line_width(8)
-        ctx.move_to(x - w * 0.35, y); ctx.line_to(x + w * 0.35, y); ctx.stroke(); return
-    h = w * 0.15 + op * w * 0.75
-    rx = w * (0.32 + 0.12 * op) * mw; h = h * (1.15 - 0.3 * (mw - 0.8))
-    ctx.save()
-    ell(ctx, x, y + h * 0.3, rx, h / 2); fs(ctx, hexc('#5a1a1a'), 7)
-    ell(ctx, x, y + h * 0.3, rx, h / 2); ctx.clip()
-    ell(ctx, x, y + h * 0.75, rx * 0.65, h * 0.32); ctx.set_source_rgba(*hexc('#e2666b')); ctx.fill()
-    ctx.rectangle(x - rx, y + h * 0.3 - h / 2 - 2, rx * 2, h * 0.16); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
+    lvl = 0.45 if op < 0.5 else 1.0            # two clean sizes only
+    half = w * (0.36 + 0.08 * lvl) * (0.92 + 0.16 * (mw - 0.75) / 0.5)
+    h = w * (0.28 + 0.5 * lvl)
+    def path():
+        ctx.move_to(x - half, y); ctx.line_to(x + half, y)
+        ctx.curve_to(x + half, y + h * 0.8, x + half * 0.45, y + h, x, y + h)
+        ctx.curve_to(x - half * 0.45, y + h, x - half, y + h * 0.8, x - half, y); ctx.close_path()
+    path(); ctx.set_source_rgba(*hexc('#4a1414')); ctx.fill()
+    ctx.save(); path(); ctx.clip()
+    ctx.rectangle(x - half, y - 2, half * 2, h * 0.2); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
+    ell(ctx, x, y + h, half * 0.7, h * 0.45); ctx.set_source_rgba(*hexc('#e2666b')); ctx.fill()
     ctx.restore()
+    path(); ctx.set_source_rgba(*INK); ctx.set_line_width(px(ctx, 8)); ctx.stroke()
 
 
 def papa(ctx, t, st):
@@ -161,7 +187,7 @@ def papa(ctx, t, st):
     ctx.move_to(-150, 10); ctx.curve_to(-235, 120, -250, 330, -175, 470)
     ctx.line_to(175, 470); ctx.curve_to(250, 330, 235, 120, 150, 10); ctx.close_path(); fs(ctx, hexc('#f7f5ef'))
     ctx.move_to(-70, 10); ctx.curve_to(-60, 90, 60, 90, 70, 10); ctx.set_source_rgba(*skin); ctx.fill_preserve()
-    ctx.set_source_rgba(*INK); ctx.set_line_width(6); ctx.stroke()
+    ctx.set_source_rgba(*INK); ctx.set_line_width(px(ctx, 6)); ctx.stroke()
     ctx.move_to(-175, 470); ctx.line_to(175, 470); ctx.line_to(160, 560); ctx.line_to(-160, 560); ctx.close_path()
     fs(ctx, hexc('#3f5f8f'))
     for i in range(-3, 4):
@@ -172,8 +198,6 @@ def papa(ctx, t, st):
     if rm:
         hx, hy, a = hands[rm]
         remote(ctx, hx, hy - 20, 180 - a if a > 90 else -a * 0.3, 1.0, st.get('glow', 0))
-    for side in ('l', 'r'):
-        hx, hy, a = hands[side]; ell(ctx, hx, hy, 40, 40); fs(ctx, skin)
     if st.get('blanket') is not None and st.get('blanket') is not False:
         by = st['blanket'] if not isinstance(st['blanket'], bool) else 120
         ctx.move_to(-360, by); ctx.curve_to(-200, by - 60, 200, by - 60, 360, by); ctx.line_to(380, 900); ctx.line_to(-380, 900); ctx.close_path()
@@ -197,7 +221,7 @@ def papa(ctx, t, st):
     # eyes + glasses
     for sx in (-1, 1):
         eye(ctx, sx * 58, hy - 15, 30, st, sx, t)
-    ctx.set_source_rgba(*INK); ctx.set_line_width(7)
+    ctx.set_source_rgba(*INK); ctx.set_line_width(px(ctx, 8))
     for sx in (-1, 1):
         rrect(ctx, sx * 58 - 50, hy - 55, 100, 78, 22); ctx.stroke()
     ctx.move_to(-8, hy - 20); ctx.line_to(8, hy - 20); ctx.stroke()
@@ -231,7 +255,7 @@ def kid(ctx, t, st):
         ell(ctx, 0, 600, 170, 28); ctx.set_source_rgba(0, 0, 0, 0.18); ctx.fill()
         for sx in (-1, 1):
             ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-            for w_, c in ((44 + LW * 2, INK), (44, skin)):
+            for w_, c in ((44 + px(ctx, LW) * 2, INK), (44, skin)):
                 ctx.move_to(sx * 55, 400); ctx.line_to(sx * 58, 560); ctx.set_source_rgba(*c); ctx.set_line_width(w_); ctx.stroke()
             rrect(ctx, sx * 58 - 45 + sx * 12, 555, 90, 45, 22); fs(ctx, hexc('#e63946'))
             ctx.rectangle(sx * 58 - 45 + sx * 12, 585, 90, 10); fs(ctx, (1, 1, 1, 1), 4)
@@ -243,20 +267,14 @@ def kid(ctx, t, st):
     def draw_arms():
         for side, sx in (('l', -105), ('r', 105)):
             a1, a2 = arms[side]
-            (hx, hy), a = limb(ctx, (sx, 50), a1, 135, a2, 120, skin, 44)
+            (hx, hy), a = limb(ctx, (sx, 50), a1, 135, a2, 120, skin, 44, sleeve=hexc('#ffc93c'))
             hands[side] = (hx, hy)
-        for side in ('l', 'r'):
-            hx, hy = hands[side]; ell(ctx, hx, hy, 30, 30); fs(ctx, skin)
     if not st.get('arms_front'): draw_arms()
     ctx.save(); ctx.scale(1, 1 + breathe)
     ctx.move_to(-110, 10); ctx.curve_to(-140, 100, -140, 250, -120, 330); ctx.line_to(120, 330)
     ctx.curve_to(140, 250, 140, 100, 110, 10); ctx.close_path(); fs(ctx, hexc('#ffc93c'))
     ell(ctx, 0, 150, 34, 34); fs(ctx, hexc('#ff6b35'), 6)
     ctx.move_to(-122, 330); ctx.line_to(122, 330); ctx.line_to(118, 420); ctx.line_to(-118, 420); ctx.close_path(); fs(ctx, hexc('#2e86ab'))
-    for sx in (-1, 1):  # sleeves
-        a1 = arms['l' if sx < 0 else 'r'][0]
-        ctx.save(); ctx.translate(sx * 100, 52); ctx.rotate(math.radians(-a1))
-        rrect(ctx, -30, -24, 60, 62, 22); fs(ctx, hexc('#ffc93c'), 7); ctx.restore()
     ctx.restore()
     if st.get('arms_front'): draw_arms()
     ctx.save(); ctx.translate(st.get('shiver', 0) * math.sin(t * 75) * 5, -8 + math.sin(t * 2.8) * 3 - talk * 7)
@@ -267,7 +285,7 @@ def kid(ctx, t, st):
     # spiky hair
     ctx.move_to(-145, hy - 10)
     pts = [(-150, -110), (-110, -120), (-95, -175), (-50, -140), (-20, -195), (15, -145), (60, -185), (75, -130), (130, -150), (120, -95), (150, -60), (145, -10)]
-    for px, py in pts: ctx.line_to(px, hy + py)
+    for qx, qy in pts: ctx.line_to(qx, hy + qy)
     ctx.curve_to(120, hy - 70, -60, hy - 90, -145, hy - 10); ctx.close_path(); fs(ctx, hexc('#2b2320'), 7)
     for sx in (-1, 1): eye(ctx, sx * 52, hy + 5, 38, st, sx, t)
     b = BROWS[st.get('brow', 'neutral')]
@@ -286,9 +304,9 @@ def sweat(ctx, x, y, t, n=3, seed=1, scale=1.0):
     rnd = random.Random(seed)
     for i in range(n):
         ph = (t * 0.9 + rnd.random()) % 1.0
-        px = x + rnd.uniform(-120, 120) * scale; py = y + rnd.uniform(-60, 40) * scale + ph * 160 * scale
+        sx_ = x + rnd.uniform(-120, 120) * scale; sy_ = y + rnd.uniform(-60, 40) * scale + ph * 160 * scale
         a = 1 - ph
-        ctx.save(); ctx.translate(px, py); ctx.scale(scale, scale)
+        ctx.save(); ctx.translate(sx_, sy_); ctx.scale(scale, scale)
         ctx.move_to(0, -26); ctx.curve_to(16, 0, 16, 18, 0, 18); ctx.curve_to(-16, 18, -16, 0, 0, -26)
         ctx.set_source_rgba(0.55, 0.85, 1, a); ctx.fill_preserve(); ctx.set_source_rgba(*INK[:3], a); ctx.set_line_width(5); ctx.stroke()
         ctx.restore()
@@ -377,7 +395,7 @@ def envelope(path, fps=FPS):
     z = np.array([np.mean(np.abs(np.diff(np.sign(s[i * hop:(i + 1) * hop])))) if len(s[i * hop:(i + 1) * hop]) > 2 else 0 for i in range(n)])
     z = np.clip(z / (np.percentile(z, 90) + 1e-6), 0, 1)
     e = e / (np.percentile(e, 95) + 1e-6)
-    e = np.clip((e - 0.12) / 0.8, 0, 1)
+    e = np.clip((e - 0.18) / 0.75, 0, 1)
     # smooth a bit, keep snappy
     out = e.copy()
     for i in range(1, len(e)): out[i] = max(e[i], out[i - 1] * 0.55)
