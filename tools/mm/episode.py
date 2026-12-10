@@ -85,6 +85,11 @@ VOICE_FX = {
     "mummy": "highpass=f=120",
 }
 
+# "voice_soft": true on an episode: take the edge off loud/shouted takes (less hiss and
+# harshness on top, gentle compression so shouts don't jump out, a little quieter overall)
+SOFT_VOICE_FX = ("highshelf=f=4500:g=-4,lowpass=f=10500,"
+                 "acompressor=threshold=0.1:ratio=2.5:attack=10:release=160,volume=0.92")
+
 LABELS = {
     "bablu": "BABLU", "guddu": "GUDDU", "bholu": "BHOLU", "bhoot": "भूतू",
     "mummy": "मम्मी", "papa": "पापा", "aunty": "शर्मा आंटी", "bhaiya": "काउंटर वाला भैया",
@@ -153,10 +158,9 @@ def expressiveness(x: np.ndarray, text: str) -> float:
 
 
 def pick_take(ep: dict, line_no: int, who: str, text: str, fx: str | None) -> tuple[Path | None, np.ndarray | None]:
-    """Creator's own file (NN_who.mp3) always wins; otherwise the most expressive _tN take."""
+    """Most expressive _tN take. A plain NN_who.mp3 is only used when no _tN takes exist
+    (older episodes); to force your own recording over new takes, set "audio" on the beat."""
     own = take_path(ep, line_no, who)
-    if own.exists():
-        return own, trim_silence(decode(own, fx))
     best = (None, None, -1e18)
     for k in range(1, 10):
         p = take_path(ep, line_no, who, k)
@@ -166,6 +170,8 @@ def pick_take(ep: dict, line_no: int, who: str, text: str, fx: str | None) -> tu
         sc = expressiveness(x, text)
         if sc > best[2]:
             best = (p, x, sc)
+    if best[0] is None and own.exists():
+        return own, trim_silence(decode(own, fx))
     return best[0], best[1]
 
 
@@ -244,13 +250,20 @@ def build_timeline(ep_id: str, fps: int = 30, need_audio: bool = False) -> Timel
             if who and text:
                 line_no += 1
                 beat.who, beat.text, beat.line_no = who, text, line_no
+                fx = VOICE_FX.get(who)
+                # optional pace-up without pitch change: per-beat "tempo" or episode "voice_tempo"
+                tempo = float(b.get("tempo", ep.get("voice_tempo", 1.0)))
+                if abs(tempo - 1.0) > 1e-3:
+                    fx = f"{fx},atempo={tempo}" if fx else f"atempo={tempo}"
+                if ep.get("voice_soft"):
+                    fx = f"{fx},{SOFT_VOICE_FX}" if fx else SOFT_VOICE_FX
                 if b.get("audio"):
                     audio = Path(b["audio"])
                     if not audio.is_absolute():
                         audio = ROOT / audio
-                    samples = trim_silence(decode(audio, VOICE_FX.get(who))) if audio.exists() else None
+                    samples = trim_silence(decode(audio, fx)) if audio.exists() else None
                 else:
-                    audio, samples = pick_take(ep, line_no, who, text, VOICE_FX.get(who))
+                    audio, samples = pick_take(ep, line_no, who, text, fx)
                     audio = audio or take_path(ep, line_no, who)
                 if samples is not None:
                     beat.audio = audio

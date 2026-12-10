@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
-from . import art, sfx
+from . import art, sfx, rig3d
 from .episode import COLORS, LABELS, MAIN_CAST, SR, Timeline, build_timeline, write_publishing, write_srt
 
 ROOT = art.ROOT
@@ -153,6 +153,27 @@ def sprite(name: str, pose: str, mouth: float, height: int, tint: str | None, an
     return SPRITES.get((name, pose, mouth, height, tint, angle, flip), make)
 
 
+@lru_cache(maxsize=600)
+def rig_sprite(name: str, viseme: int, blink: bool, tilt: float, dy: int, arm: int, squash: float,
+               height: int, angle: int, flip: bool) -> Image.Image:
+    """Clean mode: the 3D art cut into moving parts (tools/mm/rig3d.py), cropped like CharArt."""
+    height = max(40, int(round(height / 6) * 6))
+    fig = rig3d.figure(name, rig3d.RigPose(viseme=viseme, blink=blink, head_tilt=tilt, head_dy=dy,
+                                           arm=arm, squash=squash))
+    im = fig.crop(char_art(name).box)
+    w = max(1, round(im.width * height / im.height))
+    im = im.resize((w, height), Image.Resampling.LANCZOS)
+    if flip:
+        im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    if angle:
+        im = im.rotate(angle, resample=Image.Resampling.BICUBIC, expand=True)
+    return im
+
+
+# per-character rig motion: (speaking head tilt deg, speaking head bob px, arm (centre, swing) speaking, arm idle swing)
+RIG_MOTION = {"bablu": (5.0, 9, (-1, 6), 2), "guddu": (4.0, 8, (4, 4), 2), "bholu": (2.0, 3, (0, 0), 0)}
+
+
 # ---------------------------------------------------------------- layout
 @dataclass
 class Place:
@@ -197,6 +218,19 @@ def _layout(cast: list[str], shot: str, speaker: str | None) -> dict[str, Place]
     xs = {1: [540], 2: [320, 770], 3: [190, 540, 890], 4: [150, 400, 680, 930]}.get(n, [540])
     hs = {1: 1500, 2: 1250, 3: 1020, 4: 900}.get(n, 900)
     return {c: Place(x, 1900, hs) for c, x in zip(on, xs)}
+
+
+@lru_cache(maxsize=32)
+def banner_image(text: str, size: int, bg=(255, 255, 255, 245), fg=(18, 18, 18)) -> Image.Image:
+    """Persistent rounded label box (top hook banner / bottom sticker), as in the creator's reference edit."""
+    f = art.font(size, "ExtraBold")
+    box = f.getbbox(text)
+    w, h = box[2] - box[0] + 56, box[3] - box[1] + 30
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 22, fill=bg, outline=(18, 18, 18), width=4)
+    d.text((28 - box[0], 15 - box[1]), text, font=f, fill=fg)
+    return im
 
 
 def lerp_place(a: Place, b: Place, u: float) -> Place:
@@ -285,6 +319,9 @@ class Renderer:
         self.ep = self.tl.ep
         self.beats = self.tl.beats
         self.cast_default = self.ep.get("cast", list(MAIN_CAST))
+        # "style": "clean" = rigged movement (head, blinks, mouth shapes, arm), no colour flashes,
+        # fewer stickers/labels, smooth camera glides instead of hard cuts
+        self.clean = self.ep.get("style") == "clean"
         self._scene_state()
 
     # -- precompute per-beat cast, layout, props
@@ -292,6 +329,7 @@ class Renderer:
         self.beat_layout = []
         self.beat_props = []
         self.beat_hidden = []
+        self.beat_alt = []
         hidden: set[str] = set()
         props: dict[str, dict] = {}
         last_amount = 0
@@ -300,7 +338,8 @@ class Renderer:
             scene = self.ep["scenes"][b.scene]
             if b.scene != prev_scene:
                 props = {}
-                hidden = set()
+                # "hidden": cast members off screen until a later enter_ move
+                hidden = set(scene.get("hidden", []))
                 prev_scene = b.scene
             for n_, mv in (b.data.get("move") or {}).items():
                 if mv.startswith("enter_"):
@@ -313,7 +352,22 @@ class Renderer:
             d = b.data
             speaker = b.who if b.who in cast else None
             shot = d.get("shot", scene.get("shot", "auto"))
+            fast = self.ep.get("edit") == "fast_cuts"
+            visible = [c for c in cast if c not in hidden]
+            if fast and "shot" not in d and "shot" not in scene and speaker and len(visible) > 1:
+                # fast-cut edit (creator reference 2026-12-10): every line is a new shot.
+                # Alternate speaker close-up / wide; on long lines cut to a reaction shot of a listener.
+                self._shot_n = getattr(self, "_shot_n", 0) + 1
+                shot = f"close:{speaker}" if self._shot_n % 3 else "wide"
             self.beat_layout.append(layout(cast, shot, speaker, bool(scene.get("table"))))
+            alt = None
+            if fast and speaker and (b.end - b.start) > 2.2 and len(visible) > 1 and "shot" not in d:
+                listeners = [c for c in visible if c != speaker]
+                react = (d.get("react") or {})
+                who_r = next((c for c in listeners if c in react), listeners[self._shot_n % len(listeners)] if listeners else None)
+                if who_r:
+                    alt = (b.start + (b.end - b.start) * 0.62, layout(cast, f"close:{who_r}", None, bool(scene.get("table"))))
+            self.beat_alt.append(alt)
             if d.get("clear_props"):
                 props = {}
             for p in (d.get("props") or ([d["prop"]] if d.get("prop") else [])):
@@ -364,14 +418,20 @@ class Renderer:
         sy = 1.0 + 0.007 * math.sin(2 * math.pi * 0.33 * t + seed)
         angle = 0
         tint = None
-        if speaking:
+        if self.clean:
+            sy = 1.0  # breathing as a small rise instead of a size change (no 12-px size steps)
+            y -= 4 * math.sin(2 * math.pi * 0.3 * t + seed)
+        elif speaking:
             y -= 7 * abs(math.sin(lt * 7.5 + seed))
         if emo == "shock":
             y -= 90 * math.exp(-lt * 6) * math.sin(min(lt * 14, math.pi))
             h *= 1.0 + 0.05 * math.exp(-lt * 5)
         elif emo == "angry":
-            x += 9 * math.sin(lt * 80)
-            tint = "red" if (lt * 4) % 1 < 0.5 else None
+            if self.clean:
+                x += 4 * math.sin(lt * 38) * math.exp(-lt * 2.5)
+            else:
+                x += 9 * math.sin(lt * 80)
+                tint = "red" if (lt * 4) % 1 < 0.5 else None
         elif emo == "sad":
             y += 26
             h *= 0.97
@@ -428,39 +488,76 @@ class Renderer:
             elif move == "grow":
                 h *= 1 + 0.35 * ease(u)
             elif move == "tremble":
-                x += 6 * math.sin(lt * 95)
+                x += (3 * math.sin(lt * 45)) if self.clean else 6 * math.sin(lt * 95)
             elif move == "float":
                 y -= 60 * ease(u) + 12 * math.sin(lt * 4)
             elif move == "lean_in":
                 x += (540 - x) * 0.3 * ease(u)
                 h *= 1 + 0.1 * ease(u)
+        if self.clean:
+            tint = None
+        self._speaking, self._lt = speaking, lt
         pose = POSE_FOR_EMO.get(emo, "base") if emo else "base"
         if pose not in char_art(name).poses():
             pose = "base"
         self._flip_spin = flip_spin
         return x, y, h * sy, mouth, pose, angle, tint, emo
 
+    def rig_pose(self, name, mouth, emo, t, x, places, b):
+        """Rig controls for one frame: (viseme, blink, head tilt, head bob, arm, squash)."""
+        seed = ORDER.get(name, 5)
+        tilt_amp, bob_amp, (arm_c, arm_sw), arm_idle = RIG_MOTION.get(name, (3.0, 6, (0, 0), 0))
+        speaking, lt = self._speaking, self._lt
+        viseme = 0
+        if speaking and mouth > 0.12:
+            pick = (int(lt * 12) * 7 + seed * 3) % 4
+            viseme = [3, 2, 4, 3][pick] if mouth > 0.55 else [1, 2, 1, 4][pick]
+        blink = ((t + seed * 0.77) % (2.9 + 0.35 * seed)) < 0.11
+        if speaking:
+            tilt = tilt_amp * math.sin(lt * 5.2 + seed)
+            dy = -bob_amp * mouth
+            arm = arm_c + arm_sw * math.sin(lt * 3.9 + seed)
+        else:
+            tilt = 1.2 * math.sin(t * 1.5 + seed)
+            dy = 0.0
+            arm = arm_c * (arm_sw > 0) + arm_idle * math.sin(t * 1.2 + seed)
+            if b.who and b.who != name and b.who in places:  # look towards whoever is talking
+                tilt += 2.5 if places[b.who].cx < x else -2.5
+        squash = 0.0
+        if emo == "shock" and b.who == name and lt < 0.25:
+            squash = -1 + lt * 4
+        return (viseme, blink, round(tilt * 2) / 2, int(round(dy)), int(round(arm)), round(squash, 1))
+
     def draw_characters(self, frame: Image.Image, i_beat: int, t: float) -> dict:
         b = self.beats[i_beat]
         target = self.beat_layout[i_beat]
         prev = self.beat_layout[i_beat - 1] if i_beat > 0 and self.beats[i_beat - 1].scene == b.scene else target
-        u = (t - b.start) / 0.22
+        u = (t - b.start) / (0.32 if self.clean else 0.22)
+        if self.ep.get("edit") == "fast_cuts":
+            if not self.clean:
+                u = 1.0  # hard cut, no camera glide
+            alt = self.beat_alt[i_beat]
+            if alt and t >= alt[0]:
+                target = alt[1]
         heads = {}
         order = sorted(target, key=lambda n: (n == b.who, ORDER.get(n, 9)))
         for name in order:
             place = target[name]
             if name in prev:
                 place = lerp_place(prev[name], place, u)
+            if name in self.beat_hidden[i_beat]:
+                continue
             if name == "bhoot":
                 heads[name] = self.draw_bhoot(frame, place, i_beat, t)
-                continue
-            if name in self.beat_hidden[i_beat]:
                 continue
             x, y, h, mouth, pose, angle, tint, emo = self.char_state(name, place, i_beat, t)
             flip = bool(self.ep["scenes"][b.scene].get("flip", {}).get(name, False)) ^ self._flip_spin
             if angle and abs(angle) > 30:
                 angle = int(round(angle / 3) * 3)
-            im = sprite(name, pose, mouth, int(h), tint, angle, flip)
+            if self.clean and name in rig3d.SPECS:
+                im = rig_sprite(name, *self.rig_pose(name, mouth, emo, t, x, target, b), int(h), angle, flip)
+            else:
+                im = sprite(name, pose, mouth, int(h), tint, angle, flip)
             left = int(x - im.width / 2)
             top = int(y - im.height)
             frame.alpha_composite(im, (left, top)) if left >= 0 and top >= 0 else self._paste_clipped(frame, im, left, top)
@@ -473,6 +570,8 @@ class Renderer:
     @staticmethod
     def _paste_clipped(frame, im, left, top):
         crop = (max(0, -left), max(0, -top), im.width, im.height)
+        if crop[0] >= crop[2] or crop[1] >= crop[3]:
+            return  # fully off screen (e.g. mid enter_/exit_ move)
         part = im.crop(crop)
         frame.alpha_composite(part, (max(0, left), max(0, top)))
 
@@ -487,12 +586,35 @@ class Renderer:
             else:
                 mouth = 1.0 if (lt * 3.6) % 1 < 0.45 else 0.2
         emo = b.data.get("emo") if b.who == "bhoot" else (b.data.get("react") or {}).get("bhoot", "neutral")
-        h = int(place.height * 0.82 / 12) * 12
-        im = draw_bhoot_cached(h, round(mouth * 2) / 2, round(t * 6) / 6, emo or "neutral", self.ep.get("bhoot_style", "bhootu"))
         x = place.cx
         y = place.foot - place.height * 0.18 - 25 * math.sin(t * 2.2)
+        scale = 1.0
         if emo == "shock":
             y -= 80 * math.exp(-lt * 6) * math.sin(min(lt * 14, math.pi))
+        move = (b.data.get("move") or {}).get("bhoot")
+        if move:
+            dur = float(b.data.get("move_dur", 0.45))
+            u = min(1.0, max(0.0, lt / dur))
+            side = 1 if move.endswith("right") else -1
+            if move.startswith("enter_"):
+                x += side * 900 * (1 - ease(u))
+            elif move.startswith(("exit_", "run_")):
+                x += side * 1400 * u ** 1.6
+            elif move == "jump":
+                y -= 240 * math.sin(math.pi * u)
+            elif move == "tremble":
+                x += 9 * math.sin(lt * 95)
+            elif move == "shrink":
+                scale = 1 - 0.45 * ease(u)
+            elif move == "grow":
+                scale = 1 + 0.35 * ease(u)
+            elif move == "float":
+                y -= 90 * ease(u) + 14 * math.sin(lt * 4)
+            elif move.startswith("knock"):
+                x += side * 160 * math.exp(-lt * 4) * min(1.0, lt * 10)
+                y += 30 * math.exp(-lt * 4) * min(1.0, lt * 10)
+        h = int(place.height * 0.82 * scale / 12) * 12
+        im = draw_bhoot_cached(h, round(mouth * 2) / 2, round(t * 6) / 6, emo or "neutral", self.ep.get("bhoot_style", "bhootu"))
         left, top = int(x - im.width / 2), int(y - im.height)
         self._paste_clipped(frame, im, left, top)
         return (x, top + im.height * 0.3, im.height * 0.16, emo)
@@ -543,7 +665,7 @@ class Renderer:
         emotes = dict(b.data.get("emote", {})) if isinstance(b.data.get("emote"), dict) else {}
         if isinstance(b.data.get("emote"), str) and b.who:
             emotes[b.who] = b.data["emote"]
-        auto = {"shock": "shock", "confused": "question", "angry": "anger", "cold": "cold"}
+        auto = {} if self.clean else {"shock": "shock", "confused": "question", "angry": "anger", "cold": "cold"}
         for name, (hx, hy, r, emo) in heads.items():
             kind = emotes.get(name) or auto.get(emo or "")
             if kind:
@@ -563,6 +685,12 @@ class Renderer:
                 paste_center(frame, pill, 540, 175)
             pulse = 1 + 0.04 * math.sin(t * 9)
             paste_center(frame, text_image(self.ep["hook_text"], int(self.ep.get("hook_size", 128))), 540, 320, pulse * ease(t / 0.18) + 0.001, -2)
+        if self.ep.get("hook_banner") and self.ep.get("hook_text") and t >= float(self.ep.get("hook_seconds", 2.4)):
+            ban = banner_image(self.ep.get("banner_text", self.ep["hook_text"]), 58)
+            paste_center(frame, ban, 540, 150)
+        if self.ep.get("end_sticker") and t >= 1.0 and not self.clean:
+            st = banner_image(self.ep["end_sticker"], 44, bg=(20, 20, 28, 225), fg=(255, 255, 255))
+            paste_center(frame, st, 540, 1835)
         if d.get("text"):
             img = text_image(d["text"], int(d.get("text_size", 120)), tuple(d.get("text_color", (255, 214, 64))))
             scale = 0.3 + 0.7 * ease(lt / 0.16) + 0.08 * math.exp(-lt * 8)
@@ -573,7 +701,7 @@ class Renderer:
             frame.alpha_composite(ov)
             paste_center(frame, text_image(d["card"], 110, fill=(255, 247, 232)), 540, 900, 0.8 + 0.2 * a)
         offscreen = b.who and b.start <= t < b.end and b.who not in self.beat_layout[i_beat] and b.who != "bhoot"
-        if offscreen:
+        if offscreen and not self.clean:
             label = f"{LABELS.get(b.who, b.who)} (ऑफ़-स्क्रीन)"
             img = text_image(label, 48, fill=COLORS.get(b.who, (255, 255, 255)), stroke=7)
             wob = 6 * math.sin(t * 20)
@@ -593,12 +721,16 @@ class Renderer:
         focus = (540, 760)
         if b.who in heads:
             focus = heads[b.who][:2]
+        if self.clean:
+            fx = [f for f in fx if f != "whip"]
+            # slow push-in on every line keeps the frame alive without jumps
+            z *= 1 + 0.035 * ease(min(1.0, lt / max(1.0, b.slot_end - b.start)))
         if "zoom" in fx:
-            z *= 1 + 0.14 * ease(lt / 0.12) * (0.75 + 0.25 * math.exp(-lt * 2))
+            z *= 1 + (0.07 if self.clean else 0.14) * ease(lt / (0.2 if self.clean else 0.12)) * (0.75 + 0.25 * math.exp(-lt * 2))
         if "slowzoom" in fx:
             z *= 1 + 0.10 * min(1.0, lt / max(0.5, b.slot_end - b.start))
         if "shake" in fx:
-            k = 26 * math.exp(-lt * 4)
+            k = (12 if self.clean else 26) * math.exp(-lt * 4)
             sx, sy = k * math.sin(lt * 63), k * math.cos(lt * 51)
         if "flash" in fx:
             flash = max(0.0, 0.7 - lt * 4)

@@ -69,6 +69,14 @@ Speakers: `bablu, guddu, bholu, bhoot` (on screen) and `mummy, papa, aunty, bhai
 - **Interruptions:** a negative `"pause"` on a line makes the next line start before it ends (e.g. `-0.35`). Both voices play; both mouths move.
 - **Write for speaking:** short lines, `!!`, `?!`, `...`, and one-word reactions (`अबे!`, `मम्मी!!`, `हैं?!`) as their own beats.
 
+## Clean style (rigged movement)
+
+Set `"style": "clean"` on an episode (first used on ep004, 10 Dec):
+- Bablu, Guddu and Bholu are drawn through `tools/mm/rig3d.py`: head tilt and bob while talking, 5 mouth shapes from the voice, blinks, a small arm gesture, a head turn towards whoever is talking, and squash on shock. Rig points: `characters/rig/rig_points.md`; per-character motion amounts: `RIG_MOTION` in `render.py` (Bholu's thumbs-up arm and Guddu's backward swing stay still, because the art has nothing behind them).
+- No red/blue colour flashes, softer shakes, no auto emoji stickers (an explicit `"emote"` still shows), no "(ऑफ़-स्क्रीन)" label, no bottom end sticker.
+- Shots glide (0.32 s) instead of hard cuts, slow push-in on every line, no whip blur.
+- `"voice_soft": true` takes the edge off loud takes (high-shelf cut, gentle compression).
+
 ## Sound kit
 
 `python tools/mm.py sfx --list` lists every cue. All of them are synthesized by `tools/mm/sfx.py` (no samples, no licence needed). Listen to the whole kit in `audio/sfx_kit/_preview_all.mp3` (index: `_preview_index.txt`). To use a better recorded sound, put it in `audio/library/<cue>.wav|mp3` (it overrides the synthesized one) and log its source and licence in `content/assets/credits.md`.

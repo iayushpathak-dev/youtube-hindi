@@ -7,7 +7,7 @@
  "premise": "Bablu says he'll be out in 5 minutes; mummy keeps adding errands while his friends wait.",
  "payoff": "When he finally arrives, Bholu has to leave because his mummy called.",
  "hypothesis": "A universally shared family moment drives shares and comments.",
- "hook_text": "मम्मी के 5 मिनट ⏰",
+ "hook_text": "मम्मी के 5 मिनट",
  "description": "बबलू ने बोला 5 मिनट। मम्मी ने बोला... बस एक काम और।",
  "pinned_comment": "मम्मी का सबसे लंबा '5 मिनट' कितने का था? 👇",
  "cast": [
@@ -28,7 +28,8 @@
      "props": [
       {
        "name": "phone",
-       "slot": "center"
+       "slot": "center",
+       "once": true
       }
      ],
      "fx": [
@@ -42,7 +43,10 @@
       ]
      ],
      "tone": "excited",
-     "pause": -0.35
+     "pause": -0.35,
+     "move": {
+      "bablu": "jump"
+     }
     },
     {
      "who": "mummy",
@@ -54,7 +58,17 @@
        0.5
       ]
      ],
-     "tone": "shout"
+     "tone": "shout",
+     "props": [
+      {
+       "name": "sign",
+       "label": "दूध",
+       "slot": "left"
+      }
+     ],
+     "react": {
+      "bablu": "confused"
+     }
     },
     {
      "who": "bablu",
@@ -85,7 +99,17 @@
      "react": {
       "bablu": "sad"
      },
-     "tone": "happy"
+     "tone": "happy",
+     "move": {
+      "bablu": "tremble"
+     },
+     "props": [
+      {
+       "name": "sign",
+       "label": "धनिया",
+       "slot": "right"
+      }
+     ]
     },
     {
      "who": "bablu",
@@ -122,7 +146,17 @@
      "emote": {
       "bablu": "anger"
      },
-     "tone": "excited"
+     "tone": "excited",
+     "move": {
+      "bablu": "shrink"
+     },
+     "props": [
+      {
+       "name": "sign",
+       "label": "कपड़े",
+       "slot": "left"
+      }
+     ]
     },
     {
      "who": "bablu",
@@ -151,19 +185,46 @@
      "who": "mummy",
      "say": "ज़्यादा बोल मत! और नहा के जा। पूरा दिन धूल में घूमता है।",
      "react": {
-      "bablu": "shock"
+      "bablu": "cold"
      },
      "fx": [
-      "zoom"
+      "zoom",
+      "shake"
      ],
      "sfx": [
       [
        "splash",
-       2.0,
-       0.6
+       1.9,
+       0.7
+      ],
+      [
+       "bonk",
+       1.95,
+       0.5
       ]
      ],
-     "tone": "angry"
+     "tone": "angry",
+     "move": {
+      "bablu": "tremble"
+     },
+     "props": [
+      {
+       "name": "bucket",
+       "x": 540,
+       "y": -160,
+       "size": 380,
+       "angle": 180,
+       "path": {
+        "to": [
+         540,
+         430
+        ],
+        "dur": 0.32,
+        "vanish": true
+       }
+      }
+     ],
+     "text": "छपाक!"
     }
    ]
   },
@@ -191,7 +252,10 @@
        0,
        0.4
       ]
-     ]
+     ],
+     "move": {
+      "guddu": "tremble"
+     }
     }
    ]
   },
@@ -218,7 +282,19 @@
        0.6
       ]
      ],
-     "tone": "smug"
+     "tone": "smug",
+     "move": {
+      "bablu": "enter_right"
+     },
+     "move_dur": 0.6,
+     "props": [
+      {
+       "name": "sign",
+       "label": "दूध+धनिया+कपड़े",
+       "slot": "left",
+       "once": true
+      }
+     ]
     },
     {
      "who": "guddu",
@@ -232,7 +308,11 @@
       ]
      ],
      "tone": "sarcastic",
-     "pause": 0.45
+     "pause": 0.45,
+     "fx": [
+      "shake"
+     ],
+     "text": "2:17:00"
     },
     {
      "who": "bablu",
@@ -248,7 +328,8 @@
      "props": [
       {
        "name": "phone",
-       "slot": "center"
+       "slot": "center",
+       "once": true
       }
      ],
      "react": {
@@ -270,7 +351,7 @@
        0.5
       ]
      ],
-     "pause": 0.5,
+     "pause": -0.3,
      "tone": "sad"
     },
     {
@@ -283,10 +364,59 @@
       "shake"
      ],
      "pause": 0.3
+    },
+    {
+     "act": 0.7,
+     "move": {
+      "bholu": "exit_right"
+     },
+     "move_dur": 0.7,
+     "react": {
+      "bablu": "sad",
+      "guddu": "sad"
+     },
+     "sfx": [
+      [
+       "whoosh_fast",
+       0,
+       0.6
+      ]
+     ]
+    },
+    {
+     "act": 0.9,
+     "move": {
+      "guddu": "faint_left"
+     },
+     "move_dur": 0.5,
+     "react": {
+      "bablu": "confused"
+     },
+     "text": "दो घंटे सत्रह मिनट...",
+     "fx": [
+      "shake"
+     ],
+     "sfx": [
+      [
+       "bonk",
+       0.15,
+       0.6
+      ],
+      [
+       "sad_trombone",
+       0.3,
+       0.5
+      ]
+     ]
     }
    ]
   }
  ],
  "takes": 3,
- "voice_notes": "10 Dec: lines re-written for speaking (tones, interjections, interruptions). Each line is generated 3x; renderer keeps the most expressive take."
+ "voice_notes": "10 Dec: lines re-written for speaking (tones, interjections, interruptions). Each line is generated 3x; renderer keeps the most expressive take.",
+ "edit": "fast_cuts",
+ "hook_banner": true,
+ "end_sticker": "आख़िर तक देखना!",
+ "style": "clean",
+ "voice_soft": true
 }
