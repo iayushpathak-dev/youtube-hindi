@@ -6,6 +6,6 @@ ep = sys.argv[1]; ids = sys.argv[2:]
 S = json.load(open(f"{ep}/script.json"))
 for ln in S["lines"]:
     if ids and ln["id"] not in ids: continue
-    r = asr(f"{ep}/audio/{ln['id']}.wav", generate_kwargs={"language": "hindi", "task": "transcribe"})
+    r = asr(f"{ep}/{__import__('os').environ.get('ADIR','audio')}/{ln['id']}.wav", generate_kwargs={"language": "hindi", "task": "transcribe"})
     want = ln.get("say") or " ".join(p[0] for p in ln["parts"]).replace("ऽ", "")
     print(ln["id"], "| want:", want, "| heard:", r["text"].strip(), flush=True)

@@ -17,6 +17,7 @@ pip install --break-system-packages kokoro-onnx soundfile cairocffi opencv-pytho
 # model files (not stored in git, ~350 MB) from github.com/thewh1teagle/kokoro-onnx releases, tag model-files-v1.0:
 #   kokoro-v1.0.onnx, voices-v1.0.bin  -> put in $KOKORO_DIR (default /home/claude/models)
 python3 tts3.py ep01_ac_remote [l01 ..]       # MAIN: Chatterbox multilingual (MIT) Hindi with emotion exaggeration
+python3 toon.py ep01_ac_remote                # cartoon voice layer: per-character pitch+formant, pace, pitch bends, fx (audio_raw -> audio)
 python3 asr_check.py ep01_ac_remote           # Whisper-small transcribes every line; regenerate any garbled one with a new seed
 # needs: pip install chatterbox-tts ; huggingface.co + *.hf.co allowed for model download
 python3 ep01_ac_remote/render.py --stills     # check one still per shot first
@@ -35,7 +36,7 @@ ffmpeg -i build/video_only.mp4 -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a
 ## Episodes
 | # | Topic | File | Status |
 |---|-------|------|--------|
-| 01 | Har Indian Papa aur AC ka Remote | ep01_ac_remote/EP01_AC_Remote.mp4 (42 s) | v3 (Chatterbox emotional voices, clean D-shape mouths, constant line width, mitten hands) 10 Dec 2026, not uploaded |
+| 01 | Har Indian Papa aur AC ka Remote | ep01_ac_remote/EP01_AC_Remote.mp4 (42 s) | v4 cartoon-dub voices + 2 new punches (Hain?!, WiFi password threat), 52.8 s, 10 Dec 2026, not uploaded |
 
 ## Learnings
 - 10 Dec 2026, creator on EP01 v1: story/context good; animation weak in places; voice should be funnier and more realistic.
@@ -44,3 +45,7 @@ ffmpeg -i build/video_only.mp4 -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a
 - 10 Dec 2026, creator on EP01 v2: mouth sometimes a round circle, not clean; Piper voice not funny at all.
   Fixes: mouths are now closed curve or flat-top D shape (2 sizes only), screen-constant outlines, mitten hands, short sleeves;
   voices moved to Chatterbox with emotion exaggeration, every line checked with Whisper.
+- 10 Dec 2026, creator on EP01 v3: voice still not fun; wants "epic" cartoon voices like Indian TV cartoons (Motu Patlu, Pakdam Pakdai) - learn the style only, no copyright issues.
+  Style rules now: exaggerated delivery (Chatterbox exaggeration 1.3-1.7), each character a clearly different cartoon voice (Kid +5.5 semitones fast, Papa -3 semitones heavy, Narrator energetic with slight echo),
+  pitch bends on begging/shouting, cartoon SFX on every beat (boing, slide whistle, dun-dun-DUN sting), double-take reaction shots, a silly escalating final threat.
+  Never copy any show's voices, catchphrases, music or characters.

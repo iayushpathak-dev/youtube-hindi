@@ -356,8 +356,19 @@ def text_w(ctx, s, size, font='Montserrat'):
 
 def caption(ctx, cap, prog, y=1360, size=68):
     """Word-by-word caption. Words in CAPS (len>1) or digits are yellow. prog 0..1 within the line."""
-    words = cap.split()
-    n = len(words); shown = min(n, int(prog * n * 1.08) + 1)
+    allw = cap.split(); N = len(allw)
+    cur_i = min(N - 1, int(prog * N * 1.08))
+    # rolling chunks of <= 5 words so a long line never covers the frame
+    chunks, st = [], 0
+    while st < N:
+        en = min(N, st + 5)
+        for k in range(st + 2, en):
+            if allw[k - 1][-1] in '.!?,': en = k; break
+        chunks.append((st, en)); st = en
+    c0, c1 = next(c for c in chunks if c[0] <= cur_i < c[1])
+    words = allw[c0:c1]; n = len(words)
+    prog = (prog * N * 1.08 - c0) / (n * 1.08)
+    shown = min(n, int(prog * n * 1.08) + 1)
     lines, cur, cw = [], [], 0
     sp = text_w(ctx, ' ', size) + 12
     for i, w in enumerate(words):
@@ -393,6 +404,7 @@ def envelope(path, fps=FPS):
     hop = sr // fps; n = len(s) // hop + 1
     e = np.array([np.sqrt(np.mean(s[i * hop:(i + 1) * hop] ** 2) + 1e-9) for i in range(n)])
     z = np.array([np.mean(np.abs(np.diff(np.sign(s[i * hop:(i + 1) * hop])))) if len(s[i * hop:(i + 1) * hop]) > 2 else 0 for i in range(n)])
+    e = np.nan_to_num(e); z = np.nan_to_num(z)
     z = np.clip(z / (np.percentile(z, 90) + 1e-6), 0, 1)
     e = e / (np.percentile(e, 95) + 1e-6)
     e = np.clip((e - 0.18) / 0.75, 0, 1)

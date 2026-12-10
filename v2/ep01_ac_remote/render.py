@@ -14,7 +14,7 @@ for lid in LINES:
 
 # shot: (name, line, pre, post)
 SHOTS = [('hook', 'l01', 0.0, 0.3), ('heat', 'l02', 0.1, 0.25), ('beg', 'l03', 0.05, 0.15), ('angry', 'l04', 0.05, 0.4),
-         ('whisper', 'l05', 0.2, 0.55), ('night_on', 'l06', 0.3, 0.15), ('proud', 'l07', 0.05, 0.4), ('card', 'l08', 0.1, 0.55),
+         ('whisper', 'l05', 0.2, 0.3), ('double', 'l05b', 0.0, 0.35), ('night_on', 'l06', 0.3, 0.15), ('proud', 'l07', 0.05, 0.4), ('card', 'l08', 0.1, 0.55),
          ('frozen', 'l09', 0.1, 0.3), ('reach', 'l10', 0.05, 0.15), ('snap', 'l11', 0.0, 0.5), ('end', 'l12', 0.3, 1.4)]
 TL = []; t0 = 0.0
 for name, lid, pre, post in SHOTS:
@@ -172,7 +172,7 @@ def shot_hook(ctx, t, lp, m, sh):
                                         'arms': {'l': (-25, 15), 'r': (20 + 145 * back_out(min(1, t * 2.6)), 10 + 6 * math.sin(t * 3))}, 'remote': 'r', 'glow': ease(t * 2) * (0.8 + 0.2 * math.sin(t * 5)), 'blink': blink_at(t, 1), 'gesture': None})
     sofa_front(ctx) if False else None
     ctx.identity_matrix()
-    stamp(ctx, 'PAPA KI PROPERTY', W / 2, 330, (lp - 0.55) * 2.2)
+    stamp(ctx, 'PAPA KI PROPERTY', W / 2, 330, (lp - 0.7) * 2.6)
 
 
 def shot_heat(ctx, t, lp, m, sh):
@@ -214,6 +214,19 @@ def shot_whisper(ctx, t, lp, m, sh):
     at(ctx, 600, 1000, 1.4, kid, t, {'eyes': 'open', 'brow': 'raised', 'mouth': m * 0.6, 'look': (-0.9, 0.1) if t < 0.9 else (0.0, 0.0), 'lean': -5, 'hand_mouth': 1, 'gesture': None, 'arms_front': True,
                                        'arms': {'l': (-15, 10), 'r': (150, 60)}, 'blink': blink_at(t, 4)})
     ctx.identity_matrix(); vignette(ctx, 0.85)
+
+
+def shot_double(ctx, t, lp, m, sh):
+    z = 1.0 + 0.25 * back_out(min(1, t * 6))
+    cam(ctx, 540, 760, z, max(0, 0.6 - t * 2), t)
+    ctx.set_source_rgba(*hexc('#ffd166')); ctx.paint()
+    rays(ctx, 540, 600, t * 2, (1, 1, 1), 18, 1800, 0.35)
+    at(ctx, 540, 1040, 1.5, papa, t, {'eyes': 'wide', 'brow': 'raised', 'mouth': m, 'look': (0.6, 0), 'legs': False, 'gesture': None,
+                                      'nod': -8 * back_out(min(1, t * 5)), 'arms': {'l': (-20, 10), 'r': (20, -10)}})
+    p = back_out(min(1, max(0, t - 0.1) * 5))
+    for i, (ch, x, y, a) in enumerate((('?', 300, 380, -0.3), ('!', 780, 360, 0.25), ('?', 860, 520, 0.35))):
+        ctx.save(); ctx.translate(x, y); ctx.rotate(a + 0.1 * math.sin(t * 8 + i)); ctx.scale(p, p)
+        txt(ctx, ch, 0, 0, 170, hexc('#e63946'), stroke=22); ctx.restore()
 
 
 def shot_night_on(ctx, t, lp, m, sh):

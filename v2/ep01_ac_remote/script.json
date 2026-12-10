@@ -1,309 +1,109 @@
 {
  "title": "Har Indian Ghar Ka AC Remote",
- "voices": {
-  "N": [
-   "rohan",
-   1.0
-  ],
-  "K": [
-   "rohan",
-   1.2
-  ],
-  "P": [
-   "rohan",
-   0.8
-  ]
- },
  "lines": [
   {
    "id": "l01",
    "who": "N",
-   "fx": "normal",
-   "cap": "Har Indian ghar mein AC ka remote... legally PAPA ki property hota hai!",
-   "parts": [
-    [
-     "हर इंडियन घर में",
-     1.0,
-     0.85,
-     1.0,
-     0.05
-    ],
-    [
-     "AC का रिमोट...",
-     1.04,
-     0.9,
-     1.0,
-     0.3
-    ],
-    [
-     "कानूनी तौर पर,",
-     0.97,
-     0.9,
-     1.0,
-     0.08
-    ],
-    [
-     "पापा की प्रॉपर्टी होता है!",
-     1.08,
-     0.88,
-     1.25,
-     0
-    ]
-   ],
-   "say": "हर इंडियन घर में, एसी का रिमोट... कानूनी तौर पर, पापा की प्रॉपर्टी होता है!",
-   "seed": 11
+   "fx": "epic",
+   "say": "हर इंडियन घर में एक चीज़ होती है... जिसे छूना मना है! एसी का रिमोट! ये है... पापा की प्रॉपर्टी!",
+   "cap": "Har Indian ghar mein ek cheez hoti hai... jise chhoona MANA hai! AC ka remote! Ye hai... PAPA ki property!",
+   "seed": 7
   },
   {
    "id": "l02",
    "who": "N",
-   "fx": "normal",
-   "cap": "Bahar 45 degree. Aur andar? Hum PIGHAL rahe hain.",
-   "parts": [
-    [
-     "बाहर पैंतालीस डिग्री।",
-     1.0,
-     0.85,
-     1.0,
-     0.2
-    ],
-    [
-     "और अंदर?",
-     1.1,
-     0.9,
-     1.1,
-     0.25
-    ],
-    [
-     "हम पिघल रहे हैं।",
-     0.93,
-     1.1,
-     0.95,
-     0
-    ]
-   ],
-   "say": "बाहर पैंतालीस डिग्री। और अंदर? हम पिघल रहे हैं।",
-   "seed": 11
+   "fx": "epic",
+   "say": "बाहर पैंतालीस डिग्री! और अंदर? हम... पिघल... रहे हैं!",
+   "cap": "Bahar 45 degree! Aur andar? Hum... PIGHAL... rahe hain!",
+   "seed": 7
   },
   {
    "id": "l03",
    "who": "K",
    "fx": "beg",
-   "cap": "Papaaa! AC chala do na... PLEASE!",
-   "parts": [
-    [
-     "पाऽऽपा!",
-     1.08,
-     1.0,
-     1.2,
-     0.1
-    ],
-    [
-     "AC चला दो ना...",
-     1.0,
-     0.9,
-     1.0,
-     0.05
-    ],
-    [
-     "प्लीऽऽज़!",
-     1.15,
-     1.0,
-     1.3,
-     0
-    ]
-   ],
-   "say": "पापा! एसी चला दो ना... प्लीज़!",
-   "seed": 11
+   "say": "पापा... पापा... पापा! एसी चला दो ना, प्लीज़!",
+   "cap": "Papa... papa... PAPA! AC chala do na, please!",
+   "seed": 7
   },
   {
    "id": "l04",
    "who": "P",
    "fx": "shout",
-   "cap": "Bijli ka bill... TERA BAAP bharega?!",
-   "parts": [
-    [
-     "बिजली का बिल...",
-     0.95,
-     1.05,
-     0.9,
-     0.25
-    ],
-    [
-     "तेरा बाप भरेगा?!",
-     1.12,
-     0.9,
-     1.5,
-     0
-    ]
-   ]
+   "say": "ए! बिजली का बिल... तेरा बाप भरेगा?!",
+   "cap": "Ae! Bijli ka bill... TERA BAAP bharega?!",
+   "seed": 7
   },
   {
    "id": "l05",
    "who": "K",
    "fx": "whisper",
+   "say": "आप ही तो हो...",
    "cap": "...aap hi toh ho.",
-   "parts": [
-    [
-     "आप ही तो हो...",
-     1.0,
-     1.05,
-     1.0,
-     0
-    ]
-   ]
+   "seed": 7
+  },
+  {
+   "id": "l05b",
+   "who": "P",
+   "fx": "shout",
+   "say": "हैं?! क्या बोला?!",
+   "cap": "HAIN?! Kya bola?!",
+   "seed": 7
   },
   {
    "id": "l06",
    "who": "N",
-   "fx": "normal",
-   "cap": "Phir raat ko... Papa KHUD AC chalate hain.",
-   "parts": [
-    [
-     "फिर रात को...",
-     0.97,
-     0.95,
-     1.0,
-     0.25
-    ],
-    [
-     "पापा खुद AC चलाते हैं।",
-     1.03,
-     0.88,
-     1.05,
-     0
-    ]
-   ],
-   "say": "फिर रात को... पापा खुद एसी चलाते हैं।",
-   "seed": 11
+   "fx": "epic",
+   "say": "फिर आती है रात... और पापा खुद एसी चलाते हैं!",
+   "cap": "Phir aati hai raat... aur Papa KHUD AC chalate hain!",
+   "seed": 7
   },
   {
    "id": "l07",
    "who": "P",
    "fx": "proud",
-   "cap": "Hmm. 26 pe rakha hai. 26 pe bill kam aata hai.",
-   "parts": [
-    [
-     "हम्म।",
-     0.95,
-     1.2,
-     0.9,
-     0.25
-    ],
-    [
-     "छब्बीस पे रखा है।",
-     1.0,
-     1.0,
-     1.0,
-     0.2
-    ],
-    [
-     "छब्बीस पे बिल कम आता है।",
-     1.05,
-     0.95,
-     1.05,
-     0
-    ]
-   ]
+   "say": "हम्म... छब्बीस पे रखा है। छब्बीस पे बिल कम आता है, समझे?",
+   "cap": "Hmm... 26 pe rakha hai. 26 pe bill kam aata hai, samjhe?",
+   "seed": 7
   },
   {
    "id": "l08",
    "who": "N",
-   "fx": "normal",
+   "fx": "epic",
+   "say": "और ठीक दस मिनट बाद...",
    "cap": "Aur theek 10 minute baad...",
-   "parts": [
-    [
-     "और ठीक दस मिनट बाद...",
-     0.97,
-     0.95,
-     1.0,
-     0
-    ]
-   ]
+   "seed": 7
   },
   {
    "id": "l09",
    "who": "P",
    "fx": "shiver",
-   "cap": "Ch... ch... chaadar do... bahut THAND hai.",
-   "parts": [
-    [
-     "च... च... चादर दो...",
-     1.02,
-     1.1,
-     0.9,
-     0.2
-    ],
-    [
-     "बहुत ठंड है।",
-     1.0,
-     1.15,
-     0.9,
-     0
-    ]
-   ],
-   "say": "च... च... चादर दो... बहुत ठंड है।",
+   "say": "च... च... चादर लाओ! ये घर कश्मीर कैसे बन गया?!",
+   "cap": "Ch... ch... chaadar lao! Ye ghar KASHMIR kaise ban gaya?!",
    "seed": 7
   },
   {
    "id": "l10",
    "who": "K",
    "fx": "normal",
-   "cap": "Toh main AC band kar doon?",
-   "parts": [
-    [
-     "तो मैं AC बंद कर दूँ?",
-     1.05,
-     0.85,
-     1.0,
-     0
-    ]
-   ],
-   "say": "तो मैं एसी बंद कर दूं?",
-   "seed": 3
+   "say": "तो पापा, मैं एसी बंद कर दूं?",
+   "cap": "Toh Papa, main AC band kar doon?",
+   "seed": 7
   },
   {
    "id": "l11",
    "who": "P",
    "fx": "shout",
-   "cap": "KHABARDAAR! Remote ko haath mat lagana!",
-   "parts": [
-    [
-     "ख़बरदाऽऽर!",
-     1.12,
-     0.95,
-     1.6,
-     0.15
-    ],
-    [
-     "रिमोट को हाथ मत लगाना!",
-     1.04,
-     0.85,
-     1.3,
-     0
-    ]
-   ]
+   "say": "ख़बरदार! रिमोट को हाथ भी लगाया... तो वाई-फ़ाई का पासवर्ड बदल दूंगा!",
+   "cap": "KHABARDAAR! Remote ko haath bhi lagaya... toh WIFI ka password badal dunga!",
+   "seed": 7
   },
   {
    "id": "l12",
    "who": "N",
-   "fx": "normal",
+   "fx": "epic",
+   "say": "तुम्हारे घर में रिमोट किसके पास है? कमेंट में बताओ!",
    "cap": "Tumhare ghar mein remote kiske paas hai? Comment mein batao!",
-   "parts": [
-    [
-     "तुम्हारे घर में रिमोट किसके पास है?",
-     1.03,
-     0.88,
-     1.0,
-     0.2
-    ],
-    [
-     "कमेंट में बताओ!",
-     1.06,
-     0.9,
-     1.1,
-     0
-    ]
-   ]
+   "seed": 7
   }
  ]
 }

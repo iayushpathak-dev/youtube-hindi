@@ -48,12 +48,15 @@ SFX = {
  'chatter': np.concatenate([env(lp(noise(0.03, 0.8), 0.5), 0.001) for _ in range(1)] + [np.zeros(int(0.04 * SR))]),
  'scratch': env(tone(900, 200, 0.25, 0.3, 'sq') * lp(noise(0.25, 1.0), 0.6), 0.002),
  'pop': env(tone(500, 1200, 0.08, 0.5), 0.001),
+ 'boing': env(np.sin(2 * np.pi * np.cumsum(180 + 120 * np.sin(np.linspace(0, 60, int(0.7 * SR))) * np.exp(-np.linspace(0, 4, int(0.7 * SR)))) / SR) * 0.6, 0.002),
+ 'slide_down': env(tone(1400, 300, 0.6, 0.35), 0.01),
+ 'slide_up': env(tone(300, 1500, 0.4, 0.35), 0.01),
  'cricket': np.concatenate([env(tone(4400, 4400, 0.025, 0.12) * (np.sin(np.linspace(0, 40, int(0.025 * SR))) > 0), 0.001) for _ in range(1)]),
 }
 sfx = np.zeros(N)
 S = {s['name']: s for s in TL}
 for s in TL[1:]: put(sfx, SFX['whoosh'], s['start'] - 0.12, 0.35)
-h = S['hook']; put(sfx, SFX['chime'], 0.05, 0.8); put(sfx, SFX['thud'], h['lstart'] + h['ldur'] * (0.55 + 0.77 / 2.2) - 0.05, 0.9)
+h = S['hook']; put(sfx, SFX['chime'], 0.05, 0.8); put(sfx, SFX['thud'], h['lstart'] + h['ldur'] * (0.7 + 0.77 / 2.6) - 0.05, 0.9)
 put(sfx, SFX['boom'], S['angry']['start'], 0.9)
 n = S['night_on']
 for k in range(int(n['dur'] / 0.5)):
@@ -67,6 +70,15 @@ for k in range(int(f['dur'] / 0.075)): put(sfx, SFX['chatter'], f['start'] + k *
 put(sfx, SFX['wind'][:int(S['reach']['dur'] * SR)], S['reach']['start'], 0.25)
 put(sfx, SFX['boom'], S['snap']['start'], 1.0); put(sfx, SFX['scratch'], S['snap']['start'] + 0.02, 0.6)
 put(sfx, SFX['pop'], S['end']['start'] + 0.05, 0.6)
+put(sfx, SFX['boing'], S['double']['start'] + 0.02, 0.9); put(sfx, SFX['slide_up'], S['double']['start'] + 0.05, 0.5)
+put(sfx, SFX['slide_down'], S['heat']['lstart'] + S['heat']['ldur'] * 0.6, 0.6)
+# dramatic sting (dun dun DUN) on the hook reveal and on the threat
+def sting(t0, g=0.8):
+    for k, (f, d) in enumerate(((146.8, 0.18), (138.6, 0.18), (110.0, 0.8))):
+        x = add(env(tone(f, f, d, 0.5), 0.003), env(tone(f * 2, f * 2, d, 0.25), 0.003), env(tone(f * 3, f * 3, d, 0.12), 0.003))
+        put(sfx, x, t0 + k * 0.22, g)
+sting(S['hook']['lstart'] + S['hook']['ldur'] * 0.62)
+sting(S['snap']['lstart'] + S['snap']['ldur'] * 0.45, 0.7)
 
 # --- music: I V vi IV in C, bouncy plucks
 mus = np.zeros(N)
@@ -87,7 +99,7 @@ def bed(t0, t1, bpm, vol, night=False):
             put(mus, env(lp(noise(0.05, 0.3), 0.7), 0.001), t, vol * 0.5)
         t += beat / 2 * (2 if night else 1); k += 1
 bed(0, S['angry']['start'], 112, 0.5)
-bed(S['whisper']['start'] + 0.1, S['night_on']['start'], 112, 0.25)
+bed(S['double']['start'] + 0.3, S['night_on']['start'], 112, 0.4)
 bed(S['night_on']['start'], S['snap']['start'], 80, 0.4, night=True)
 bed(S['end']['start'] + 0.3, TOTAL, 112, 0.5)
 
