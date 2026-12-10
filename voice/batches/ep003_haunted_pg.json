@@ -1,7 +1,7 @@
 [
  {
   "lang": "hi",
-  "text": "पाँच सौ रुपये में पूरा पीजी! लॉटरी लग गई।",
+  "text": "पाँच सौ रुपये में पूरा पीजी! लॉटरी लग गई!",
   "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/01_bablu.mp3",
   "char": "bablu",
   "exaggeration": 0.5,
@@ -10,7 +10,7 @@
  },
  {
   "lang": "hi",
-  "text": "इतना सस्ता क्यों है?",
+  "text": "टेक्निकली, इतना सस्ता सिर्फ़ एक वजह से होता है।",
   "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/02_guddu.mp3",
   "char": "guddu",
   "exaggeration": 0.34,
@@ -19,26 +19,17 @@
  },
  {
   "lang": "hi",
-  "text": "मालिक बोला... एक एक्स्ट्रा किरायेदार है।",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/03_bablu.mp3",
-  "char": "bablu",
-  "exaggeration": 0.5,
-  "cfg_weight": 0.35,
-  "speed": 1.0
- },
- {
-  "lang": "hi",
-  "text": "ये मेरा कमरा है। निकलो यहाँ से!",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/04_bhoot.mp3",
+  "text": "वूऊऊ... ये भूतू का कमरा है!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/03_bhoot.mp3",
   "char": "claude",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.3,
-  "speed": 0.95
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
  },
  {
   "lang": "hi",
-  "text": "अरे वाह! आप भी यहीं रहते हो? किराया शेयर करेंगे!",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/05_bholu.mp3",
+  "text": "भूतू भैया! समोसे वाले भूतू भैया!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/04_bholu.mp3",
   "char": "bholu",
   "exaggeration": 0.44,
   "cfg_weight": 0.32,
@@ -46,25 +37,34 @@
  },
  {
   "lang": "hi",
-  "text": "भूत किराया नहीं देते।",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/06_bhoot.mp3",
+  "text": "नहीं... फिर से तुम लोग?!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/05_bhoot.mp3",
   "char": "claude",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.3,
-  "speed": 0.95
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
  },
  {
   "lang": "hi",
-  "text": "पर रात भर लाइट आप ही जलाते-बुझाते हो।",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/07_guddu.mp3",
-  "char": "guddu",
-  "exaggeration": 0.34,
-  "cfg_weight": 0.32,
-  "speed": 0.95
+  "text": "तो रूममेट बन जा। किराया तीन सौ तेरा।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/06_bablu.mp3",
+  "char": "bablu",
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "speed": 1.0
  },
  {
   "lang": "hi",
-  "text": "बिजली का बिल... आधा आपका।",
+  "text": "पूरा पीजी पाँच सौ का, मेरा तीन सौ?!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/07_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
+ },
+ {
+  "lang": "hi",
+  "text": "क्योंकि आप दीवार के आर-पार जाते हो। एक्स्ट्रा सुविधा।",
   "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/08_guddu.mp3",
   "char": "guddu",
   "exaggeration": 0.34,
@@ -73,25 +73,25 @@
  },
  {
   "lang": "hi",
-  "text": "मैं भूत हूँ, एटीएम नहीं!",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/09_bhoot.mp3",
-  "char": "claude",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.3,
+  "text": "और फ्रिज में ठंडक भी आपसे आती है।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/09_bholu.mp3",
+  "char": "bholu",
+  "exaggeration": 0.44,
+  "cfg_weight": 0.32,
   "speed": 0.95
  },
  {
   "lang": "hi",
-  "text": "रूममेट है तो बर्तन भी धोएगा।",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/10_bablu.mp3",
-  "char": "bablu",
-  "exaggeration": 0.5,
-  "cfg_weight": 0.35,
-  "speed": 1.0
+  "text": "अब डराऊँगा... वूऊऊ!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/10_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
  },
  {
   "lang": "hi",
-  "text": "और मेरे पैर भी दबाएगा।",
+  "text": "भूतू भैया... चादर थोड़ी इधर करो। ठंड है।",
   "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/11_bholu.mp3",
   "char": "bholu",
   "exaggeration": 0.44,
@@ -100,17 +100,26 @@
  },
  {
   "lang": "hi",
-  "text": "मैं जा रहा हूँ... तुम लोग भूत से भी ज़्यादा डरावने हो!",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/12_bhoot.mp3",
-  "char": "claude",
-  "exaggeration": 0.4,
-  "cfg_weight": 0.3,
+  "text": "और रज़ाई का किराया... पचास अलग।",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/12_guddu.mp3",
+  "char": "guddu",
+  "exaggeration": 0.34,
+  "cfg_weight": 0.32,
   "speed": 0.95
  },
  {
   "lang": "hi",
-  "text": "देखा? प्लान मेरा, टेंशन तुम लो।",
-  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/13_bablu.mp3",
+  "text": "मैं भूत हूँ... रज़ाई नहीं!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/13_bhoot.mp3",
+  "char": "claude",
+  "exaggeration": 0.62,
+  "cfg_weight": 0.28,
+  "speed": 0.92
+ },
+ {
+  "lang": "hi",
+  "text": "डेढ़ सौ साल में पहली बार काम आया। बधाई हो!",
+  "out": "D:/practise/youtube-hindi/voice/takes/ep003_haunted_pg/14_bablu.mp3",
   "char": "bablu",
   "exaggeration": 0.5,
   "cfg_weight": 0.35,

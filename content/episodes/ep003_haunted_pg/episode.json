@@ -3,139 +3,248 @@
  "day": 3,
  "slot": "Sat 12 Dec, 7:00 PM IST",
  "series": "भूत बंगला",
- "title": "भूत बंगला | ₹500 ka PG… roommate BHOOT nikla 👻😂",
- "premise": "The trio rent a ₹500 PG; the 'extra tenant' is a ghost. The trio treat him like a roommate who owes rent.",
- "payoff": "The ghost leaves because the trio are scarier than ghosts.",
- "hypothesis": "Horror-comedy with a reversal (ghost loses to desi logic) was the strongest theme in the competitor scan.",
- "hook_text": "₹500 का PG 👻",
- "description": "पाँच सौ रुपये का पीजी। किरायेदार: तीन दोस्त और एक भूत। भागा कौन?",
- "pinned_comment": "तुम्हारे PG/हॉस्टल का सबसे डरावना रूममेट कौन था? 👇",
+ "title": "भूत बंगला | ₹500 ka PG… roommate BHOOTU nikla 👻😂",
+ "premise": "The trio rent a ₹500 PG; the ghost tenant is Bhootu, who now has to pay rent for 'extra facilities' and ends up as Bholu's blanket.",
+ "payoff": "At 3 AM Bhootu tries to scare them; Bholu uses him as a blanket, Guddu charges ₹50 extra for 'razai'.",
+ "hypothesis": "LEARNINGS §7 (ghost content 4–8× median, recurring ghost + place in title) + creator's fast-cut editing reference (close-up per line). New button instead of reusing 'insaan darawne hain', to avoid callback fatigue.",
+ "hook_text": "₹500 का PG",
+ "description": "₹500 का पीजी मिला... रूममेट निकला भूतू। अब किराया भी देगा। 👻 भूत वाली कॉमेडी।",
+ "pinned_comment": "भूतू से और कौन सा काम करवाएँ? 👇😂",
  "cast": [
   "bablu",
   "guddu",
-  "bholu"
+  "bholu",
+  "bhoot"
  ],
  "music": "spooky",
  "scenes": [
   {
-   "set": "haunted",
-   "beats": [
-    {
-     "who": "bablu",
-     "say": "पाँच सौ रुपये में पूरा पीजी! लॉटरी लग गई।",
-     "emo": "happy",
-     "emote": "money",
-     "fx": [
-      "zoom"
-     ],
-     "sfx": [
-      [
-       "bablu_sting",
-       0,
-       0.45
-      ],
-      [
-       "thunder",
-       0.2,
-       0.4
-      ]
-     ]
-    },
-    {
-     "who": "guddu",
-     "say": "इतना सस्ता क्यों है?",
-     "emote": "question"
-    },
-    {
-     "who": "bablu",
-     "say": "मालिक बोला... एक एक्स्ट्रा किरायेदार है।",
-     "emo": "smug",
-     "fx": [
-      "flash"
-     ],
-     "sfx": [
-      [
-       "thunder",
-       1.6,
-       0.7
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "set": "haunted",
+   "set": "room",
    "cast": [
     "bablu",
     "guddu",
-    "bholu",
-    "bhoot"
+    "bholu"
    ],
    "beats": [
     {
-     "act": 1.2,
-     "shot": "wide",
-     "react_all": "shock",
+     "who": "bablu",
+     "say": "पाँच सौ रुपये में पूरा पीजी! लॉटरी लग गई!",
+     "emo": "happy",
+     "shot": "close:bablu",
+     "move": {
+      "bablu": "jump"
+     },
      "fx": [
-      "shake"
+      "zoom"
      ],
+     "text": "₹500/महीना",
      "sfx": [
       [
-       "ghost_wooo",
-       0,
-       0.8
-      ],
-      [
-       "shock_sting",
-       0.4,
+       "bablu_kaching",
+       0.6,
        0.6
       ]
      ]
     },
     {
+     "who": "guddu",
+     "say": "टेक्निकली, इतना सस्ता सिर्फ़ एक वजह से होता है।",
+     "emo": "smug",
+     "shot": "close:guddu",
+     "emote": "sweat"
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "beats": [
+    {
+     "act": 0.6,
+     "shot": "wide",
+     "react_all": "shock",
+     "fx": [
+      "flash",
+      "shake"
+     ],
+     "sfx": [
+      [
+       "bhootu_sting",
+       0,
+       0.7
+      ],
+      [
+       "thunder",
+       0.1,
+       0.5
+      ]
+     ],
+     "move": {
+      "bhoot": "enter_right"
+     }
+    },
+    {
      "who": "bhoot",
-     "say": "ये मेरा कमरा है। निकलो यहाँ से!",
+     "say": "वूऊऊ... ये भूतू का कमरा है!",
      "emo": "angry",
+     "shot": "close:bhoot",
      "fx": [
       "zoom"
      ]
     },
     {
      "who": "bholu",
-     "say": "अरे वाह! आप भी यहीं रहते हो? किराया शेयर करेंगे!",
+     "say": "भूतू भैया! समोसे वाले भूतू भैया!",
      "emo": "happy",
-     "emote": "heart"
-    },
-    {
-     "who": "bhoot",
-     "say": "भूत किराया नहीं देते।",
-     "emo": "confused"
-    },
-    {
-     "who": "guddu",
-     "say": "पर रात भर लाइट आप ही जलाते-बुझाते हो।",
+     "shot": "close:bholu",
+     "emote": "heart",
+     "move": {
+      "bholu": "jump"
+     },
      "sfx": [
       [
-       "guddu_calc",
-       0.4,
+       "bholu_boing",
+       0.5,
        0.6
       ]
      ]
     },
     {
-     "who": "guddu",
-     "say": "बिजली का बिल... आधा आपका।",
-     "props": [
-      {
-       "name": "bill",
-       "slot": "bill",
-       "amount": 250,
-       "items": [
-        "बिजली (भूत) ₹250"
-       ]
-      }
+     "who": "bhoot",
+     "say": "नहीं... फिर से तुम लोग?!",
+     "emo": "shock",
+     "shot": "close:bhoot",
+     "move": {
+      "bhoot": "shrink"
+     },
+     "fx": [
+      "shake"
      ],
+     "sfx": [
+      [
+       "record_scratch",
+       0,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bablu",
+     "say": "तो रूममेट बन जा। किराया तीन सौ तेरा।",
+     "emo": "smug",
+     "shot": "close:bablu",
+     "emote": "money"
+    },
+    {
+     "who": "bhoot",
+     "say": "पूरा पीजी पाँच सौ का, मेरा तीन सौ?!",
+     "emo": "angry",
+     "shot": "close:bhoot",
+     "fx": [
+      "shake"
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "क्योंकि आप दीवार के आर-पार जाते हो। एक्स्ट्रा सुविधा।",
+     "emo": "smug",
+     "shot": "close:guddu",
+     "sfx": [
+      [
+       "calc_beeps",
+       0.2,
+       0.5
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "और फ्रिज में ठंडक भी आपसे आती है।",
+     "emo": "happy",
+     "shot": "close:bholu",
+     "react": {
+      "bhoot": "angry"
+     }
+    },
+    {
+     "card": "रात 3 बजे...",
+     "act": 0.7,
+     "music_cut": true
+    }
+   ]
+  },
+  {
+   "set": "room",
+   "music": "spooky",
+   "beats": [
+    {
+     "who": "bhoot",
+     "say": "अब डराऊँगा... वूऊऊ!",
+     "emo": "angry",
      "shot": "wide",
+     "move": {
+      "bhoot": "float"
+     },
+     "fx": [
+      "flash"
+     ],
+     "sfx": [
+      [
+       "ghost_wooo",
+       0,
+       0.6
+      ]
+     ]
+    },
+    {
+     "act": 0.6,
+     "shot": "close:bholu",
+     "emo": "happy",
+     "emote": "zzz",
+     "sfx": [
+      [
+       "crickets",
+       0,
+       0.4
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "भूतू भैया... चादर थोड़ी इधर करो। ठंड है।",
+     "emo": "happy",
+     "shot": "close:bholu",
+     "move": {
+      "bholu": "lean_in"
+     }
+    },
+    {
+     "act": 0.8,
+     "shot": "wide",
+     "react": {
+      "bhoot": "shock"
+     },
+     "text": "भूतू = कंबल",
+     "fx": [
+      "zoom",
+      "shake"
+     ],
+     "sfx": [
+      [
+       "slide_down",
+       0,
+       0.6
+      ]
+     ],
+     "move": {
+      "bhoot": "shrink"
+     }
+    },
+    {
+     "who": "guddu",
+     "say": "और रज़ाई का किराया... पचास अलग।",
+     "emo": "smug",
+     "shot": "close:guddu",
+     "emote": "money",
      "sfx": [
       [
        "kaching",
@@ -146,78 +255,35 @@
     },
     {
      "who": "bhoot",
-     "say": "मैं भूत हूँ, एटीएम नहीं!",
-     "emo": "shock",
-     "fx": [
-      "shake"
-     ],
-     "sfx": [
-      [
-       "boing",
-       0.8,
-       0.6
-      ]
-     ]
-    },
-    {
-     "who": "bablu",
-     "say": "रूममेट है तो बर्तन भी धोएगा।",
-     "emo": "point"
-    },
-    {
-     "who": "bholu",
-     "say": "और मेरे पैर भी दबाएगा।",
-     "emo": "happy"
-    },
-    {
-     "who": "bhoot",
-     "say": "मैं जा रहा हूँ... तुम लोग भूत से भी ज़्यादा डरावने हो!",
+     "say": "मैं भूत हूँ... रज़ाई नहीं!",
      "emo": "sad",
+     "shot": "close:bhoot",
      "emote": "tears",
      "music_cut": true,
-     "sfx": [
-      [
-       "whoosh",
-       2.4,
-       0.7
-      ],
-      [
-       "slide_down",
-       2.4,
-       0.5
-      ]
-     ],
-     "pause": 0.3
-    }
-   ]
-  },
-  {
-   "set": "haunted",
-   "cast": [
-    "bablu",
-    "guddu",
-    "bholu"
-   ],
-   "beats": [
+     "pause": 0.5
+    },
     {
      "who": "bablu",
-     "say": "देखा? प्लान मेरा, टेंशन तुम लो।",
-     "emo": "smug",
-     "emote": "sparkle",
+     "say": "डेढ़ सौ साल में पहली बार काम आया। बधाई हो!",
+     "emo": "happy",
      "shot": "wide",
+     "move": {
+      "bablu": "spin"
+     },
      "react": {
-      "guddu": "facepalm"
+      "bhoot": "sad"
      },
      "sfx": [
       [
-       "punchline_pop",
+       "sad_trombone",
        1.8,
-       0.6
+       0.45
       ]
-     ],
-     "pause": 0.4
+     ]
     }
    ]
   }
- ]
+ ],
+ "hook_size": 125,
+ "related": "ep011_bhootu_samosa"
 }

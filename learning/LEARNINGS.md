@@ -35,6 +35,9 @@ So: **every new episode starts by reading this file, and every day ends by addin
 - 2026-12-09 · Pre-series Short "1 समोसा, 2 दावेदार" ≈ 35 views, 91.5% avg viewed, 4 subs total. Tiny sample. · Studio dashboard
 
 ## 7. Competitor lessons — same niche, channels that grew (add 1–3 per research pass, with link)
+- 2026-12-10 · The fastest-growing Indian animated channels in 2025–26 (e.g. "Bandar Apna Dost") are AI-generated "slop" and draw press criticism; YouTube's inauthentic-content rules target that. Our edge must stay hand-assembled, recurring characters and real jokes — never mimic their look. · [Business Standard](https://www.business-standard.com/technology/tech-news/india-youtube-bandar-apna-dost-channel-global-ai-video-charts-slop-content-125123100396_1.html)
+- 2026-12-10 · Chudail/bhoot horror-comedy has been a durable Indian YouTube craze for years, not a fad. Keeps Bhootu as the main bet. · [ThePrint](https://theprint.in/feature/the-chudail-craze-that-is-sweeping-indian-youtube/314374)
+- 2026-12-10 · Don't reuse the same button: "insaan darawne hain" ended Days 1 and 2; new endings from Day 3 on. (guess, avoid fatigue like AniMischief's December drop)
 - 2026-12-10 · Pinki Animation (29.9K subs): ghost videos 0.5–1.1M views («ट्रेन में कमला» 1.1M, «ठंड में भूत» 504K in 9 days) vs festival videos ~1.3–1.4 lakh → ghost content 4–8× their own median. Recurring ghost + place/season in title + Part 2/3. → Bhootu is the right bet; next: «ठंड में भूतू» (22 Dec). · laptop research note learning/research_notes/2026-12-10-competitor-scan-hindi-cartoon.md (local)
 - 2026-12-10 · Ssoftoons: family-chaos comedy («दो बुढ़िया की धमाल» 573K) beats moral stories (37–85K). Big channels: less dialogue, more visual action. → every script needs ≥1 big visual gag. · same note
 - 2026-12-08 · Horror-comedy is the top theme; same frame daily causes fatigue → rotate. · research_notes/2026-12-08-competitor-shorts-scan.md
