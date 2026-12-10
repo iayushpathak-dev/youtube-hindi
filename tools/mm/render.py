@@ -343,6 +343,11 @@ class Renderer:
         d = b.data
         lt = t - b.start
         speaking = b.who == name and b.start <= t < b.end
+        # an interrupted line keeps playing under the next one: keep that mouth moving too
+        if not speaking and i_beat > 0:
+            pb = self.beats[i_beat - 1]
+            if pb.who == name and pb.start <= t < pb.end:
+                b, lt, speaking = pb, t - pb.start, True
         emo = d.get("emo") if b.who == name else (d.get("react") or {}).get(name)
         if not emo and b.who != name and (d.get("react_all")):
             emo = d["react_all"]

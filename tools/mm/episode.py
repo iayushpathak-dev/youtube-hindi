@@ -34,6 +34,51 @@ VOICES = {
     "bhoot": {"char": "claude", "exaggeration": 0.62, "cfg_weight": 0.28, "speed": 0.92},
 }
 
+# Delivery per line. A beat's "tone" (or, if absent, its "emo") picks one of these and it
+# replaces the character's flat default, so an angry line is generated angry and a shocked
+# line shocked. Chatterbox: higher exaggeration = more emotion (and faster speech), lower
+# cfg_weight = looser, more expressive pacing. Starting values; tune by ear in TONE_NOTES.
+TONES = {
+    "neutral":   {"exaggeration": 0.50, "cfg_weight": 0.40, "temperature": 0.70, "speed": 1.00},
+    "happy":     {"exaggeration": 0.80, "cfg_weight": 0.32, "temperature": 0.80, "speed": 1.03},
+    "excited":   {"exaggeration": 0.95, "cfg_weight": 0.28, "temperature": 0.85, "speed": 1.06},
+    "angry":     {"exaggeration": 1.00, "cfg_weight": 0.25, "temperature": 0.80, "speed": 1.04},
+    "shout":     {"exaggeration": 1.25, "cfg_weight": 0.20, "temperature": 0.85, "speed": 1.06},
+    "shock":     {"exaggeration": 1.05, "cfg_weight": 0.25, "temperature": 0.85, "speed": 1.08},
+    "scared":    {"exaggeration": 0.95, "cfg_weight": 0.30, "temperature": 0.85, "speed": 1.08},
+    "sad":       {"exaggeration": 0.35, "cfg_weight": 0.50, "temperature": 0.65, "speed": 0.90},
+    "whisper":   {"exaggeration": 0.30, "cfg_weight": 0.50, "temperature": 0.60, "speed": 0.95, "gain": 0.6},
+    "smug":      {"exaggeration": 0.65, "cfg_weight": 0.45, "temperature": 0.75, "speed": 0.94},
+    "sarcastic": {"exaggeration": 0.60, "cfg_weight": 0.45, "temperature": 0.75, "speed": 0.92},
+    "confused":  {"exaggeration": 0.70, "cfg_weight": 0.35, "temperature": 0.80, "speed": 0.96},
+    "tired":     {"exaggeration": 0.30, "cfg_weight": 0.55, "temperature": 0.60, "speed": 0.88},
+}
+# Visual "emo" names that map to a different tone name.
+EMO_TO_TONE = {"cold": "scared", "eat": "happy"}
+# How many takes to generate per line; the renderer keeps the most expressive one.
+TAKES_PER_LINE = 3
+
+
+def tone_of(beat: dict) -> str:
+    tone = beat.get("tone") or EMO_TO_TONE.get(beat.get("emo", ""), beat.get("emo")) or "neutral"
+    return tone if tone in TONES else "neutral"
+
+
+def voice_settings(who: str, beat: dict) -> dict:
+    """Character voice + the line's tone. The character keeps its own offset (Guddu calmer,
+    Bhoot wilder) so tones still sound like that character."""
+    base = dict(VOICES.get(who, {"char": who}))
+    tone = TONES[tone_of(beat)]
+    offset = float(base.get("exaggeration", 0.45)) - 0.45
+    v = {"char": base["char"]}
+    v["exaggeration"] = round(min(1.4, max(0.25, tone["exaggeration"] + offset)), 2)
+    v["cfg_weight"] = tone["cfg_weight"]
+    v["temperature"] = tone["temperature"]
+    v["speed"] = round(float(base.get("speed", 1.0)) * tone["speed"], 3)
+    v.update(beat.get("voice", {}))  # per-line manual override still wins
+    return v
+
+
 # Post-processing applied when the renderer decodes a voice line (ffmpeg -af).
 VOICE_FX = {
     "bhoot": "asetrate=40800,aresample=48000,atempo=1.1765,aecho=0.8:0.55:70:0.3",
@@ -83,8 +128,45 @@ def load(ep_id: str) -> tuple[dict, Path]:
     return json.loads(path.read_text(encoding="utf-8")), folder
 
 
-def take_path(ep: dict, line_no: int, who: str) -> Path:
-    return ROOT / "voice" / "takes" / ep["id"] / f"{line_no:02d}_{who}.mp3"
+def take_path(ep: dict, line_no: int, who: str, take: int | None = None) -> Path:
+    suffix = f"_t{take}" if take else ""
+    return ROOT / "voice" / "takes" / ep["id"] / f"{line_no:02d}_{who}{suffix}.mp3"
+
+
+def expressiveness(x: np.ndarray, text: str) -> float:
+    """Score a take: how much its loudness moves (flat reading scores low), with takes that
+    are clearly too short (clipped) or too long (rambling) pushed to the bottom."""
+    hop = SR // 50
+    n = len(x) // hop
+    if n < 5:
+        return -1e9
+    rms = np.sqrt((x[: n * hop].reshape(n, hop) ** 2).mean(axis=1)) + 1e-6
+    db = 20 * np.log10(rms)
+    voiced = db[db > db.max() - 30]
+    if len(voiced) < 5:
+        return -1e9
+    score = float(np.std(voiced)) + 0.5 * float(np.percentile(voiced, 95) - np.percentile(voiced, 50))
+    ratio = (len(x) / SR) / max(0.3, estimate_seconds(text))
+    if ratio < 0.55 or ratio > 1.9:
+        score -= 100
+    return score
+
+
+def pick_take(ep: dict, line_no: int, who: str, text: str, fx: str | None) -> tuple[Path | None, np.ndarray | None]:
+    """Creator's own file (NN_who.mp3) always wins; otherwise the most expressive _tN take."""
+    own = take_path(ep, line_no, who)
+    if own.exists():
+        return own, trim_silence(decode(own, fx))
+    best = (None, None, -1e18)
+    for k in range(1, 10):
+        p = take_path(ep, line_no, who, k)
+        if not p.exists():
+            continue
+        x = trim_silence(decode(p, fx))
+        sc = expressiveness(x, text)
+        if sc > best[2]:
+            best = (p, x, sc)
+    return best[0], best[1]
 
 
 def estimate_seconds(text: str) -> float:
@@ -162,12 +244,19 @@ def build_timeline(ep_id: str, fps: int = 30, need_audio: bool = False) -> Timel
             if who and text:
                 line_no += 1
                 beat.who, beat.text, beat.line_no = who, text, line_no
-                audio = Path(b["audio"]) if b.get("audio") else take_path(ep, line_no, who)
-                if not audio.is_absolute():
-                    audio = ROOT / audio
-                if audio.exists():
+                if b.get("audio"):
+                    audio = Path(b["audio"])
+                    if not audio.is_absolute():
+                        audio = ROOT / audio
+                    samples = trim_silence(decode(audio, VOICE_FX.get(who))) if audio.exists() else None
+                else:
+                    audio, samples = pick_take(ep, line_no, who, text, VOICE_FX.get(who))
+                    audio = audio or take_path(ep, line_no, who)
+                if samples is not None:
                     beat.audio = audio
-                    beat.samples = trim_silence(decode(audio, VOICE_FX.get(who)))
+                    beat.samples = samples
+                    if "gain" not in b and "gain" in TONES[tone_of(b)]:
+                        b["gain"] = TONES[tone_of(b)]["gain"]
                     trim = b.get("trim")  # optional [start, end] seconds to cut silence
                     if trim:
                         beat.samples = beat.samples[int(trim[0] * SR): int(trim[1] * SR) if trim[1] else None]
@@ -179,7 +268,8 @@ def build_timeline(ep_id: str, fps: int = 30, need_audio: bool = False) -> Timel
                     tl.missing_audio.append(str(audio.relative_to(ROOT)))
                     dur = estimate_seconds(text)
                 beat.end = t + dur
-                pause = float(b.get("pause", 0.18))
+                # negative pause = the next line cuts in before this one ends (interruptions)
+                pause = max(-dur + 0.15, float(b.get("pause", 0.18)))
             elif "card" in b:
                 beat.end = t + float(b.get("act", 1.1))
                 pause = float(b.get("pause", 0.0))
@@ -205,10 +295,11 @@ def voice_batch(ep_id: str) -> Path:
             if b.get("who") and b.get("say"):
                 line_no += 1
                 who = b["who"]
-                v = dict(VOICES.get(who, {"char": who}))
-                v.update(b.get("voice", {}))
-                rel = take_path(ep, line_no, who).relative_to(ROOT).as_posix()
-                items.append({"lang": "hi", "text": b["say"], "out": f"{WIN_ROOT}/{rel}", **v})
+                v = voice_settings(who, b)
+                n_takes = int(b.get("takes", ep.get("takes", TAKES_PER_LINE)))
+                for k in range(1, n_takes + 1):
+                    rel = take_path(ep, line_no, who, k).relative_to(ROOT).as_posix()
+                    items.append({"lang": "hi", "text": b["say"], "out": f"{WIN_ROOT}/{rel}", "tone": tone_of(b), **v})
     out = ROOT / "voice" / "batches" / f"{ep_id}.json"
     out.write_text(json.dumps(items, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return out

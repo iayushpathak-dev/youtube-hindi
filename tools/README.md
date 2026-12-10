@@ -62,6 +62,13 @@ content/episodes/<id>/episode.json   ← the episode (script + staging + sound),
 
 Speakers: `bablu, guddu, bholu, bhoot` (on screen) and `mummy, papa, aunty, bhaiya` (off-screen, shown with a label). Voice references for each are set in `tools/mm/episode.py` (`VOICES`).
 
+## Voice acting (tones, takes, interruptions)
+
+- **Tone per line:** add `"tone"` to a dialogue beat: `neutral, happy, excited, angry, shout, shock, scared, sad, whisper, smug, sarcastic, confused, tired`. Without it the visual `emo` is used. Each tone sets Chatterbox `exaggeration / cfg_weight / temperature / speed` (`TONES` in `tools/mm/episode.py`); the character keeps its own offset. `"voice": {...}` on a beat still overrides everything.
+- **Takes:** `mm.py voice` writes 3 takes per line (`NN_who_t1.mp3` … `_t3`; set `"takes"` on the episode or a beat to change). The renderer keeps the most expressive take (loudness movement) and drops clipped or rambling ones. A file named `NN_who.mp3` (no `_tN`) always wins.
+- **Interruptions:** a negative `"pause"` on a line makes the next line start before it ends (e.g. `-0.35`). Both voices play; both mouths move.
+- **Write for speaking:** short lines, `!!`, `?!`, `...`, and one-word reactions (`अबे!`, `मम्मी!!`, `हैं?!`) as their own beats.
+
 ## Sound kit
 
 `python tools/mm.py sfx --list` lists every cue. All of them are synthesized by `tools/mm/sfx.py` (no samples, no licence needed). Listen to the whole kit in `audio/sfx_kit/_preview_all.mp3` (index: `_preview_index.txt`). To use a better recorded sound, put it in `audio/library/<cue>.wav|mp3` (it overrides the synthesized one) and log its source and licence in `content/assets/credits.md`.

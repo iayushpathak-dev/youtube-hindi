@@ -23,7 +23,7 @@
    "beats": [
     {
      "who": "bablu",
-     "say": "बस पाँच मिनट में आ रहा हूँ!",
+     "say": "बस पाँच मिनट मम्मी! पाँच मिनट में निकल रहा हूँ!",
      "emo": "happy",
      "props": [
       {
@@ -40,18 +40,28 @@
        0,
        0.4
       ]
-     ]
+     ],
+     "tone": "excited",
+     "pause": -0.35
     },
     {
      "who": "mummy",
-     "say": "बबलू! जाने से पहले दूध ले आना।",
+     "say": "बबलू! रुक!! जाने से पहले दूध ले आना।",
      "sfx": [
       [
        "door_knock",
        0,
        0.5
       ]
-     ]
+     ],
+     "tone": "shout"
+    },
+    {
+     "who": "bablu",
+     "say": "हाँ हाँ... ले आऊँगा।",
+     "tone": "tired",
+     "emo": "sad",
+     "pause": 0.1
     },
     {
      "card": "10 मिनट बाद...",
@@ -71,10 +81,21 @@
     },
     {
      "who": "mummy",
-     "say": "और आते-आते धनिया भी।",
+     "say": "और सुन! आते-आते धनिया भी ले आना।",
      "react": {
       "bablu": "sad"
-     }
+     },
+     "tone": "happy"
+    },
+    {
+     "who": "bablu",
+     "say": "मम्मी!!",
+     "tone": "angry",
+     "emo": "angry",
+     "fx": [
+      "shake"
+     ],
+     "pause": 0.05
     },
     {
      "card": "40 मिनट बाद...",
@@ -94,13 +115,21 @@
     },
     {
      "who": "mummy",
-     "say": "और प्रेस वाले से कपड़े भी ले आ।",
+     "say": "अरे हाँ! प्रेस वाले से कपड़े भी ले आ।",
      "react": {
       "bablu": "angry"
      },
      "emote": {
       "bablu": "anger"
-     }
+     },
+     "tone": "excited"
+    },
+    {
+     "who": "bablu",
+     "say": "ये पाँच मिनट था या पूरा हफ़्ता?!",
+     "tone": "angry",
+     "emo": "angry",
+     "pause": -0.25
     },
     {
      "card": "2 घंटे बाद...",
@@ -120,7 +149,7 @@
     },
     {
      "who": "mummy",
-     "say": "और नहा के जा। पूरा दिन धूल में घूमता है।",
+     "say": "ज़्यादा बोल मत! और नहा के जा। पूरा दिन धूल में घूमता है।",
      "react": {
       "bablu": "shock"
      },
@@ -133,7 +162,8 @@
        2.0,
        0.6
       ]
-     ]
+     ],
+     "tone": "angry"
     }
    ]
   },
@@ -175,7 +205,7 @@
    "beats": [
     {
      "who": "bablu",
-     "say": "देखा? बोला था ना, पाँच मिनट।",
+     "say": "देखा? बोला था ना... पाँच मिनट!",
      "emo": "smug",
      "emote": "sparkle",
      "fx": [
@@ -187,11 +217,12 @@
        0,
        0.6
       ]
-     ]
+     ],
+     "tone": "smug"
     },
     {
      "who": "guddu",
-     "say": "दो घंटे सत्रह मिनट।",
+     "say": "दो घंटे... सत्रह मिनट।",
      "emote": "anger",
      "sfx": [
       [
@@ -199,16 +230,20 @@
        0.2,
        0.6
       ]
-     ]
+     ],
+     "tone": "sarcastic",
+     "pause": 0.45
     },
     {
      "who": "bablu",
-     "say": "हाँ तो... मम्मी वाले पाँच मिनट।",
-     "emo": "happy"
+     "say": "हाँ तो? मम्मी वाले पाँच मिनट!",
+     "emo": "happy",
+     "tone": "happy",
+     "pause": 0.25
     },
     {
      "who": "bholu",
-     "say": "चलो... अब मेरी मम्मी ने बुला लिया।",
+     "say": "भाई... अब मेरी मम्मी ने बुला लिया।",
      "emo": "sad",
      "props": [
       {
@@ -235,9 +270,23 @@
        0.5
       ]
      ],
-     "pause": 0.5
+     "pause": 0.5,
+     "tone": "sad"
+    },
+    {
+     "who": "guddu",
+     "say": "अबे यार!!",
+     "tone": "shout",
+     "emo": "angry",
+     "emote": "anger",
+     "fx": [
+      "shake"
+     ],
+     "pause": 0.3
     }
    ]
   }
- ]
+ ],
+ "takes": 3,
+ "voice_notes": "10 Dec: lines re-written for speaking (tones, interjections, interruptions). Each line is generated 3x; renderer keeps the most expressive take."
 }
