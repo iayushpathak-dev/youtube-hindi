@@ -128,12 +128,17 @@ def cold_tint(ctx, a):
     ctx.set_source_rgba(0.6, 0.85, 1.0, a); ctx.paint()
 
 
+CUR = {'mw': 1.0, 't': 1.0}
+
+
 def cam(ctx, fx, fy, z, shake=0.0, t=0.0):
+    z *= 1 + 0.045 * (1 - ease(CUR['t'] * 3.2))
     sx = shake * (math.sin(t * 91) * 18 + math.sin(t * 57) * 10); sy = shake * (math.cos(t * 83) * 16)
     ctx.translate(W / 2 + sx, H / 2 + sy); ctx.scale(z, z); ctx.translate(-fx, -fy)
 
 
 def at(ctx, x, y, s, fn, t, st):
+    st = dict(st); st.setdefault('mw', CUR['mw'])
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(ctx, t, st); ctx.restore()
 
 
@@ -164,7 +169,7 @@ def shot_hook(ctx, t, lp, m, sh):
     at(ctx, 770, 900, 0.6, kid, t, {'eyes': 'sparkle', 'brow': 'sad', 'mouth': 0, 'mouth_kind': 'smile', 'look': (-0.8, -0.6), 'lean': -6,
                                        'arms': {'l': (150, -30), 'r': (-150, 30)}, 'blush': 1, 'blink': blink_at(t, 2)})
     at(ctx, 450, 760, 0.82, papa, t, {'eyes': 'open', 'brow': 'smug', 'mouth': 0, 'mouth_kind': 'smile', 'look': (0.5, -0.4),
-                                        'arms': {'l': (-25, 15), 'r': (165, 10 + 6 * math.sin(t * 3))}, 'remote': 'r', 'glow': 0.8 + 0.2 * math.sin(t * 5), 'blink': blink_at(t, 1)})
+                                        'arms': {'l': (-25, 15), 'r': (20 + 145 * back_out(min(1, t * 2.6)), 10 + 6 * math.sin(t * 3))}, 'remote': 'r', 'glow': ease(t * 2) * (0.8 + 0.2 * math.sin(t * 5)), 'blink': blink_at(t, 1), 'gesture': None})
     sofa_front(ctx) if False else None
     ctx.identity_matrix()
     stamp(ctx, 'PAPA KI PROPERTY', W / 2, 330, (lp - 0.55) * 2.2)
@@ -174,10 +179,10 @@ def shot_heat(ctx, t, lp, m, sh):
     cam(ctx, 610, 990, 1.3)
     living(ctx, t, heat=1); sofa_back(ctx)
     melt = ease(lp * 1.3)
-    at(ctx, 530, 980, 0.66, papa, t, {'eyes': 'sleepy', 'brow': 'neutral', 'mouth': 0, 'arms': {'l': (-20, 10), 'r': (40, -60)}, 'remote': 'r', 'blink': blink_at(t, 1)})
+    at(ctx, 530, 980, 0.66, papa, t, {'legs': False, 'eyes': 'sleepy', 'brow': 'neutral', 'mouth': 0, 'arms': {'l': (-20, 10), 'r': (40, -60)}, 'remote': 'r', 'blink': blink_at(t, 1)})
     sofa_front(ctx)
-    at(ctx, 850, 1010, 0.62, kid, t, {'eyes': 'sleepy', 'brow': 'sad', 'mouth': 0.3 + 0.1 * math.sin(t * 6), 'melt': melt * 0.7, 'lean': 8 * melt,
-                                        'arms': {'l': (-30, 10), 'r': (30, -10)}})
+    at(ctx, 850, 1010, 0.62, kid, t, {'eyes': 'sleepy', 'brow': 'sad', 'mouth': 0.3 + 0.1 * math.sin(t * 6), 'melt': melt * 0.7, 'lean': 8 * melt, 'legs': False,
+                                        'arms': {'l': (-30, 10), 'r': (150, 40 + 35 * math.sin(t * 14))}, 'gesture': None})
     sweat(ctx, 850, 820, t, 4, 3, 1.0); sweat(ctx, 530, 760, t, 3, 7, 0.9)
     ctx.identity_matrix()
     ctx.save(); ctx.translate(150, 980); ctx.scale(0.9, 0.9); thermo(ctx, 0, 0, 25 + 20 * ease(lp * 1.6), t); ctx.restore()
@@ -189,7 +194,7 @@ def shot_beg(ctx, t, lp, m, sh):
     ctx.identity_matrix(); rays(ctx, W / 2, 700, t, (1, 0.6, 0.75), 18, 1600, 0.3)
     cam(ctx, 540, 700, 1.0)
     at(ctx, 540, 950, 1.35, kid, t, {'eyes': 'sparkle', 'brow': 'sad', 'mouth': m, 'look': (0, -0.3), 'blush': 1, 'nod': 4 * math.sin(t * 5),
-                                       'arms': {'l': (160, -45), 'r': (-160, 45)}, 'blink': 0})
+                                       'arms': {'l': (160, -45 + 8 * math.sin(t * 14)), 'r': (-160, 45 + 8 * math.sin(t * 14))}, 'blink': 0, 'gesture': None, 'arms_front': True})
 
 
 def shot_angry(ctx, t, lp, m, sh):
@@ -199,14 +204,14 @@ def shot_angry(ctx, t, lp, m, sh):
     rays(ctx, 540, 600, -t, (1, 0.25, 0.15), 14, 1800, 0.55)
     s = 1.55 + 0.08 * back_out(min(1, t * 4))
     at(ctx, 540, 1020, s, papa, t, {'eyes': 'angry', 'brow': 'angry', 'mouth': m, 'angry_vein': 1, 'look': (0, 0.2), 'nod': 3 * math.sin(t * 9) * m,
-                                      'arms': {'l': (-20, 10), 'r': (100, 60)}})
+                                      'arms': {'l': (-20, 10), 'r': (60 + 50 * back_out(min(1, t * 4)), 70 - 30 * back_out(min(1, t * 4)) + 10 * math.sin(t * 8) * m)}, 'gesture': None, 'arms_front': True})
 
 
 def shot_whisper(ctx, t, lp, m, sh):
     living(ctx, t)
     ctx.identity_matrix(); ctx.set_source_rgba(0.05, 0.03, 0.08, 0.5); ctx.paint()
     cam(ctx, 540, 760, 1.0)
-    at(ctx, 600, 1000, 1.4, kid, t, {'eyes': 'open', 'brow': 'raised', 'mouth': m * 0.6, 'look': (-0.9, 0.1), 'lean': -5, 'hand_mouth': 1,
+    at(ctx, 600, 1000, 1.4, kid, t, {'eyes': 'open', 'brow': 'raised', 'mouth': m * 0.6, 'look': (-0.9, 0.1) if t < 0.9 else (0.0, 0.0), 'lean': -5, 'hand_mouth': 1, 'gesture': None, 'arms_front': True,
                                        'arms': {'l': (-15, 10), 'r': (150, 60)}, 'blink': blink_at(t, 4)})
     ctx.identity_matrix(); vignette(ctx, 0.85)
 
@@ -217,7 +222,7 @@ def shot_night_on(ctx, t, lp, m, sh):
     bedroom(ctx, t)
     ac_unit(ctx, 680, 330, '26°' if on > 0 else 'OFF', t, on)
     rrect(ctx, 340, 700, 360, 190, 70); fs(ctx, hexc('#f1f1f1'))  # pillow
-    at(ctx, 520, 940, 0.62, papa, t, {'eyes': 'open', 'brow': 'neutral', 'mouth': 0, 'mouth_kind': 'smile', 'look': (0.6, -0.8), 'blanket': 330,
+    at(ctx, 520, 940, 0.62, papa, t, {'eyes': 'open', 'brow': 'neutral', 'mouth': 0, 'mouth_kind': 'smile', 'look': (0.6, -0.8), 'blanket': 330, 'legs': False,
                                         'arms': {'l': (-20, 10), 'r': (150, -20)}, 'remote': 'r', 'blink': blink_at(t, 6)})
     bed_front(ctx)
 
@@ -227,7 +232,7 @@ def shot_proud(ctx, t, lp, m, sh):
     bedroom(ctx, t)
     ac_unit(ctx, 680, 330, '26°', t, 1.0)
     rrect(ctx, 340, 700, 360, 190, 70); fs(ctx, hexc('#f1f1f1'))
-    at(ctx, 520, 940, 0.62, papa, t, {'eyes': 'closed' if lp > 0.5 else 'open', 'brow': 'smug', 'mouth': m, 'mouth_kind': 'smile', 'look': (0.3, -0.3), 'blanket': 330,
+    at(ctx, 520, 940, 0.62, papa, t, {'eyes': 'closed' if lp > 0.5 else 'open', 'brow': 'smug', 'mouth': m, 'mouth_kind': 'smile', 'look': (0.3, -0.3), 'blanket': 330, 'legs': False,
                                         'arms': {'l': (-20, 10), 'r': (165, 20)}, 'nod': -4 * ease(lp)})
     bed_front(ctx)
     if lp > 0.2:
@@ -254,7 +259,7 @@ def shot_frozen(ctx, t, lp, m, sh):
     bedroom(ctx, t)
     ac_unit(ctx, 680, 330, '16°', t, 1.0, frost=1.0)
     rrect(ctx, 340, 700, 360, 190, 70); fs(ctx, hexc('#f1f1f1'))
-    at(ctx, 520, 960, 0.62, papa, t, {'eyes': 'closed', 'brow': 'sad', 'mouth': m * 0.7, 'mouth_kind': 'wavy', 'blanket': 40, 'shiver': 1,
+    at(ctx, 520, 960, 0.62, papa, t, {'eyes': 'closed', 'brow': 'sad', 'mouth': m * 0.7, 'mouth_kind': 'wavy', 'blanket': 40, 'legs': False, 'shiver': 1,
                                         'arms': {'l': (-20, 10), 'r': (20, -10)}})
     bed_front(ctx)
     # breath puffs
@@ -272,13 +277,13 @@ def shot_reach(ctx, t, lp, m, sh):
     bedroom(ctx, t)
     ac_unit(ctx, 680, 330, '16°', t, 1.0, frost=1.0)
     rrect(ctx, 340, 700, 360, 190, 70); fs(ctx, hexc('#f1f1f1'))
-    at(ctx, 520, 960, 0.62, papa, t, {'eyes': 'closed', 'brow': 'neutral', 'mouth': 0, 'mouth_kind': 'wavy', 'blanket': 40, 'shiver': 0.6,
+    at(ctx, 520, 960, 0.62, papa, t, {'eyes': 'closed', 'brow': 'neutral', 'mouth': 0, 'mouth_kind': 'wavy', 'blanket': 40, 'legs': False, 'shiver': 0.6,
                                         'arms': {'l': (-20, 10), 'r': (20, -10)}})
     bed_front(ctx)
     nightstand(ctx, True, t)
     reach = ease(lp * 1.4)
     at(ctx, 1140, 980, 0.62, kid, t, {'eyes': 'open', 'brow': 'raised', 'mouth': m, 'look': (-0.5, 0.6), 'lean': -10 * reach, 'shiver': 0.5,
-                                       'arms': {'l': (-30 - 70 * reach, -20), 'r': (20, -10)}, 'blink': blink_at(t, 9)})
+                                       'arms': {'l': (-30 - 70 * reach, -20), 'r': (20, -10)}, 'blink': blink_at(t, 9), 'arms_front': True})
     ctx.identity_matrix(); cold_tint(ctx, 0.2); snow(ctx, t, 4, 50)
 
 
@@ -290,8 +295,8 @@ def shot_snap(ctx, t, lp, m, sh):
     ctx.identity_matrix(); ctx.set_source_rgba(0.6, 0, 0, 0.55 * min(1, t * 5)); ctx.paint()
     cam(ctx, 520, 770, z, shake, t)
     rrect(ctx, 340, 700, 360, 190, 70); fs(ctx, hexc('#f1f1f1'))
-    at(ctx, 520, 960, 0.62, papa, t, {'eyes': 'wide' if t > 0.08 else 'closed', 'brow': 'angry', 'mouth': m, 'angry_vein': 1, 'blanket': 260,
-                                        'arms': {'l': (60, 90), 'r': (-60, -90)}, 'remote': 'l', 'look': (0.4, 0.1)})
+    at(ctx, 520, 960, 0.62, papa, t, {'eyes': 'wide' if t > 0.08 else 'closed', 'brow': 'angry', 'mouth': m, 'angry_vein': 1, 'blanket': 260, 'legs': False,
+                                        'arms': {'l': (-20 + 80 * ease(t * 5), 10 + 80 * ease(t * 5)), 'r': (20 - 80 * ease(t * 5), -10 - 80 * ease(t * 5))}, 'remote': 'l' if t > 0.12 else None, 'look': (0.4, 0.1), 'arms_front': True, 'gesture': None})
     bed_front(ctx)
     ctx.identity_matrix(); vignette(ctx, 0.7, (0.3, 0, 0))
 
@@ -307,8 +312,8 @@ def shot_end(ctx, t, lp, m, sh):
     txt(ctx, 'ANDAR: 16°', 540, 1050, 90, (1, 1, 1, 1), stroke=20)
     ctx.restore()
     ctx.move_to(0, H / 2); ctx.line_to(W, H / 2); ctx.set_source_rgba(*INK); ctx.set_line_width(14); ctx.stroke()
-    at(ctx, 540, 1360, 0.5, papa, t, {'eyes': 'closed', 'brow': 'neutral', 'mouth': 0, 'mouth_kind': 'smile', 'blanket': 330, 'blush': 1,
-                                         'arms': {'l': (60, 90), 'r': (-60, -90)}, 'remote': 'l', 'nod': 6 * math.sin(t * 1.5)})
+    at(ctx, 540, 1360, 0.5, papa, t, {'eyes': 'closed', 'brow': 'neutral', 'mouth': 0, 'mouth_kind': 'smile', 'blanket': 330, 'legs': False, 'blush': 1,
+                                         'arms': {'l': (60, 90), 'r': (-60, -90)}, 'remote': 'l', 'nod': 6 * math.sin(t * 1.5), 'arms_front': True, 'gesture': None})
     zzz(ctx, 790, 1330, t)
 
 
@@ -323,14 +328,12 @@ def frame(surf, ctx, T):
     env = ENV[sh['line']][0]; i = int(lt * FPS)
     m = float(env[i]) if 0 <= i < len(env) else 0.0
     if LINES[sh['line']]['who'] == 'N': m = 0.0
+    zc = ENV[sh['line']][2]; CUR['mw'] = float(zc[i]) if 0 <= i < len(zc) else 1.0; CUR['t'] = t
     ctx.identity_matrix(); ctx.set_source_rgb(0, 0, 0); ctx.paint()
     ctx.save(); DRAW[sh['name']](ctx, t, lp, m, sh); ctx.restore()
     ctx.identity_matrix()
     if 0 <= lt <= sh['ldur'] + 0.25 and sh['name'] not in ('card',):
         caption(ctx, LINES[sh['line']]['cap'], lp, y=1430 if sh['name'] != 'end' else 1620)
-    # cut flash
-    if t < 2 / FPS and sh['start'] > 0:
-        ctx.set_source_rgba(1, 1, 1, 0.25); ctx.paint()
 
 
 def render(stills=None, out=f'{EP}/build'):

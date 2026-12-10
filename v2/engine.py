@@ -108,7 +108,7 @@ def brow(ctx, x, y, w, ang, side, thick=14):
 BROWS = {'neutral': 0, 'angry': 22, 'sad': -18, 'raised': -6, 'smug': 10}
 
 
-def mouth(ctx, x, y, w, op, kind='talk'):
+def mouth(ctx, x, y, w, op, kind='talk', mw=1.0):
     if kind == 'smile' and op < 0.08:
         ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*INK); ctx.set_line_width(8)
         ctx.arc(x, y - w * 0.5, w * 0.6, math.radians(35), math.radians(145)); ctx.stroke(); return
@@ -124,7 +124,7 @@ def mouth(ctx, x, y, w, op, kind='talk'):
         ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*INK); ctx.set_line_width(8)
         ctx.move_to(x - w * 0.35, y); ctx.line_to(x + w * 0.35, y); ctx.stroke(); return
     h = w * 0.15 + op * w * 0.75
-    rx = w * (0.32 + 0.12 * op)
+    rx = w * (0.32 + 0.12 * op) * mw; h = h * (1.15 - 0.3 * (mw - 0.8))
     ctx.save()
     ell(ctx, x, y + h * 0.3, rx, h / 2); fs(ctx, hexc('#5a1a1a'), 7)
     ell(ctx, x, y + h * 0.3, rx, h / 2); ctx.clip()
@@ -137,7 +137,25 @@ def papa(ctx, t, st):
     """Origin = neck base. Height ~ 900 units. st keys: mouth, eyes, brow, blink, arms, lean, sweat, blanket, remote, glow, mouth_kind"""
     skin = hexc('#c98b5e'); st = dict(st); st['skin'] = skin
     breathe = math.sin(t * 2.2) * 0.012
+    talk = st.get('mouth', 0)
     ctx.save(); ctx.rotate(math.radians(st.get('lean', 0)))
+    if st.get('legs', True):
+        ell(ctx, 0, 790, 230, 34); ctx.set_source_rgba(0, 0, 0, 0.18); ctx.fill()
+        for sx in (-1, 1):
+            ctx.move_to(sx * 25, 540); ctx.line_to(sx * 150, 540); ctx.line_to(sx * 135, 760); ctx.line_to(sx * 45, 760); ctx.close_path(); fs(ctx, hexc('#3f5f8f'))
+            ell(ctx, sx * 95, 775, 85, 26); fs(ctx, hexc('#7a4a2a'))
+            ell(ctx, sx * 95, 765, 55, 16); fs(ctx, skin, 5)
+    arms = dict(st.get('arms', {'l': (-15, 10), 'r': (15, -10)}))
+    g = st.get('gesture', 'l' if st.get('remote') != 'l' else 'r')
+    if g and talk > 0.05:
+        a1, a2 = arms[g]; arms[g] = (a1 + (12 if g == 'l' else -12) * talk, a2 + 22 * talk * math.sin(t * 9))
+    hands = {}
+    def draw_arms():
+        for side, sx in (('l', -165), ('r', 165)):
+            a1, a2 = arms[side]
+            (hx, hy), a = limb(ctx, (sx, 70), a1, 190, a2, 170, skin, 62)
+            hands[side] = (hx, hy, a)
+    if not st.get('arms_front'): draw_arms()
     # body (baniyan + belly)
     ctx.save(); ctx.scale(1, 1 + breathe)
     ctx.move_to(-150, 10); ctx.curve_to(-235, 120, -250, 330, -175, 470)
@@ -149,13 +167,7 @@ def papa(ctx, t, st):
     for i in range(-3, 4):
         ctx.move_to(i * 48, 472); ctx.line_to(i * 46, 558); ctx.set_source_rgba(1, 1, 1, 0.25); ctx.set_line_width(10); ctx.stroke()
     ctx.restore()
-    # arms
-    arms = st.get('arms', {'l': (-15, 10), 'r': (15, -10)})
-    hands = {}
-    for side, sx in (('l', -165), ('r', 165)):
-        a1, a2 = arms[side]
-        (hx, hy), a = limb(ctx, (sx, 70), a1, 190, a2, 170, skin, 62)
-        hands[side] = (hx, hy, a)
+    if st.get('arms_front'): draw_arms()
     rm = st.get('remote')
     if rm:
         hx, hy, a = hands[rm]
@@ -171,8 +183,8 @@ def papa(ctx, t, st):
             ctx.set_source_rgba(1, 1, 1, 0.3); ctx.set_line_width(14); ctx.stroke()
     # head
     shiver = st.get('shiver', 0) * math.sin(t * 70) * 6
-    ctx.save(); ctx.translate(shiver, -10 + math.sin(t * 2.2) * 3)
-    nod = st.get('nod', 0); ctx.rotate(math.radians(nod))
+    ctx.save(); ctx.translate(shiver, -10 + math.sin(t * 2.2) * 3 - talk * 8)
+    nod = st.get('nod', 0) + talk * 4 * math.sin(t * 6.5); ctx.rotate(math.radians(nod))
     hy = -175
     ell(ctx, -150, hy + 10, 30, 42); fs(ctx, skin)
     ell(ctx, 150, hy + 10, 30, 42); fs(ctx, skin)
@@ -194,7 +206,7 @@ def papa(ctx, t, st):
         brow(ctx, sx * 58, hy - 75 + (6 if b > 0 else 0), 80, b, sx, 16)
     # nose, mustache, mouth
     ell(ctx, 0, hy + 40, 26, 22); fs(ctx, hexc('#b8764c'), 6)
-    mouth(ctx, 0, hy + 95, 90, st.get('mouth', 0), st.get('mouth_kind', 'talk'))
+    mouth(ctx, 0, hy + 95, 90, st.get('mouth', 0), st.get('mouth_kind', 'talk'), st.get('mw', 1.0))
     ctx.move_to(0, hy + 60)
     ctx.curve_to(-40, hy + 50, -90, hy + 60, -100, hy + 92); ctx.curve_to(-60, hy + 80, -30, hy + 85, 0, hy + 76)
     ctx.curve_to(30, hy + 85, 60, hy + 80, 100, hy + 92); ctx.curve_to(90, hy + 60, 40, hy + 50, 0, hy + 60)
@@ -213,24 +225,42 @@ def papa(ctx, t, st):
 def kid(ctx, t, st):
     skin = hexc('#d9a074'); st = dict(st); st['skin'] = skin
     breathe = math.sin(t * 2.8) * 0.015
-    melt = st.get('melt', 0.0)
+    melt = st.get('melt', 0.0); talk = st.get('mouth', 0)
     ctx.save(); ctx.rotate(math.radians(st.get('lean', 0))); ctx.scale(1 + melt * 0.18, 1 - melt * 0.22)
+    if st.get('legs', True):
+        ell(ctx, 0, 600, 170, 28); ctx.set_source_rgba(0, 0, 0, 0.18); ctx.fill()
+        for sx in (-1, 1):
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            for w_, c in ((44 + LW * 2, INK), (44, skin)):
+                ctx.move_to(sx * 55, 400); ctx.line_to(sx * 58, 560); ctx.set_source_rgba(*c); ctx.set_line_width(w_); ctx.stroke()
+            rrect(ctx, sx * 58 - 45 + sx * 12, 555, 90, 45, 22); fs(ctx, hexc('#e63946'))
+            ctx.rectangle(sx * 58 - 45 + sx * 12, 585, 90, 10); fs(ctx, (1, 1, 1, 1), 4)
+    arms = dict(st.get('arms', {'l': (-12, 8), 'r': (12, -8)}))
+    g = st.get('gesture', 'r')
+    if g and talk > 0.05:
+        a1, a2 = arms[g]; arms[g] = (a1 + (-10 if g == 'r' else 10) * talk, a2 + 20 * talk * math.sin(t * 10))
+    hands = {}
+    def draw_arms():
+        for side, sx in (('l', -105), ('r', 105)):
+            a1, a2 = arms[side]
+            (hx, hy), a = limb(ctx, (sx, 50), a1, 135, a2, 120, skin, 44)
+            hands[side] = (hx, hy)
+        for side in ('l', 'r'):
+            hx, hy = hands[side]; ell(ctx, hx, hy, 30, 30); fs(ctx, skin)
+    if not st.get('arms_front'): draw_arms()
     ctx.save(); ctx.scale(1, 1 + breathe)
     ctx.move_to(-110, 10); ctx.curve_to(-140, 100, -140, 250, -120, 330); ctx.line_to(120, 330)
     ctx.curve_to(140, 250, 140, 100, 110, 10); ctx.close_path(); fs(ctx, hexc('#ffc93c'))
     ell(ctx, 0, 150, 34, 34); fs(ctx, hexc('#ff6b35'), 6)
     ctx.move_to(-122, 330); ctx.line_to(122, 330); ctx.line_to(118, 420); ctx.line_to(-118, 420); ctx.close_path(); fs(ctx, hexc('#2e86ab'))
+    for sx in (-1, 1):  # sleeves
+        a1 = arms['l' if sx < 0 else 'r'][0]
+        ctx.save(); ctx.translate(sx * 100, 52); ctx.rotate(math.radians(-a1))
+        rrect(ctx, -30, -24, 60, 62, 22); fs(ctx, hexc('#ffc93c'), 7); ctx.restore()
     ctx.restore()
-    arms = st.get('arms', {'l': (-12, 8), 'r': (12, -8)})
-    hands = {}
-    for side, sx in (('l', -115), ('r', 115)):
-        a1, a2 = arms[side]
-        (hx, hy), a = limb(ctx, (sx, 50), a1, 135, a2, 120, skin, 44)
-        hands[side] = (hx, hy)
-    for side in ('l', 'r'):
-        hx, hy = hands[side]; ell(ctx, hx, hy, 30, 30); fs(ctx, skin)
-    ctx.save(); ctx.translate(st.get('shiver', 0) * math.sin(t * 75) * 5, -8 + math.sin(t * 2.8) * 3)
-    ctx.rotate(math.radians(st.get('nod', 0)))
+    if st.get('arms_front'): draw_arms()
+    ctx.save(); ctx.translate(st.get('shiver', 0) * math.sin(t * 75) * 5, -8 + math.sin(t * 2.8) * 3 - talk * 7)
+    ctx.rotate(math.radians(st.get('nod', 0) + talk * 4 * math.sin(t * 7)))
     hy = -165
     ell(ctx, -138, hy + 15, 26, 36); fs(ctx, skin); ell(ctx, 138, hy + 15, 26, 36); fs(ctx, skin)
     ell(ctx, 0, hy, 140, 150); fs(ctx, skin)
@@ -243,7 +273,7 @@ def kid(ctx, t, st):
     b = BROWS[st.get('brow', 'neutral')]
     for sx in (-1, 1): brow(ctx, sx * 52, hy - 55, 62, b, sx, 12)
     ell(ctx, 0, hy + 55, 14, 11); fs(ctx, hexc('#c4855c'), 5)
-    mouth(ctx, 0, hy + 92, 80, st.get('mouth', 0), st.get('mouth_kind', 'talk'))
+    mouth(ctx, 0, hy + 92, 80, st.get('mouth', 0), st.get('mouth_kind', 'talk'), st.get('mw', 1.0))
     if st.get('blush'):
         for sx in (-1, 1): ell(ctx, sx * 90, hy + 70, 22, 11); ctx.set_source_rgba(0.95, 0.35, 0.35, 0.4); ctx.fill()
     if st.get('hand_mouth'):
@@ -344,12 +374,14 @@ def envelope(path, fps=FPS):
     if s.ndim > 1: s = s.mean(1)
     hop = sr // fps; n = len(s) // hop + 1
     e = np.array([np.sqrt(np.mean(s[i * hop:(i + 1) * hop] ** 2) + 1e-9) for i in range(n)])
+    z = np.array([np.mean(np.abs(np.diff(np.sign(s[i * hop:(i + 1) * hop])))) if len(s[i * hop:(i + 1) * hop]) > 2 else 0 for i in range(n)])
+    z = np.clip(z / (np.percentile(z, 90) + 1e-6), 0, 1)
     e = e / (np.percentile(e, 95) + 1e-6)
     e = np.clip((e - 0.12) / 0.8, 0, 1)
     # smooth a bit, keep snappy
     out = e.copy()
     for i in range(1, len(e)): out[i] = max(e[i], out[i - 1] * 0.55)
-    return out, len(s) / sr
+    return out, len(s) / sr, 0.75 + 0.5 * z
 
 
 class Encoder:
