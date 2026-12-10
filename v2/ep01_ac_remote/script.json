@@ -1,0 +1,101 @@
+{
+ "title": "Har Indian Ghar Ka AC Remote",
+ "lines": [
+  {
+   "id": "l01",
+   "who": "N",
+   "fx": "normal",
+   "speed": 1.15,
+   "hi": "हर इंडियन घर में, AC का रिमोट... कानूनी तौर पर, पापा की प्रॉपर्टी होता है।",
+   "cap": "Har Indian ghar mein AC ka remote... legally PAPA ki property hota hai."
+  },
+  {
+   "id": "l02",
+   "who": "N",
+   "fx": "normal",
+   "speed": 1.08,
+   "hi": "बाहर पैंतालीस डिग्री। और अंदर? हम पिघल रहे हैं।",
+   "cap": "Bahar 45 degree. Aur andar? Hum PIGHAL rahe hain."
+  },
+  {
+   "id": "l03",
+   "who": "K",
+   "fx": "beg",
+   "speed": 1.12,
+   "hi": "पापा! AC चला दो ना, प्लीज़!",
+   "cap": "Papa! AC chala do na, please!"
+  },
+  {
+   "id": "l04",
+   "who": "P",
+   "fx": "shout",
+   "speed": 1.05,
+   "hi": "बिजली का बिल, तेरा बाप भरेगा?",
+   "cap": "Bijli ka bill, TERA BAAP bharega?"
+  },
+  {
+   "id": "l05",
+   "who": "K",
+   "fx": "whisper",
+   "speed": 1.0,
+   "hi": "आप ही तो हो...",
+   "cap": "...aap hi toh ho."
+  },
+  {
+   "id": "l06",
+   "who": "N",
+   "fx": "normal",
+   "speed": 1.05,
+   "hi": "फिर रात को, पापा खुद AC चलाते हैं।",
+   "cap": "Phir raat ko, Papa KHUD AC chalate hain."
+  },
+  {
+   "id": "l07",
+   "who": "P",
+   "fx": "proud",
+   "speed": 1.0,
+   "hi": "छब्बीस पे रखा है। छब्बीस पे बिल कम आता है।",
+   "cap": "26 pe rakha hai. 26 pe bill kam aata hai."
+  },
+  {
+   "id": "l08",
+   "who": "N",
+   "fx": "normal",
+   "speed": 1.1,
+   "hi": "और ठीक दस मिनट बाद...",
+   "cap": "Aur theek 10 minute baad..."
+  },
+  {
+   "id": "l09",
+   "who": "P",
+   "fx": "sleepy",
+   "speed": 0.92,
+   "hi": "चादर दो... बहुत ठंड है।",
+   "cap": "Chaadar do... bahut thand hai."
+  },
+  {
+   "id": "l10",
+   "who": "K",
+   "fx": "normal",
+   "speed": 1.15,
+   "hi": "तो मैं AC बंद कर दूँ?",
+   "cap": "Toh main AC band kar doon?"
+  },
+  {
+   "id": "l11",
+   "who": "P",
+   "fx": "shout",
+   "speed": 1.1,
+   "hi": "ख़बरदार! रिमोट को हाथ मत लगाना!",
+   "cap": "KHABARDAAR! Remote ko haath mat lagana!"
+  },
+  {
+   "id": "l12",
+   "who": "N",
+   "fx": "normal",
+   "speed": 1.05,
+   "hi": "तुम्हारे घर में रिमोट किसके पास है? कमेंट में बताओ।",
+   "cap": "Tumhare ghar mein remote kiske paas hai? Comment mein batao!"
+  }
+ ]
+}

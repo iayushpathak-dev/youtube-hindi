@@ -45,3 +45,6 @@ Read this file before doing work in this repository. The user is building a Hind
 
 - Monetization deadline and long-form plan: `strategy/MONETIZATION_FEB.md` (YPP thresholds double on 1 Feb 2027). New episode batches go through the two agents in `.claude/agents/` via `/next-episodes`.
 - **Before any episode, read `learning/LEARNINGS.md`; after any feedback, numbers or research, add to it.** The creator asked that every day's content be built from what was learned.
+
+## v2 pipeline (10 Dec 2026)
+The creator asked to stop using the old v1 assets and let Claude build its own. New work lives in `v2/` (see `v2/README.md`): code-drawn flat 2D characters, Kokoro open-source voices, synthesized sound. Format: "Har Indian ___" narrator-led relatable Shorts.
