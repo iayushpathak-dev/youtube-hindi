@@ -554,7 +554,7 @@ class Renderer:
             flip = bool(self.ep["scenes"][b.scene].get("flip", {}).get(name, False)) ^ self._flip_spin
             if angle and abs(angle) > 30:
                 angle = int(round(angle / 3) * 3)
-            if self.clean and name in rig3d.SPECS:
+            if self.clean and self.ep.get("rig", True) and name in rig3d.SPECS:
                 im = rig_sprite(name, *self.rig_pose(name, mouth, emo, t, x, target, b), int(h), angle, flip)
             else:
                 im = sprite(name, pose, mouth, int(h), tint, angle, flip)

@@ -418,5 +418,6 @@
  "hook_banner": true,
  "end_sticker": "आख़िर तक देखना!",
  "style": "clean",
- "voice_soft": true
+ "voice_soft": true,
+ "rig": false
 }
