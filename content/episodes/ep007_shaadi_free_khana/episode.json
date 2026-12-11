@@ -3,13 +3,13 @@
  "day": 7,
  "slot": "Wed 16 Dec, 7:00 PM IST",
  "series": "बिल फाड़",
- "title": "बिल फाड़ | Shaadi ka FREE khana… ₹11,000 shagun 😭💸",
- "premise": "The trio crash a wedding for free food, claiming to be from the groom's side; an aunty asks for shagun.",
- "payoff": "No wallet → washing dishes at 2 AM; Bholu is thrilled the leftovers are free.",
- "hypothesis": "Wedding season (December) + money escalation = topical and relatable.",
- "hook_text": "फ्री खाना = ₹11,000 ??",
- "description": "शादी में फ्री का खाना खाने गए थे। शगुन का लिफ़ाफ़ा माँग लिया।",
- "pinned_comment": "कभी बिना बुलाए शादी में गए हो? सच बोलो 👇",
+ "title": "Shaadi mein FREE khana… Bholu ban gaya DULHA 😂💍",
+ "premise": "The trio crash a wedding for free food; when an aunty asks which boy is the groom, Bholu answers 'the one eating the most' — and becomes the groom.",
+ "payoff": "Bholu reasons the groom receives shagun instead of paying; the real groom arrives, Bablu and Guddu run, Bholu asks for sweets to be packed.",
+ "hypothesis": "Creator's taste (absurd escalation, joke every ~4s, lots of motion) + fast-cut editing reference; swaps the slow 'bill' build for a role-swap twist. Season tie-in: December shaadi season.",
+ "hook_text": "फ्री खाना = दूल्हा?",
+ "description": "फ्री खाने के चक्कर में भोलू बन गया दूल्हा। 💍 शादी वाली कॉमेडी।",
+ "pinned_comment": "तुम्हारे ग्रुप में शादी का खाना सबसे ज़्यादा कौन खाता है? 👇😂",
  "cast": [
   "bablu",
   "guddu",
@@ -19,200 +19,252 @@
  "scenes": [
   {
    "set": "wedding",
-   "table": "steel",
    "beats": [
     {
      "who": "bablu",
      "say": "शादी में घुसो। आज खाना फ्री!",
      "emo": "happy",
-     "emote": "money",
+     "shot": "close:bablu",
+     "move": {
+      "bablu": "jump"
+     },
      "fx": [
       "zoom"
      ],
+     "emote": "sparkle",
      "sfx": [
       [
-       "bablu_sting",
-       0,
-       0.45
+       "bablu_kaching",
+       0.5,
+       0.6
       ]
      ]
     },
     {
      "who": "guddu",
      "say": "हमें यहाँ कोई जानता भी नहीं।",
+     "emo": "confused",
+     "shot": "close:guddu",
      "emote": "sweat"
     },
     {
      "who": "bablu",
      "say": "बोलेंगे... लड़के वालों की तरफ़ से।",
      "emo": "smug",
-     "emote": "sparkle"
+     "shot": "close:bablu"
     },
     {
-     "act": 1.0,
-     "shot": "solo:bholu",
+     "who": "aunty",
+     "say": "अरे, लड़के वाले? लड़का कौन सा है?",
+     "shot": "wide",
+     "react_all": "shock",
+     "fx": [
+      "zoom"
+     ],
+     "sfx": [
+      [
+       "record_scratch",
+       0,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "जो सबसे ज़्यादा खा रहा है।",
+     "emo": "eat",
+     "shot": "close:bholu",
      "props": [
       {
        "name": "plate",
        "slot": "center"
       }
      ],
-     "react": {
-      "bholu": "eat"
-     },
-     "text": "प्लेट नंबर 4",
      "sfx": [
       [
-       "bite",
-       0,
-       0.8
-      ],
-      [
-       "bite",
-       0.4,
-       0.8
-      ]
-     ]
-    },
-    {
-     "who": "aunty",
-     "say": "अरे, लड़के वाले? चलो, फ़ोटो में आओ!",
-     "fx": [
-      "flash"
-     ],
-     "sfx": [
-      [
-       "camera_shutter",
-       1.9,
-       0.8
-      ]
-     ]
-    },
-    {
-     "who": "bholu",
-     "say": "फ़ोटो के बाद मिठाई मिलेगी?",
-     "emo": "happy",
-     "emote": "heart"
-    },
-    {
-     "who": "aunty",
-     "say": "पहले शगुन का लिफ़ाफ़ा दो, बेटा।",
-     "shot": "wide",
-     "react_all": "shock",
-     "props": [
-      {
-       "name": "bill",
-       "slot": "bill",
-       "amount": 11000,
-       "items": [
-        "शगुन ₹11,000"
-       ]
-      }
-     ],
-     "fx": [
-      "shake"
-     ],
-     "sfx": [
-      [
-       "dramatic_hit",
-       0.9,
+       "samosa_bite",
+       0.2,
        0.7
       ]
      ]
     },
     {
+     "who": "aunty",
+     "say": "वो तो तू है!",
+     "shot": "close:bholu",
+     "fx": [
+      "shake"
+     ],
+     "react": {
+      "bholu": "shock"
+     }
+    },
+    {
      "who": "guddu",
-     "say": "ग्यारह हज़ार... फ्री के खाने के लिए।",
-     "emote": "anger",
+     "say": "टेक्निकली... अब भोलू दूल्हा है।",
+     "emo": "smug",
+     "shot": "close:guddu",
+     "emote": "idea",
      "sfx": [
       [
-       "guddu_calc",
-       0.2,
-       0.6
+       "ding",
+       0.5,
+       0.4
       ]
      ]
     },
     {
-     "who": "bablu",
-     "say": "आंटी... पर्स तो घर पे रह गया।",
-     "emo": "sad",
-     "emote": "sweat"
-    },
-    {
-     "who": "aunty",
-     "say": "कोई बात नहीं। बर्तन धो दो।",
+     "act": 0.7,
+     "shot": "wide",
+     "react_all": "shock",
+     "text": "दूल्हा = भोलू 😳",
+     "fx": [
+      "flash",
+      "shake"
+     ],
      "music_cut": true,
      "sfx": [
       [
-       "record_scratch",
-       1.2,
-       0.6
+       "dramatic_hit",
+       0,
+       0.8
       ]
      ]
     }
    ]
   },
   {
-   "set": "kitchen",
-   "music": "sad",
+   "set": "wedding",
+   "music": "party_dhol",
    "beats": [
     {
-     "card": "रात 2 बजे...",
-     "act": 1.0,
-     "sfx": [
-      [
-       "whoosh",
-       0,
-       0.5
-      ]
-     ]
-    },
-    {
-     "act": 0.9,
+     "who": "aunty",
+     "say": "चलो दूल्हे राजा, घोड़ी पे बैठो!",
      "shot": "wide",
-     "props": [
-      {
-       "name": "bucket",
-       "slot": "center"
-      }
-     ],
-     "react": {
-      "bablu": "sad",
-      "guddu": "angry"
+     "move": {
+      "bholu": "jump"
      },
      "sfx": [
       [
-       "splash",
+       "drumroll",
        0,
-       0.5
+       0.6
       ]
      ]
     },
     {
      "who": "bholu",
-     "say": "देखा? बचा हुआ खाना भी फ्री मिल गया!",
-     "emo": "eat",
-     "emote": "heart",
-     "props": [
-      {
-       "name": "plate",
-       "slot": "center"
-      }
-     ],
-     "react": {
-      "bablu": "angry",
-      "guddu": "facepalm"
+     "say": "घोड़ी पे पहले खाना मिलेगा?",
+     "emo": "happy",
+     "shot": "close:bholu",
+     "emote": "question"
+    },
+    {
+     "who": "bablu",
+     "say": "भाई, अब भाग! शगुन ग्यारह हज़ार लगेगा!",
+     "emo": "shock",
+     "shot": "close:bablu",
+     "move": {
+      "bablu": "tremble"
      },
+     "text": "शगुन ₹11,000",
+     "sfx": [
+      [
+       "kaching",
+       0.4,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "शगुन देना नहीं... लेना है। दूल्हा मैं हूँ!",
+     "emo": "smug",
+     "shot": "close:bholu",
+     "move": {
+      "bholu": "spin"
+     },
+     "fx": [
+      "zoom"
+     ],
+     "emote": "money",
+     "sfx": [
+      [
+       "bablu_kaching",
+       1.0,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "guddu",
+     "say": "उसने लॉजिक में हमें हरा दिया।",
+     "emo": "shock",
+     "shot": "close:guddu",
+     "emote": "anger"
+    },
+    {
+     "card": "5 मिनट बाद...",
+     "act": 0.7,
+     "music_cut": true
+    },
+    {
+     "who": "aunty",
+     "say": "असली दूल्हा आ गया! ये तीन कौन हैं?",
+     "shot": "wide",
+     "react_all": "shock",
+     "fx": [
+      "shake"
+     ],
+     "sfx": [
+      [
+       "shock_sting",
+       0,
+       0.7
+      ]
+     ]
+    },
+    {
+     "act": 0.8,
+     "shot": "wide",
+     "move": {
+      "bablu": "run_right",
+      "guddu": "run_right"
+     },
+     "text": "भागो!!!",
+     "fx": [
+      "whip"
+     ],
+     "sfx": [
+      [
+       "whoosh_fast",
+       0,
+       0.6
+      ],
+      [
+       "footsteps",
+       0.2,
+       0.6
+      ]
+     ]
+    },
+    {
+     "who": "bholu",
+     "say": "आंटी... मिठाई पैक कर दो, घर पे खाऊँगा।",
+     "emo": "happy",
+     "shot": "close:bholu",
+     "emote": "heart",
+     "pause": 0.4,
      "sfx": [
       [
        "bholu_boing",
-       2.0,
+       1.8,
        0.6
       ]
-     ],
-     "pause": 0.4
+     ]
     }
    ]
   }
- ]
+ ],
+ "hook_size": 115
 }

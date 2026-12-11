@@ -35,6 +35,8 @@ So: **every new episode starts by reading this file, and every day ends by addin
 - 2026-12-09 · Pre-series Short "1 समोसा, 2 दावेदार" ≈ 35 views, 91.5% avg viewed, 4 subs total. Tiny sample. · Studio dashboard
 
 ## 7. Competitor lessons — same niche, channels that grew (add 1–3 per research pass, with link)
+- 2026-12-11 · Nickelodeon India launched "Pinaki & Happy – The Bhoot Bandhus" (friendly-ghost buddies) as an indigenous IP — the "kid befriends a harmless ghost" frame is mainstream-validated. → keep building the Bholu–Bhootu friendship as an emotional thread, not only gags. · [Wikipedia](https://www.wikipedia.org/wiki/Pinaki_%26_Happy_-_The_Bhoot_Bandhus)
+- 2026-12-11 · Rotate: not every day Bhootu. Non-ghost episodes need a role-swap/twist instead of a slow bill build (e.g. Bholu becomes the groom). (guess)
 - 2026-12-10 · The fastest-growing Indian animated channels in 2025–26 (e.g. "Bandar Apna Dost") are AI-generated "slop" and draw press criticism; YouTube's inauthentic-content rules target that. Our edge must stay hand-assembled, recurring characters and real jokes — never mimic their look. · [Business Standard](https://www.business-standard.com/technology/tech-news/india-youtube-bandar-apna-dost-channel-global-ai-video-charts-slop-content-125123100396_1.html)
 - 2026-12-10 · Chudail/bhoot horror-comedy has been a durable Indian YouTube craze for years, not a fad. Keeps Bhootu as the main bet. · [ThePrint](https://theprint.in/feature/the-chudail-craze-that-is-sweeping-indian-youtube/314374)
 - 2026-12-10 · Don't reuse the same button: "insaan darawne hain" ended Days 1 and 2; new endings from Day 3 on. (guess, avoid fatigue like AniMischief's December drop)
