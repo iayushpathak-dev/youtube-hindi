@@ -68,5 +68,5 @@ Top videos:
 
 ## Pending
 
-- Third channel (the owner said there are 3).
+- Owner's decision (2026-12-11): learn only from these two channels. No third reference channel.
 - Confirm the voice notes by ear: owner or the next session plays 1–2 videos.
