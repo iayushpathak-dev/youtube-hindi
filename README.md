@@ -15,7 +15,8 @@ This branch starts from zero. The old work is still on `main`, but **don't use i
 
 1. **Claude does all the work.** He won't record voices or send other inputs. Pick the tools yourself (open-source from GitHub is preferred). He's also willing to pay for tools if they're worth it.
 2. **Format (latest, 10 Dec 2026):** no animation for now. Make one high-quality long Hindi video, then cut several Shorts from it.
-3. **Quality comes first.** He cancelled earlier scheduled Shorts because they weren't good enough.
+3. **Quality over quantity (owner, 11 Dec):** fewer videos is fine, quality is non-negotiable. Main character voices come from a human voice artist (see research/02-voices.md).
+   **Quality comes first.** He cancelled earlier scheduled Shorts because they weren't good enough.
 4. **Biggest complaint about the old videos:** every emotion (surprise, anger, comedy) sounded the same. The voices sounded like someone reading, and the characters didn't sound like they were talking to each other. Fixing this is the top priority.
 5. Voices: ElevenLabs was dropped. The old setup used local Chatterbox (free). Choose whatever gives the best result now.
 6. **No copyright risk.** Don't use other people's characters, music, clips or lines. Learn the style only.

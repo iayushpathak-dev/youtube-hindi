@@ -53,3 +53,8 @@ Run a **side-by-side test** with the same 30–45 second, 3-character comedy scr
 3. Indic Parler-TTS + pitch post-processing (free baseline).
 
 The owner picks by ear. Then lock the voice pipeline for the channel.
+
+## Owner's decision (2026-12-11)
+
+"I want quality." Fewer videos is fine, but every video must be high quality.
+→ The main cast will use **Option A, a human voice artist**, with ElevenLabs v3 only as a backup or for small extra lines. Free TTS is not for the main characters.
