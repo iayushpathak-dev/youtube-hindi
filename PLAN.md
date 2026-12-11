@@ -2,6 +2,7 @@
 
 Owner's rule (11 Dec 2026): **copy the style and theme, never the content.** Our animation, characters, stories and main voice are our own. We only take the *type* of things the main characters say and how they say them.
 Animation is back in scope ("hamara animation alag hoga").
+NOT YOUR TYPE is a learning reference only (owner, 11 Dec): we study how it works, then build our own thing. Nothing gets copied into our videos.
 
 ## Copyright guardrails (not legal advice)
 
