@@ -85,10 +85,21 @@ PAPA:papa_remote [happy] Bas paanch minute news dekh leta hoon. {close sfx=tv_on
 MITTAR [fast] Paanch minute news. Phir paanch minute debate. Phir paanch minute... wahi news dobara. {vo card="3 घंटे बाद..."}
 MUMMY:mummy_hips [calm, dangerous] Paanch minute ho gaye? {wide serial}
 PAPA:papa_scared [scared, quick] Haan haan! Bas band hi kar raha tha! {close shake sfx=tv_off}
+# ---- 8b. Dadi's 5-minute pooja ----
+MITTAR:mittar_talk [sarcastic] Aur subah ki pooja. Dadi ka paanch minute... seedha bhagwan ke saath. {studio}
+SCENE living | bablu=bablu_lazy@0.18 dadi=dadi_proud@0.52 papa=papa_tired@0.86 | music=calm
+DADI:dadi_proud [devotional, slow] Bas paanch minute ki pooja hai beta. Ghanti baja. {wide sfx=dadi_entry}
+MITTAR [fast] Aur paanch minute ki pooja mein... Dadi ne bhagwan ko poori list suna di. {vo}
+DADI:dadi_sweet [praying, fast] Bhagwan, Bablu ki naukri lagwa do, iske papa ka BP theek kar do, aur Sharma ki bahu ko thodi akal de do. {close}
+BABLU:bablu_nervous [whispering] Dadi! Bhagwan se gossip mat karo! {close}
+DADI:dadi_savage [savage, slow] Bhagwan sab jaante hain. Main bas yaad dila rahi hoon. {close serial}
+PAPA:papa_tired [sighs] Maa, prasad mil jaayega? Office ke liye late ho raha hoon. {close}
+DADI:dadi_laugh [laughing] Prasad? Wo toh Bablu pehle hi kha gaya! {close sfx=sitcom_laugh}
+BABLU:bablu_shock [screams] Dadi! Chugli mat karo! {close burst shake sfx=drama_hit}
 # ---- 9. exam night: reels ke paanch minute ----
 SCENE bedroom | bablu=bablu_lazy@0.40 mummy=mummy_hips@0.80 | music=sneaky
 MITTAR:mittar_talk [sarcastic] Aur ab aata hai exam season. Jahan paanch minute ka matlab hi ulta ho jaata hai. {studio}
-MUMMY:mummy_hips [stern] Bablu! Kal exam hai. Padhai kar! {wide}
+MUMMY:mummy_hips [stern] Bablu! Kal exam hai. Padhai kar! {wide sfx=mummy_danger}
 BABLU:bablu_lazy [confident] Haan mummy! Bas paanch minute reels dekh ke padhta hoon. {close}
 MITTAR [fast] Reel number ek: billi piano baja rahi hai. Reel number do: billi ne piano tod diya. {vo}
 MITTAR [faster] Reel number teen sau: ek bhaiya samjha rahe hain ki reels kaise time barbaad karti hain. {vo speed}

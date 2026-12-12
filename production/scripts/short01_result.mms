@@ -6,7 +6,7 @@ MUMMY:mummy_sly [sweet, dangerous, slow] Beta... result aa gaya? {close zoom sfx
 BABLU:bablu_shock [screams] AAAAH! {close burst shake sfx=drama_hit}
 MITTAR:mittar_point [fast] Indian ghar mein result ke din... beta sabse khatarnaak shabd hota hai. {studio}
 BABLU:bablu_nervous [nervous, fast] Mummy... website abhi load ho rahi hai. {close}
-MUMMY:mummy_hips [calm] Guddu ka toh subah saat baje aa gaya. {close}
+MUMMY:mummy_hips [calm] Guddu ka toh subah saat baje aa gaya. {close sfx=mummy_danger}
 BABLU:bablu_nervous [nervous] Guddu ka internet... topper wala hai. {close}
 SCENE living | bablu=bablu_nervous@0.22 papa=papa_news@0.52 mummy=mummy_hips@0.82 | music=sneaky
 PAPA:papa_news [heavy, slow] Humare zamane mein result akhbaar mein aata tha. {wide}

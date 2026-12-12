@@ -11,7 +11,7 @@ MUMMY:mummy_sly [slow, dangerous] Agar maine aake dhoondh liya na... {close sfx=
 BABLU:bablu_nervous [scared, fast] Nahi nahi mummy! Main dhoondh raha hoon! {close}
 MITTAR [whispers] Indian ghar ki sabse khatarnaak line. Agar maine dhoondh liya na. {vo}
 BEAT 0.8 {wide sfx=angry_steps}
-MUMMY:mummy_chappal [calm] Ye kya hai? {close}
+MUMMY:mummy_chappal [calm] Ye kya hai? {close sfx=mummy_danger}
 MITTAR [deadpan] Charger. Bablu ke takiye ke neeche. Jis pe wo khud leta tha. {vo zoom}
 BABLU:bablu_shock [shocked] Ye wahan kaise aaya?! {close burst}
 MUMMY:mummy_smug [smug] Mummy ki aankhein... Google se tez hoti hain. {close sparkle}

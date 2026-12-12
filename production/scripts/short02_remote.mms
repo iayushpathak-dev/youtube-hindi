@@ -11,7 +11,7 @@ MUMMY:mummy_sly [determined] Ruko. Sofa ke andar dekhti hoon. {wide sfx=whoosh}
 MITTAR [fast] Sofa ke andar se nikla... do sikke, Papa ka purana chashma, 2019 ka charger... {vo speed sfx=coin_drop}
 MITTAR [slow, dramatic] ...aur Bablu ka report card. Jo kabhi sign hi nahi hua. {vo zoom sfx=sting}
 BABLU:bablu_shock [screams] Mummy wo mat dekho! {close burst shake}
-MUMMY:mummy_chappal [dangerous] Iska hisaab baad mein. {close}
+MUMMY:mummy_chappal [dangerous] Iska hisaab baad mein. {close sfx=mummy_danger}
 PAPA:papa_scared [embarrassed, small] Arre... remote toh mere haath mein hi tha. {close sfx=record_scratch}
 MUMMY:mummy_hips [deadpan] Pichle aadhe ghante se? {close}
 BABLU:bablu_sneaky [cheeky] Aur papa... aapka chashma bhi sar pe hai. {close sfx=boing}

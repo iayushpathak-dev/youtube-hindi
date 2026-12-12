@@ -9,7 +9,7 @@ MUMMY:mummy_sly [calm] Nahi nahi. Main kuch nahi bolungi. {close}
 MUMMY:mummy_shout [fast rant] Bas itna bolungi ki subah se teen baar bola! Kal bhi bola! 2019 mein bhi bola! {close shake speed}
 MUMMY:mummy_shout [faster rant] Aur Sharma ji ka Pintu, apni plate khud dhota hai! America mein! {close speed}
 BABLU:bablu_nervous [small] Mummy wahan toh dishwasher... {close}
-MUMMY:mummy_chappal [stern] Beech mein mat bol! {close burst sfx=drama_hit}
+MUMMY:mummy_chappal [stern] Beech mein mat bol! {close burst sfx=drama_hit,mummy_danger}
 MITTAR [deadpan] Aur is tarah... kuch nahi pe paintaalis minute ka lecture hua. {vo card="45 मिनट बाद..." sfx=clock_tick}
 MUMMY:mummy_smug [sweet, calm] Dekha? Maine kuch nahi bola. {close sparkle}
 BABLU:bablu_cry [crying] Haan mummy... aapne kuch nahi bola. {close}
