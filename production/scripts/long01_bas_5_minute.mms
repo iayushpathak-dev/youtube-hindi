@@ -3,7 +3,7 @@ SLUG: long01_bas_5_minute
 FORMAT: long
 # ---- 0. cold open (hook in first 2 s: scream + door bang) ----
 SCENE bedroom | bablu=bablu_sleep@0.38 mummy=mummy_hips@0.80 | music=playful
-MUMMY:mummy_shout [shouting] BABLU! Saade nau baj gaye! Uth ja! {wide shake sfx=door_bang}
+MUMMY:mummy_shout [shouting] BABLU! Saade nau baj gaye! Uth ja! {wide shake sfx=door_bang text="साढ़े 9 बज गए!"}
 BABLU:bablu_sleep [sleepy, mumbling] Bas paanch minute mummy... {close sfx=snore}
 MITTAR:mittar_talk [deadpan] Ye kahani hai us paanch minute ki... {studio}
 MITTAR:mittar_point [deadpan] ...jo 2019 mein shuru hua tha. {studio text="2019" sfx=record_scratch}
@@ -41,7 +41,7 @@ MUMMY:mummy_smug [calm] Bas paanch minute... lipstick laga rahi hoon. {close}
 MITTAR [excited, commentator] Paanch minute baad... poori saadi hi badal di gayi! {vo sparkle sfx=sparkle}
 MUMMY:mummy_shout [panicking] Haaye! Gas band kiya?! {close shake sfx=sting}
 MITTAR [excited, commentator] Das minute baad... taala teen baar check kiya gaya! {vo text="CHECK x3" sfx=lock_rattle}
-DADI:dadi_sweet [sweet, slow] Mera chashma kisne dekha? {close}
+DADI:dadi_sweet [sweet, slow] Mera chashma kisne dekha? {close sfx=dadi_entry}
 MITTAR [whispers] ...jo unke sar pe tha. {vo zoom}
 PAPA:papa_tired [sighs] Main gaadi mein hi so jaata hoon. {close sfx=snore}
 BEAT 1.0 {card="1 घंटे बाद..." sfx=clock_tick}
@@ -61,7 +61,7 @@ BEAT 0.7 {wide sfx=door_bell}
 SHARMA:sharma_sweet [sweet] Arre bhabhi! Main bas paanch minute ke liye aayi hoon! {wide}
 MITTAR [deadpan] Sharma Aunty ka paanch minute... ek poori web series hota hai. {vo}
 SHARMA:sharma_whisper [whispering] Aapko pata hai? Guptaji ki beti... {close}
-SHARMA:sharma_haww [shocked] HAAWW! {close shake sfx=audience_gasp}
+SHARMA:sharma_haww [shocked] HAAWW! {close shake sfx=audience_gasp serial}
 SHARMA:sharma_whisper [fast, gossiping] ...aur Vermaji ka kutta, aur Mishraji ki bahu ka bhai, aur wo doodhwala... {close speed}
 MITTAR [fast] Pehla ghanta mohalle ki news. Doosra ghanta international news. {vo card="2 घंटे बाद..."}
 SHARMA:sharma_sweet [sweet] Achha bhabhi, main chalti hoon. Bas paanch minute ke liye aayi thi. {wide}
@@ -76,14 +76,14 @@ MUMMY:mummy_hips [calm] Bas paanch minute. {close}
 MITTAR [fast] Aur paanch minute mein... dal, chawal, sabzi, roti, salad... aur ek lecture free. {vo speed sfx=cooker}
 MUMMY:mummy_sly [sweet] Khana lag gaya. Ab paanch minute mein khatam karna. {wide}
 BABLU:bablu_nervous [nervous] Mummy... bas ek episode dekh ke... {close}
-MUMMY:mummy_chappal [dangerous, slow] Ek... episode? {close zoom sfx=sting}
+MUMMY:mummy_chappal [dangerous, slow] Ek... episode? {close sfx=sting serial}
 BABLU:bablu_shock [panicked] Kha raha hoon! Kha raha hoon! {close burst sfx=stomp_fast}
 # ---- 8. Papa's news ----
 SCENE living | papa=papa_remote@0.30 mummy=mummy_hips@0.75 | music=sneaky
 MITTAR [deadpan] Aur Papa ka paanch minute... thoda alag hota hai. {vo}
 PAPA:papa_remote [happy] Bas paanch minute news dekh leta hoon. {close sfx=tv_on}
 MITTAR [fast] Paanch minute news. Phir paanch minute debate. Phir paanch minute... wahi news dobara. {vo card="3 घंटे बाद..."}
-MUMMY:mummy_hips [calm, dangerous] Paanch minute ho gaye? {wide}
+MUMMY:mummy_hips [calm, dangerous] Paanch minute ho gaye? {wide serial}
 PAPA:papa_scared [scared, quick] Haan haan! Bas band hi kar raha tha! {close shake sfx=tv_off}
 # ---- 9. exam night: reels ke paanch minute ----
 SCENE bedroom | bablu=bablu_lazy@0.40 mummy=mummy_hips@0.80 | music=sneaky
@@ -101,12 +101,12 @@ MITTAR:mittar_laugh [laughs] Aur yahan se... ye kahani wapas shuru ho gayi. {stu
 # ---- 10. Dadi's 5-minute story ----
 SCENE living | bablu=bablu_lazy@0.30 dadi=dadi_sweet@0.72 | music=calm
 BABLU:bablu_lazy [bored] Dadi, koi kahani sunao. Bas paanch minute ki. {wide}
-DADI:dadi_sweet [warm, slow] Haan beta. Ek baar ek raja tha... {close}
+DADI:dadi_sweet [warm, slow] Haan beta. Ek baar ek raja tha... {close sfx=dadi_entry}
 MITTAR [deadpan] ...aur us raja ki kahani mein, Dadi ki saheli ki bahu ki behen ki shaadi bhi aa gayi. {vo}
 DADI:dadi_sweet [warm, rambling] ...aur phir usne kaha, laddoo mein elaichi kam thi... {close}
 BEAT 1.0 {card="रात 11:00 बजे" sfx=clock_tick}
 BABLU:bablu_cry [crying] Dadi! Raja ka kya hua?! {close}
-DADI:dadi_savage [savage, slow] Raja? Raja toh kab ka so gaya. Tu bhi so ja. {close sfx=sting}
+DADI:dadi_savage [savage, slow] Raja? Raja toh kab ka so gaya. Tu bhi so ja. {close sfx=sting serial}
 # ---- 11. Papa's bathroom library ----
 MITTAR:mittar_talk [deadpan] Aur subah ka sabse bada traffic jam... bathroom ke bahar lagta hai. {studio}
 SCENE bedroom | bablu=bablu_cry@0.30 papa=papa_news@0.72 | music=chase
@@ -128,7 +128,7 @@ MUMMY:mummy_sly [whispering] Shh! Bas paanch minute! {close zoom}
 BEAT 0.8 {card="जली हुई दाल" sfx=cooker}
 MUMMY:mummy_shout [screams] Haaye! Daal jal gayi! {close shake burst sfx=drama_hit}
 BABLU:bablu_sneaky [innocent, cheeky] Mummy... bas paanch minute bola tha na? {close}
-MUMMY:mummy_chappal [dangerous, slow] Kya bola? {close zoom sfx=sting}
+MUMMY:mummy_chappal [dangerous, slow] Kya bola? {close sfx=sting serial}
 BABLU:bablu_shock [panicked, fast] Kuch nahi! Main Maggi bana leta hoon! Do minute wali! {close sfx=chase_run}
 MITTAR:mittar_laugh [laughs] Aur us din Bablu ko samajh aaya... paanch minute ki bimari khaandani hai. {studio sfx=sitcom_laugh}
 # ---- 13. callback ending ----

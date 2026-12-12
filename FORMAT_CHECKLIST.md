@@ -11,7 +11,7 @@ Change the format only when the owner asks, and then update this file in the sam
 
 ## 1. Script (production/scripts/<slug>.mms)
 - [ ] Shorts: 35–60 s, 12–18 lines. Long: 4.5–6 min, 80+ lines, sketches tied together by the narrator plus a running gag and a callback ending.
-- [ ] **Hook in the first 2 seconds:** line 1 is a scream/shout/threat or a shocking question, with `shake`/`burst`/`zoom` and a hit SFX. No intro, no logo first.
+- [ ] **Hook in the first 2 seconds:** line 1 is a scream/shout/threat or a shocking question, with `shake`/`burst`/`zoom`, a hit SFX **and a big hook text** (`text="…"` in Devanagari, the question the viewer wants answered). No intro, no logo first.
 - [ ] Line 2 = Mittar (narrator) states the relatable "type" in one fast sentence (studio shot).
 - [ ] Escalate every 3–4 lines; a scream/punch roughly every 15–20 s; twist before the end; Mittar's punchline closes. Shorts end on a line that loops/invites a share ("gyaarah logon ko bhejo"); long video ends with the outro CTA plus a comment question.
 - [ ] Format of each line: `NAME:pose [emotion, tags] Text {fx}`. Text is Roman Hinglish (it goes to TTS). Big on-screen words in `text=`/`card=`/`bubble=` use Devanagari.
@@ -35,7 +35,7 @@ other speakers → close-up unless `wide`; `phone` → close-up of the listener 
   MITTAR = MM Narrator, BABLU = MM Bablu, MUMMY = MM Mummy, PAPA = MM Papa, DADI = MM Dadi, SHARMA = MM Sharma Aunty, GUDDU = MM Guddu.
   A new character gets a designed voice (`/v1/text-to-voice/design`, model `eleven_ttv_v3`); add it to VOICES and CAST.md.
 - [ ] TTS runs in the owner's browser (API key `mode-mittar-claude`, kept only in the ElevenLabs tab's sessionStorage, never in git or chat). Push the job list to the repo, fetch it from raw.githubusercontent in a tab on `elevenlabs.io/robots.txt`, generate sequentially, then pack everything into ONE `.bin` download (4-byte header length + JSON index + bytes). Unpack with `production/engine/unpack.py`.
-- [ ] Pacing constants live in `build_audio.py` (gap 0.12 s, punch gap 0.04 s, scene gap 0.30 s). Don't change them per video.
+- [ ] Pacing constants live in `build_audio.py`: dialogue tempo ×1.12 for shorts and ×1.10 for long videos (ffmpeg atempo keeps the pitch); gap 0.07 s, punch gap 0.02 s, scene gap 0.20 s, beats ×0.85, speech starts at 0.05 s. The owner asked for faster pacing on 13 Dec; don't slow it back down.
 - [ ] SFX on almost every punch, from `production/sfx/` (missing ones: generate with `/v1/sound-generation` and add them to the library). Music bed per scene from `production/music/` (playful / sneaky / calm / chase), ducked −9 dB under speech; `music_outro` on the outro.
 - [ ] Final mix: loudnorm −14 LUFS, true peak −1 dB (done by `build_audio.py`).
 
@@ -64,7 +64,8 @@ python3 production/engine/render.py <slug> video
 - [ ] Deliver: send the MP4 to the owner, copy it to `~/Downloads/ModeMittar/` on their PC, and commit everything except big temporary files.
 - [ ] Update `production/README.md` (episode list + status) and this checklist if anything changed.
 
-## 6. YouTube metadata (in `production/metadata/<slug>.md`)
-- [ ] Title ≤ 60 chars, emoji + hook words; Shorts get `#shorts`.
-- [ ] Description: 2 lines of hook, credits ("Mode Mittar, original animated comedy"), 5–8 hashtags.
-- [ ] Thumbnail idea for long videos (big face + 3-word Devanagari text).
+## 6. YouTube package (every video: `production/metadata/<slug>.md` + `production/thumbs/<slug>.jpg`)
+- [ ] **Title** ≤ 60 chars: the relatable line/quote + emoji; Shorts end with `#shorts`.
+- [ ] **Thumbnail** made with `engine/thumbs.py`: speed-line background, 1–2 big expressive poses with a white sticker outline, huge yellow Devanagari hook text plus a smaller white second line. Long = 1280×720; Shorts = 1080×1920 cover.
+- [ ] **Description:** 2 hook lines, (long) chapters from the timeline, the "Mode Mittar: original animated Hindi comedy" line, 6–8 hashtags.
+- [ ] **Pinned comment:** a question or poll the viewer can answer in one word plus a promise ("best comment → next short"). Comments drive reach.
