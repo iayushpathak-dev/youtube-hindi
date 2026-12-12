@@ -1,3 +1,5 @@
+> **Agents: read [`AGENTS.md`](AGENTS.md) and [`FORMAT_CHECKLIST.md`](FORMAT_CHECKLIST.md) first.** Fixed format for every video.
+
 # Mode Mittar — version2 (fresh start)
 
 This branch starts from zero. The old work is still on `main`, but **don't use it** unless the owner asks. Everything new for the channel goes on this branch.
