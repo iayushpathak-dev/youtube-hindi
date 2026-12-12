@@ -10,3 +10,12 @@ Three looks, same 47.6 s audio ("Bas paanch minute", ElevenLabs voices + SFX + m
 
 Line timings come from pitch-based speaker segmentation of the v4 dialogue (see voice/trial01).
 Owner verdict: pending.
+
+## Owner feedback 1 (12 Dec, 23:32)
+B ("flat cartoon") picked; A and C rejected. B is "okay but not upload quality": needs to be more interactive, not one character per frame. Voice approved. SFX: more variety, real and funny. The owner will share a reference video for the final polish.
+
+## B v2 (`toon2.py`)
+- Rigged characters: head, torso, two arms and two legs (saree skirt for Mummy) are separate parts that rotate on pivots. Props sit in the hand (phone, watch, chappal); blinks every ~3.7 s.
+- Both characters share the frame and react: Mummy at the door → storms in (walk) → finger-wag over Bablu, who flinches (squash and jump) → he hides the wrist behind his back → tug of war on "dikha/nahi" (rubber arm line, camera snaps to each speaker) → whisper (Bablu shrinks, Mummy towers in silhouette) → freeze-frame with the narrator walking in front, then Mummy unfreezes in colour and picks up the chappal → wind-up throw, spinning chappal, hit, circling stars → narrator laughs while Mummy chases Bablu behind him.
+- Background life: ceiling fan, wall clock (spins on the time skip), phone glow, buzz rings, multiplying sweat drops. The camera moves continuously (eased keyframes plus handheld drift).
+- `voice/trial01/mix_v3_more_sfx.py`: 18 more ElevenLabs SFX (bangles, pressure cooker, mobile game, stomp, door bang, audience gasp, rubber stretch, zoom whooshes, freeze clunk, chappal spin, body thud, dizzy birds, chase run, sitcom laugh, room tone and kitchen ambience beds, ding).
