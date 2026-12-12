@@ -13,11 +13,13 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SR = 48000
 
 # ---- format constants (keep identical across all videos: see FORMAT_CHECKLIST.md) ----
-GAP = 0.12            # silence between lines (fast NYT-like pacing)
-GAP_SAME = 0.07       # same speaker continues
-GAP_PUNCH = 0.04      # next line is a punch (burst/shake) -> lands almost immediately
-GAP_SCENE = 0.30      # extra pause at a scene change
-HEAD = 0.15           # silence before the first line
+SPEED = {"short": 1.12, "long": 1.10}   # dialogue tempo-up (pitch kept), owner: "thoda speed badha"
+GAP = 0.07            # silence between lines (fast NYT-like pacing)
+GAP_SAME = 0.04       # same speaker continues
+GAP_PUNCH = 0.02      # next line is a punch (burst/shake) -> lands almost immediately
+GAP_SCENE = 0.20      # extra pause at a scene change
+BEAT_SCALE = 0.85     # BEAT durations are shortened by this factor
+HEAD = 0.05            # speech starts immediately (hook)
 TAIL = 1.2            # after the last line
 MUSIC_RMS = -25.0     # music bed level (dBFS RMS) before ducking
 DUCK_DB = -9.0        # music under speech
@@ -25,7 +27,7 @@ SFX_RMS = {"default": -22, "sting": -21, "drama_hit": -19, "crickets": -31, "sit
            "audience_gasp": -26, "clock_tick": -27, "heartbeat": -25, "record_scratch": -19, "crowd": -26, "snore": -25,
            "kitchen_sizzle": -33, "room_tone": -40, "notification": -25, "door_bell": -23, "shehnai": -25, "sparkle": -27,
            "whoosh": -24, "zoom_whoosh_a": -22, "chase_run": -26, "angry_steps": -25, "bangles": -26, "ghost_wooo": -26,
-           "drumroll": -24, "splash": -20, "cooker": -24, "tv_on": -26, "tv_off": -23, "car_horn": -22, "alarm": -24}
+           "drumroll": -24, "dadi_entry": -24, "mummy_danger": -23, "tvserial_sting": -20, "splash": -20, "cooker": -24, "tv_on": -26, "tv_off": -23, "car_horn": -22, "alarm": -24}
 MUSIC_FILES = {"playful": "playful_long", "sneaky": "sneaky_long", "calm": "calm_story", "chase": "chase_panic"}
 
 def load_wav(p):
@@ -35,8 +37,9 @@ def load_wav(p):
     assert sr == SR, (p, sr)
     return x
 
-def load_mp3(p):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+def load_mp3(p, tempo=1.0):
+    af = ["-af", f"atempo={tempo}"] if abs(tempo - 1) > 1e-3 else []
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, *af, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
 
 def trim(x, thr_db=-42, pad=0.03):
@@ -82,8 +85,9 @@ def build(slug):
             if prev is not None: t += GAP_SCENE
             continue
         if it["kind"] == "beat":
-            events.append(dict(kind="beat", start=t, end=t + it["dur"], fx=it["fx"], scene=cur_scene)); t += it["dur"]; prev = it; continue
-        x = trim(load_mp3(os.path.join(ROOT, "audio", "lines", it["id"] + ".mp3")))
+            bd = it["dur"] * BEAT_SCALE
+            events.append(dict(kind="beat", start=t, end=t + bd, fx=it["fx"], scene=cur_scene)); t += bd; prev = it; continue
+        x = trim(load_mp3(os.path.join(ROOT, "audio", "lines", it["id"] + ".mp3"), SPEED.get(meta.get("format", "short"), 1.1)))
         if it["fx"].get("phone"): x = phone_fx(x)
         clips[it["id"]] = x
         d = len(x) / SR
@@ -104,9 +108,32 @@ def build(slug):
     # normalise dialogue to a common level
     dlg *= 10 ** ((-20 - rms_db(dlg[np.abs(dlg) > 1e-4])) / 20)
     out = dlg.copy()
-    # ---- SFX ----
+    # ---- automatic SFX layer (house format: something on every punch) ----
+    prev_who = None
     for ev in events:
-        for name in ev["fx"].get("sfx", []):
+        fx = ev["fx"]; auto = []
+        names = list(fx.get("sfx", []))
+        if fx.get("serial"):
+            names = [n for n in names if n != "sting"]; auto.append(("tvserial_sting", -0.08, -20))
+        elif fx.get("zoom") and not names: auto.append(("zoom_whoosh_a", -0.05, -24))
+        if ev["kind"] == "line":
+            tg = ev["tags"].lower()
+            if any(k in tg for k in ("nervous", "scared", "panick")): auto.append(("sweat_drop", 0.25, -30))
+            if ev["who"] == "MITTAR" and not fx.get("vo") and prev_who not in (None, "MITTAR"): auto.append(("whoosh_fast", -0.12, -31))
+            if fx.get("burst") and "drama_hit" not in names: auto.append(("boing", 0.05, -27))
+            prev_who = ev["who"]
+        if ev["kind"] == "beat" and fx.get("card") and not names: auto.append(("whoosh", 0.0, -26))
+        ev["_sfx"] = names; ev["_auto"] = auto
+    for ev in events:
+        for name, dt, lvl in ev["_auto"]:
+            x = sfx_clip(name)
+            if x is None: continue
+            x = fade(x[:int(4 * SR)], 0.003, 0.08)
+            g = min(10 ** ((lvl - rms_db(x)) / 20), 10 ** (-5 / 20) / (np.abs(x).max() + 1e-9))
+            put(out, x * g, max(0.0, ev["start"] + dt))
+    # ---- SFX written in the script ----
+    for ev in events:
+        for name in ev.pop("_sfx"):
             x = sfx_clip(name)
             if x is None: continue
             if name in ("kitchen_sizzle", "room_tone"): x = x[:int(3.0 * SR)]
@@ -142,6 +169,7 @@ def build(slug):
     raw = os.path.join(out_dir, "mix_raw.wav"); wavfile.write(raw, SR, (out * 32767).astype(np.int16))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", "loudnorm=I=-14:TP=-1:LRA=11", "-ar", str(SR), os.path.join(out_dir, "mix.wav")], check=True)
     os.remove(raw)
+    for ev in events: ev.pop("_auto", None)
     json.dump(dict(meta=meta, duration=T, scenes=scenes, events=events), open(os.path.join(out_dir, "timeline.json"), "w"), ensure_ascii=False, indent=1)
     print(slug, f"{T:.1f}s", len(events), "events")
 

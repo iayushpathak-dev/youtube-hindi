@@ -1,12 +1,16 @@
 # short07_kuch_nahi_bolungi
 
-**Title:** "Main Kuch Nahi Bolungi" 🤐 #shorts
+**Title:** "Main Kuch Nahi Bolungi" = 45 Minute Lecture 🤐 #shorts
+
+**Thumbnail:** `production/thumbs/short07_kuch_nahi_bolungi.jpg`
 
 **Description:**
-Kuch nahi = 45 minute ka lecture 😭
+Jab Mummy kehti hain "main kuch nahi bolungi"... samajh jao ab sab kuch bolengi 😭 Aur Papa ne beech mein bol diya 💀
 
-Mode Mittar: original animated Hindi comedy. Naye video har hafte!
+Mode Mittar: original animated Hindi comedy. Subscribe karo, warna mummy ko bata denge 😂
+#shorts #ModeMittar #IndianMom #Lecture #HindiComedy #Relatable
 
-#shorts #ModeMittar #IndianMom #Lecture #HindiComedy
+**Pinned comment:**
+Aapki Mummy ka sabse famous dialogue kaunsa hai? 👇 Best comment pe next short banega! 🔥
 
-**Upload:** owner uploads (Claude does not publish).
+**Upload:** the owner uploads (Claude does not publish).

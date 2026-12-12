@@ -150,7 +150,9 @@ def put_text(f, s, size, col, cx, y, rot=0, scale=1.0, maxw=None):
         pim = pim.resize((max(1, int(pim.width * scale)), max(1, int(pim.height * scale))), Image.BICUBIC)
         if rot: pim = pim.rotate(rot, expand=True, resample=Image.BICUBIC)
         im = np.array(pim)
-    po(f, im, cx - im.shape[1] / 2, y)
+    if im.shape[1] > W * 0.94:          # never let big words run off the frame
+        k = W * 0.94 / im.shape[1]; pim = Image.fromarray(im); im = np.array(pim.resize((int(pim.width * k), int(pim.height * k)), Image.BICUBIC))
+    po(f, im, max(0, cx - im.shape[1] / 2), y)
 
 def ease(x): x = max(0, min(1, x)); return 1 - (1 - x) ** 3
 def pop(u, d=0.22): x = max(0, min(1, u / d)); return 1 + 0.15 * math.sin(x * math.pi) * (1 - x) if u < d else 1.0
@@ -260,6 +262,10 @@ for e in EV:
     if e["kind"] == "line" and e["who"] == "MITTAR" and e.get("pose"): mp = e["pose"]
     MITTAR_POSE.append(mp)
 
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+VIG = (1 - 0.55 * np.clip(((_xx - W / 2) / (W * 0.62)) ** 2 + ((_yy - H / 2) / (H * 0.62)) ** 2, 0, 1))[..., None].astype(np.float32)
+del _yy, _xx
+
 def event_at(t):
     lo = 0
     for i, e in enumerate(EV):
@@ -300,6 +306,23 @@ def face_y(name, hh, by):
     p = POSES.get(name, {}); a = sprite(name)
     my = p.get("m", (0, a.shape[0] * 0.2))[1]
     return by - hh + my / a.shape[0] * hh
+
+SERIAL_HITS = (0.0, 0.32, 0.64)          # Indian TV-serial triple zoom, synced to the tvserial_sting SFX
+def serial_zoom(u):
+    k = sum(1 for h in SERIAL_HITS if u >= h)
+    if k == 0: return 1.0, None
+    h = SERIAL_HITS[k - 1]; s = min(1, (u - h) / 0.06)
+    z = 1.0 + 0.16 * (k - 1) + 0.16 * s
+    col = [(255, 40, 40), (40, 120, 255), (255, 220, 40)][k - 1] if u - h < 0.09 else None
+    return z, col
+
+def serial_fx(f, u, fxp, fyp, t):
+    z, col = serial_zoom(u)
+    f = cam(f, z, fxp, fyp, t, 10 * U if col else 0, 0)
+    if col is not None: f = f * 0.72 + np.array(col, np.float32) * 0.28
+    if u < 1.2:   # dramatic vignette
+        f = f * VIG
+    return f
 
 def frame(t):
     i = event_at(t); e = EV[i]; u = t - e["start"]
@@ -353,12 +376,17 @@ def frame(t):
         wide(f, i, t, speaker if speaker != "mittar" else None, mouth, fx)
         if fx.get("splash"): splash(f, u)
         if fx.get("sparkle"): sparkles(f, W / 2, H * 0.45, W * 0.35, t)
-        if fx.get("text"): put_text(f, fx["text"], 150, (255, 214, 64), W / 2, H * 0.08, -5, pop(u))
         if fx.get("bubble"): bubble(f, fx["bubble"], u, W * 0.62, H * 0.18)
         z = 1.0; fxp, fyp = W / 2, H * 0.6
-        if fx.get("vo"): z = 1.0 + 0.05 * ease(u / 4.0)
-        if fx.get("zoom"): z = 1.0 + 0.30 * ease(u / 1.2)
-        return cam(f, z, fxp, fyp, t, sh)
+        if fx.get("serial") and speaker and speaker in SC[scn]["cast"]:
+            cx = SC[scn]["cast"][speaker]["x"]; fxp = W * ((0.12 + 0.76 * cx) if LONG else (0.06 + 0.88 * cx)); fyp = H * 0.55
+            f = serial_fx(f, u, fxp, fyp, t)
+        else:
+            if fx.get("vo"): z = 1.0 + 0.05 * ease(u / 4.0)
+            if fx.get("zoom"): z = 1.0 + 0.30 * ease(u / 1.2)
+            f = cam(f, z, fxp, fyp, t, sh)
+        if fx.get("text"): put_text(f, fx["text"], 150, (255, 214, 64), W / 2, H * 0.08, -5, pop(u))
+        return f
     # ---- close-up on the speaker ----
     name = STATE[i][1].get(speaker, e.get("pose") or speaker + "_neutral")
     punch = fx.get("burst") or fx.get("speed")
@@ -370,10 +398,13 @@ def frame(t):
     if fx.get("splash"): splash(f, u)
     if fx.get("sparkle"): sparkles(f, W / 2, fy, W * 0.32, t)
     if fx.get("bubble"): bubble(f, fx["bubble"], u, W * (0.64 if not LONG else 0.75), H * (0.13 if not LONG else 0.25))
-    if fx.get("text"): put_text(f, fx["text"], 150, (255, 214, 64), W / 2, H * 0.07, -5, pop(u))
-    z = 1.0 + 0.035 * ease(u / 3.0)
-    if fx.get("zoom"): z = 1.0 + 0.22 * ease(u / 1.0)
-    return cam(f, z, W / 2, fy if fx.get("zoom") else H * 0.5, t, sh)
+    if fx.get("serial"): f = serial_fx(f, u, W / 2, fy, t)
+    else:
+        z = 1.0 + 0.035 * ease(u / 3.0)
+        if fx.get("zoom"): z = 1.0 + 0.22 * ease(u / 1.0)
+        f = cam(f, z, W / 2, fy if fx.get("zoom") else H * 0.5, t, sh)
+    if fx.get("text"): put_text(f, fx["text"], 150, (255, 214, 64), W / 2, H * 0.07, -5, pop(u))   # text drawn after the camera so it never zooms off-frame
+    return f
 
 def render(out):
     n = int(DUR * FPS)

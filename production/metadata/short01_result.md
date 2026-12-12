@@ -1,12 +1,16 @@
 # short01_result
 
-**Title:** Result Wala Din 😨 #shorts
+**Title:** Jab Mummy Pyaar Se "Beta" Bole 💀 #shorts
+
+**Thumbnail:** `production/thumbs/short01_result.jpg`
 
 **Description:**
-Jab Mummy pyaar se 'beta' bole... samajh jao result aa gaya 💀
+Result wale din "beta" sabse khatarnaak shabd hota hai 😭 Lekin har ghar mein ek Dadi hoti hai... supreme court! 👵⚖️
 
-Mode Mittar: original animated Hindi comedy. Naye video har hafte!
+Mode Mittar: original animated Hindi comedy. Subscribe karo, warna mummy ko bata denge 😂
+#shorts #ModeMittar #ResultDay #IndianMom #Dadi #HindiComedy #Relatable
 
-#shorts #ModeMittar #ResultDay #IndianMom #Dadi #HindiComedy
+**Pinned comment:**
+Aapka sabse kam result kitna aaya tha? Sach batana 😂👇 (Bablu: 35%)
 
-**Upload:** owner uploads (Claude does not publish).
+**Upload:** the owner uploads (Claude does not publish).

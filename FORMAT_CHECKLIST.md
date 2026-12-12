@@ -10,6 +10,7 @@ Change the format only when the owner asks, and then update this file in the sam
 - [ ] Owner's own voice recordings are private: never commit them.
 
 ## 1. Script (production/scripts/<slug>.mms)
+- [ ] Comedy rules (learned from NOT YOUR TYPE structure, see `research/03-nyt-transcript-study.md`): relatable everyday situation → exaggerate it literally → one more step; a running gag or callback; screams and laughs on cue; Mittar roasts in short sarcastic lines; Dadi = sweet then savage; Mummy = sweet-dangerous; Papa = fake-strict, actually scared. Every line must be a setup or a punch, cut anything else.
 - [ ] Shorts: 35–60 s, 12–18 lines. Long: 4.5–6 min, 80+ lines, sketches tied together by the narrator plus a running gag and a callback ending.
 - [ ] **Hook in the first 2 seconds:** line 1 is a scream/shout/threat or a shocking question, with `shake`/`burst`/`zoom`, a hit SFX **and a big hook text** (`text="…"` in Devanagari, the question the viewer wants answered). No intro, no logo first.
 - [ ] Line 2 = Mittar (narrator) states the relatable "type" in one fast sentence (studio shot).
@@ -24,8 +25,10 @@ TITLE: ... | SLUG: ... | FORMAT: short|long
 SCENE <bedroom|living|kitchen> | name=pose@x ... | music=<playful|sneaky|calm|chase|none>
 NAME[:pose] [tags] Spoken text {fx}
 BEAT <seconds> {fx}
-fx: wide close vo studio shake burst speed zoom splash sparkle phone listener=name[:pose]
+fx: wide close vo studio shake burst speed zoom serial splash sparkle phone listener=name[:pose]
     text="…" card="…" bubble="…" sfx=a,b outro
+serial = Indian-TV-serial triple zoom (dhum-dhum-dhum + colour flashes + vignette, auto SFX tvserial_sting).
+         Use it on the 3–6 biggest reactions/threats per video (Mummy's danger lines, Dadi's savage lines, Sharma's HAAWW).
 ```
 Shot rules (automatic): MITTAR → studio (purple-tinted blurred room) unless `vo` (then the room in a wide shot);
 other speakers → close-up unless `wide`; `phone` → close-up of the listener plus a "(फ़ोन पर)" tag; `card` → full-screen text card.
@@ -36,6 +39,8 @@ other speakers → close-up unless `wide`; `phone` → close-up of the listener 
   A new character gets a designed voice (`/v1/text-to-voice/design`, model `eleven_ttv_v3`); add it to VOICES and CAST.md.
 - [ ] TTS runs in the owner's browser (API key `mode-mittar-claude`, kept only in the ElevenLabs tab's sessionStorage, never in git or chat). Push the job list to the repo, fetch it from raw.githubusercontent in a tab on `elevenlabs.io/robots.txt`, generate sequentially, then pack everything into ONE `.bin` download (4-byte header length + JSON index + bytes). Unpack with `production/engine/unpack.py`.
 - [ ] Pacing constants live in `build_audio.py`: dialogue tempo ×1.12 for shorts and ×1.10 for long videos (ffmpeg atempo keeps the pitch); gap 0.07 s, punch gap 0.02 s, scene gap 0.20 s, beats ×0.85, speech starts at 0.05 s. The owner asked for faster pacing on 13 Dec; don't slow it back down.
+- [ ] **Signature SFX:** Dadi's first line in a scene → `dadi_entry` (harmonium + cane taps); Mummy's threat lines → `mummy_danger`; `serial` lines → `tvserial_sting` (automatic).
+- [ ] **Automatic SFX layer** (in `build_audio.py`, don't remove): zoom → whoosh, nervous/scared/panicked tag → sweat drop, cut to Mittar → soft swoosh, burst → boing, card → whoosh.
 - [ ] SFX on almost every punch, from `production/sfx/` (missing ones: generate with `/v1/sound-generation` and add them to the library). Music bed per scene from `production/music/` (playful / sneaky / calm / chase), ducked −9 dB under speech; `music_outro` on the outro.
 - [ ] Final mix: loudnorm −14 LUFS, true peak −1 dB (done by `build_audio.py`).
 

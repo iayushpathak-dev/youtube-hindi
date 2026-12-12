@@ -1,12 +1,16 @@
 # short06_charger
 
-**Title:** Mummy, Mera Charger Kahan Hai?! 🔌 #shorts
+**Title:** "Agar Maine Dhoondh Liya Na..." 💀🔌 #shorts
+
+**Thumbnail:** `production/thumbs/short06_charger.jpg`
 
 **Description:**
-"Agar maine dhoondh liya na..." Indian ghar ki sabse khatarnaak line 💀
+Indian ghar ki sabse khatarnaak line 😭 Bablu ne poora ghar dhoondha... matlab bed pe let ke ek baar gardan ghumaayi 😂
 
-Mode Mittar: original animated Hindi comedy. Naye video har hafte!
+Mode Mittar: original animated Hindi comedy. Subscribe karo, warna mummy ko bata denge 😂
+#shorts #ModeMittar #IndianMom #Charger #Relatable #HindiComedy
 
-#shorts #ModeMittar #IndianMom #Charger #Relatable
+**Pinned comment:**
+Mummy ne aakar kaunsi cheez 2 second mein dhoondh di thi? 👇 Bablu: charger + earphone + chappal 😭
 
-**Upload:** owner uploads (Claude does not publish).
+**Upload:** the owner uploads (Claude does not publish).
