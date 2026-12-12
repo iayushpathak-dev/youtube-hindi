@@ -47,3 +47,10 @@ The owner also likes exaggerated "epic" cartoon voices like the ones in Indian T
 - Keep all work (scripts, tools, assets, notes) on the `version2` branch.
 - Push often, so work isn't lost if a session ends.
 - Show the owner a short draft or test clip before producing the full video.
+
+## Status as of 13 Dec 2026, 00:10 IST (handoff for the next session)
+- **Voice: decided.** ElevenLabs Creator plan (owner's account). Designed voices MM Narrator / MM Bablu / MM Mummy, Text to Dialogue v4. Restricted API key `mode-mittar-claude` lives in the owner's ElevenLabs account; ask him for it or create one again with his OK. The owner approved the voice and the trial 02 mix ("its good", "voice sfx its good really"). Details: voice/test01_bas_paanch_minute.md, voice/trial01/README.md.
+- **SFX/music:** ElevenLabs Sound Effects + Music, mixed in Python (voice/trial01/mix_v2_real_sfx.py, mix_v3_more_sfx.py). The 18-cue pack 2 (mm_sfx_pack2.wav) was never saved to the owner's Downloads; regenerate it (prompts are in mix_v3).
+- **Animation: NOT solved yet.** Tests are in animation_tests/README.md. The owner rejected the repo style (A), the motion comic (C), the rigged flat B v2 and the classic-2D code look: "characters basic, movement stiff, scene boring, not professional". Reference for quality = NOT YOUR TYPE, but **the style must be our own**: learn the craft, copy nothing.
+- **Owner's chosen next step:** free animation software. The plan is Blender Grease Pencil via `pip install bpy` (Blender as a Python module, headless) plus better character art as layered SVGs with proper bone rigs, smear frames and line boil. This needs package installs, so the account network setting must allow them (new chat).
+- **Script waiting for approval:** scripts/ep01_bas_5_minute.md ("Har Indian Ghar ke 'Bas 5 Minute'", ~3:30, 4 Shorts). Don't produce it until he says yes.
