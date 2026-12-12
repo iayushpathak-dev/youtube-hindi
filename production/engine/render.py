@@ -231,7 +231,7 @@ def splash(f, u):
 def bubble(f, text, u, cx, cy):
     s = pop(u, 0.3) * min(1, u / 0.12 + 0.01)
     if s <= 0.02: return
-    tw = text_img(text, int(64 * U), INK, 0, None); bw, bh = int((tw.shape[1] + 120 * U) * s), int((tw.shape[0] + 110 * U) * s)
+    tw = text_img(text, int((64 if not LONG else 84) * U), INK, 0, None); bw, bh = int((tw.shape[1] + 120 * U) * s), int((tw.shape[0] + 110 * U) * s)
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.ellipse((cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2), fill=(255, 255, 255, 245), outline=INK + (255,), width=int(7 * U))
     for k, r in enumerate([34, 24, 15]):
@@ -241,7 +241,7 @@ def bubble(f, text, u, cx, cy):
     if s > 0.6: po(f, tw, cx - tw.shape[1] / 2, cy - tw.shape[0] / 2)
 
 def phone_tag(f, who, u):
-    put_text(f, f"{who.title()} (फ़ोन पर)", 58, (120, 255, 200), W / 2, int(H * 0.06), -3, pop(u))
+    put_text(f, f"{who.title()} (फ़ोन पर)", 64 if not LONG else 80, (120, 255, 200), W / 2, int(H * 0.06), -3, pop(u))
 
 # ------------------------------------------------------------------ cast state per event
 STATE = []
@@ -276,10 +276,9 @@ def wide(f, i, t, speaker=None, mouth=0, fxs=None):
     scn, poses = STATE[i]
     cast = SC[scn]["cast"] if scn >= 0 else {}
     floor = H * 0.965
-    hbase = H * (0.80 if LONG else 0.60)
+    hbase = H * (0.80 if LONG else 0.54)
     for c in sorted(cast, key=lambda c: cast[c]["x"]):
-        x = cast[c]["x"] * W
-        if LONG: x = W * (0.12 + 0.76 * cast[c]["x"])
+        x = W * (0.12 + 0.76 * cast[c]["x"]) if LONG else W * (0.06 + 0.88 * cast[c]["x"])
         name = poses.get(c, cast[c]["pose"])
         talking = c == speaker
         a = char_img(name, mouth if talking else 0, blinking(t, PH.get(c, 0)))
@@ -324,7 +323,7 @@ def frame(t):
     # ---- full-screen card ----
     if fx.get("card"):
         f = grad_bg((22, 18, 48), (60, 22, 70)).copy()
-        put_text(f, fx["card"], 230, (255, 214, 64), W / 2, H * (0.36 if not LONG else 0.30), -3, pop(u, 0.3), maxw=950)
+        put_text(f, fx["card"], 230, (255, 214, 64), W / 2, H * (0.36 if not LONG else 0.30), -3, pop(u, 0.3), maxw=(950 if not LONG else 1600))
         return cam(f, 1.0 + 0.04 * ease(u / 1.5), W / 2, H / 2, t, sh, 0)
     speaker = e["who"].lower() if e["kind"] == "line" else None
     mouth = mouth_level(e, t)
@@ -357,7 +356,7 @@ def frame(t):
         if fx.get("text"): put_text(f, fx["text"], 150, (255, 214, 64), W / 2, H * 0.08, -5, pop(u))
         if fx.get("bubble"): bubble(f, fx["bubble"], u, W * 0.62, H * 0.18)
         z = 1.0; fxp, fyp = W / 2, H * 0.6
-        if fx.get("vo"): z = 1.0 + 0.10 * ease(u / 4.0)
+        if fx.get("vo"): z = 1.0 + 0.05 * ease(u / 4.0)
         if fx.get("zoom"): z = 1.0 + 0.30 * ease(u / 1.2)
         return cam(f, z, fxp, fyp, t, sh)
     # ---- close-up on the speaker ----

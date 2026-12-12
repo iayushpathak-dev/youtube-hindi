@@ -21,3 +21,11 @@ Story engines (how episodes are built):
 - **Dosti:** Bablu + Guddu + Bholu plans that fail (exams, trips, jobs).
 - **Bhoot ghar mein:** Bhootu tries to fit in; humans are scarier than ghosts.
 - **School/coaching:** Tiwari Sir as the "villain", filmy stakes (DUM DUM TooN lesson).
+
+## Voices (ElevenLabs, eleven_v3), as of 13 Dec 2026
+MITTAR = MM Narrator `vNQVv2vq5dQKVTYIqC43` · BABLU = MM Bablu `6A78tuXrTKrWk4prSsyH` · MUMMY = MM Mummy `WY6MOB9AqJWIhej16ANZ` ·
+PAPA = MM Papa `szCyzCBpXSpVuLcRZTT0` · DADI = MM Dadi `Wbs9XLIorcmIRr4yrTtX` · SHARMA = MM Sharma Aunty `6CdKZCxld6vSDqTmeFs1` · GUDDU = MM Guddu `ayQ1PbrHWsdClaQhLJJ0` (phone voice so far, no art yet).
+
+## Poses available (production/cut)
+mittar: neutral talk point laugh · bablu: lazy shock nervous whisper cry sleep happy sneaky · mummy: hips shout sly chappal smug ·
+papa: news angry scared remote tired neutral · dadi: sweet savage phone laugh proud · sharma: sweet haww whisper phone neutral
