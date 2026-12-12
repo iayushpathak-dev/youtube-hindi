@@ -1,0 +1,58 @@
+{
+ "mittar_neutral": [
+  426,
+  1354
+ ],
+ "bablu_lazy": [
+  584,
+  1199
+ ],
+ "mummy_hips": [
+  628,
+  1264
+ ],
+ "bablu_shock": [
+  711,
+  1152
+ ],
+ "bablu_nervous": [
+  549,
+  1216
+ ],
+ "bablu_whisper": [
+  526,
+  1162
+ ],
+ "bablu_cry": [
+  615,
+  1207
+ ],
+ "mummy_shout": [
+  682,
+  1152
+ ],
+ "mummy_sly": [
+  688,
+  1176
+ ],
+ "mummy_chappal": [
+  678,
+  1279
+ ],
+ "mummy_smug": [
+  507,
+  1186
+ ],
+ "mittar_talk": [
+  625,
+  1354
+ ],
+ "mittar_point": [
+  668,
+  1355
+ ],
+ "mittar_laugh": [
+  456,
+  1336
+ ]
+}
