@@ -42,3 +42,18 @@ SFX (added in the mix, not ElevenLabs): chappal whoosh + thwack under line 14, r
 - [ ] The scream in 11 and 14 is a real scream, not a loud read
 - [ ] Pause before 13 lands
 - [ ] Overall: "maza aaya" yes/no
+
+## Run 1 (2026-12-12)
+ElevenLabs Creator account, restricted API key `mode-mittar-claude` (TTS, Voices write, Voice Generation, History read, User, Models; 60K credit cap), used from the built-in browser.
+Voices made with Voice Design (model eleven_ttv_v3), picked from 3 previews each by measurement (Claude can't listen):
+
+| Voice | voice_id | Median pitch | Pitch range | Notes |
+|---|---|---|---|---|
+| MM Narrator | vNQVv2vq5dQKVTYIqC43 | 156 Hz | 11.9 st | most dynamic of 3 |
+| MM Bablu | 6A78tuXrTKrWk4prSsyH | 255 Hz | 16.9 st | fastest (7.4 syl/s); ~6.5 st below Mummy so they don't blur |
+| MM Mummy | WY6MOB9AqJWIhej16ANZ | 375 Hz | 21 st | widest range, loudest dynamics |
+
+- The first Bablu prompt ("teenage boy, 17") was blocked by ElevenLabs safety; "young man around 20" works. Don't describe characters as minors.
+- Text to Dialogue renders: eleven_v3 → 33.3 s (history ElsburO7qT8CrcJY1DEF), eleven_v4 → 41.7 s (history KqFB7a9BNNLDjsjrFICN; has a 1.05 s pause before the punchline at 32.4 s).
+- Cost: 3 voice designs + 2 dialogue renders = 1,147 credits.
+- Owner verdict: pending.
