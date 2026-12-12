@@ -54,3 +54,6 @@ The owner also likes exaggerated "epic" cartoon voices like the ones in Indian T
 - **Animation: NOT solved yet.** Tests are in animation_tests/README.md. The owner rejected the repo style (A), the motion comic (C), the rigged flat B v2 and the classic-2D code look: "characters basic, movement stiff, scene boring, not professional". Reference for quality = NOT YOUR TYPE, but **the style must be our own**: learn the craft, copy nothing.
 - **Owner's chosen next step:** free animation software. The plan is Blender Grease Pencil via `pip install bpy` (Blender as a Python module, headless) plus better character art as layered SVGs with proper bone rigs, smear frames and line boil. This needs package installs, so the account network setting must allow them (new chat).
 - **Script waiting for approval:** scripts/ep01_bas_5_minute.md ("Har Indian Ghar ke 'Bas 5 Minute'", ~3:30, 4 Shorts). Don't produce it until he says yes.
+
+### Update 13 Dec 2026 — v3 video
+Gemini static character art + Claude's code animation: `animation_v3/` (renderer, audio mix, final MP4), `characters_v3/` (sheets, cut-outs, cast bible), `backgrounds_v3/`. Owner review pending. Next: Guddu / Bhootu / Tiwari Sir art, then ep01 "Bas 5 Minute" after script approval.
