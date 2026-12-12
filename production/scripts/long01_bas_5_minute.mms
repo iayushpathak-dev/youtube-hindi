@@ -107,7 +107,31 @@ DADI:dadi_sweet [warm, rambling] ...aur phir usne kaha, laddoo mein elaichi kam 
 BEAT 1.0 {card="रात 11:00 बजे" sfx=clock_tick}
 BABLU:bablu_cry [crying] Dadi! Raja ka kya hua?! {close}
 DADI:dadi_savage [savage, slow] Raja? Raja toh kab ka so gaya. Tu bhi so ja. {close sfx=sting}
-# ---- 11. callback ending ----
+# ---- 11. Papa's bathroom library ----
+MITTAR:mittar_talk [deadpan] Aur subah ka sabse bada traffic jam... bathroom ke bahar lagta hai. {studio}
+SCENE bedroom | bablu=bablu_cry@0.30 papa=papa_news@0.72 | music=chase
+BABLU:bablu_cry [desperate, shouting] Papa! Jaldi niklo! Mera exam hai! {wide shake sfx=door_knock}
+PAPA:papa_news [calm, slow] Bas paanch minute beta. Akhbaar ka sports page reh gaya hai. {close}
+MITTAR [fast] Har Indian papa ke liye bathroom ek library hai. Akhbaar, chai, aur poori duniya ki tension. {vo}
+BABLU:bablu_cry [crying] Papa, sports page mein aisa kya hai?! {close}
+PAPA:papa_tired [sighs, sad] India haar gaya. Main thoda dukh mana raha hoon. {close sfx=sad_violin}
+MITTAR:mittar_laugh [laughs] Aur Bablu exam mein... bina nahaye pahuncha. {studio sfx=sitcom_laugh}
+# ---- 12. Mummy's own 5 minutes (twist) ----
+MITTAR:mittar_point [sarcastic] Lekin ruko. Kya sirf Bablu ka paanch minute lamba hota hai? Bilkul nahi! {studio}
+SCENE kitchen | bablu=bablu_lazy@0.28 mummy=mummy_smug@0.68 | music=sneaky
+BEAT 0.7 {wide text="NANI CALLING" sfx=phone_ring}
+MUMMY:mummy_smug [sweet] Haan Maa! Bas paanch minute baat karti hoon, khana bana rahi hoon. {close}
+MITTAR [fast] Paanch minute mein discuss hua: mausi ki saas, mama ka BP, padosi ki nayi gaadi... {vo speed}
+MITTAR [faster] ...aur ye ki Bablu aajkal bahut patla ho gaya hai. {vo}
+BABLU:bablu_happy [whispering, delighted] Mummy... do ghante ho gaye. {close}
+MUMMY:mummy_sly [whispering] Shh! Bas paanch minute! {close zoom}
+BEAT 0.8 {card="जली हुई दाल" sfx=cooker}
+MUMMY:mummy_shout [screams] Haaye! Daal jal gayi! {close shake burst sfx=drama_hit}
+BABLU:bablu_sneaky [innocent, cheeky] Mummy... bas paanch minute bola tha na? {close}
+MUMMY:mummy_chappal [dangerous, slow] Kya bola? {close zoom sfx=sting}
+BABLU:bablu_shock [panicked, fast] Kuch nahi! Main Maggi bana leta hoon! Do minute wali! {close sfx=chase_run}
+MITTAR:mittar_laugh [laughs] Aur us din Bablu ko samajh aaya... paanch minute ki bimari khaandani hai. {studio sfx=sitcom_laugh}
+# ---- 13. callback ending ----
 SCENE bedroom | bablu=bablu_happy@0.35 mummy=mummy_sly@0.78 | music=none
 BABLU:bablu_happy [out of breath, excited] Guddu! Main pahunch gaya! {close}
 GUDDU [deadpan] Bhai... party toh kal thi. {phone listener=bablu:bablu_shock sfx=sad_trombone}

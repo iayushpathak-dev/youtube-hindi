@@ -1,5 +1,5 @@
 """Parser for Mode Mittar script files (.mms). See FORMAT_CHECKLIST.md in the repo for the format."""
-import re, json, sys
+import re, json, sys, hashlib
 
 VOICES = {  # ElevenLabs voice ids (owner's account)
     "MITTAR": "vNQVv2vq5dQKVTYIqC43", "BABLU": "6A78tuXrTKrWk4prSsyH", "MUMMY": "WY6MOB9AqJWIhej16ANZ",
@@ -40,7 +40,8 @@ def parse(path):
         if not m: raise ValueError(f"bad line: {line}")
         who, pose, tags, text = m.groups()
         tts = " ".join(f"[{t.strip()}]" for t in tags.split(",") if t.strip()) + " " + text
-        items.append(dict(kind="line", id=f"{meta.get('slug','x')}_{n:03d}", who=who, pose=pose, tags=tags,
+        hid = hashlib.md5((who + "|" + tts).encode()).hexdigest()[:8]   # stable id: same text+speaker -> same audio file
+        items.append(dict(kind="line", id=f"{meta.get('slug','x')}_{hid}", who=who, pose=pose, tags=tags,
                           text=text, tts=tts, voice=VOICES[who], fx=fx)); n += 1
     return meta, items
 
