@@ -19,3 +19,12 @@ B ("flat cartoon") picked; A and C rejected. B is "okay but not upload quality":
 - Both characters share the frame and react: Mummy at the door → storms in (walk) → finger-wag over Bablu, who flinches (squash and jump) → he hides the wrist behind his back → tug of war on "dikha/nahi" (rubber arm line, camera snaps to each speaker) → whisper (Bablu shrinks, Mummy towers in silhouette) → freeze-frame with the narrator walking in front, then Mummy unfreezes in colour and picks up the chappal → wind-up throw, spinning chappal, hit, circling stars → narrator laughs while Mummy chases Bablu behind him.
 - Background life: ceiling fan, wall clock (spins on the time skip), phone glow, buzz rings, multiplying sweat drops. The camera moves continuously (eased keyframes plus handheld drift).
 - `voice/trial01/mix_v3_more_sfx.py`: 18 more ElevenLabs SFX (bangles, pressure cooker, mobile game, stomp, door bang, audience gasp, rubber stretch, zoom whooshes, freeze clunk, chappal spin, body thud, dizzy birds, chase run, sitcom laugh, room tone and kitchen ambience beds, ding).
+
+## Owner feedback 2 (12 Dec, 23:45)
+"2D kar, it's good but not like that": wants a **classic Indian TV cartoon look** (thick outlines, bright colours, round chubby characters; style only, no show's characters), **smooth cartoon movement**, **new character designs**, and free tools only (Claude builds everything in Python).
+
+## Classic 2D v1 (`classic.py`, `classic_test.py`)
+- New cast drawn from bezier shapes: Mittar (narrator: curly hair, round glasses, yellow kurta), Bablu (cowlick, orange headband, red tee with star badge), Mummy (bun with gajra, sindoor, bindi, purple saree with gold pallu, bangles). One cel-shadow tone, big shiny eyes, 6 expressions, 5 mouth shapes, bendable tapered limbs, mitten hands.
+- Bright bedroom background in the same style.
+- 8 s smooth-motion test (17.0–25.3 s of trial 02): eased keyframes with overshoot, walk cycle, finger-wag, anticipation → squash/stretch flinch, hand hiding behind the back, blinks, camera push and refocus.
+- Owner verdict: pending.
