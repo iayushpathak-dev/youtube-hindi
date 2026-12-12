@@ -10,3 +10,8 @@ The pipeline the owner asked for after rejecting the code-drawn looks: "sab tuje
 Output: `Mode Mittar v3 Bas paanch minute.mp4` (47.6 s). Owner verdict: pending.
 
 To add a pose: generate it in Gemini in the same chat ("same exact character/style"), cut it out with `cutout.py`, then add its mouth/eye coordinates to `POSE` in `anim3.py` (read them off a gridded crop).
+
+## v4 (13 Dec 2026): owner feedback "gol muh hatao, subtitles hatao"
+- Subtitles off (`SUBTITLES = False` in `anim3.py`). The big comic texts (दिखा!!, ठप्प!!, चप्पल!!) stay.
+- The painted oval mouth is gone. For every closed-mouth pose, Gemini edited the same sheet so only the mouth is open (`characters_v3/sheets_mouth_open/`). `mouthswap.py` cuts that figure, aligns it to the original (SIFT + RANSAC), and pastes in only a feathered mouth patch (eyes protected) → `cutouts/<pose>_open.png`. Lip-sync now swaps between real drawn closed and open mouths, plus a slight squash/stretch for syllable size.
+- Output: `Mode Mittar v4 Bas paanch minute.mp4`.

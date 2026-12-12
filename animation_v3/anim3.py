@@ -2,7 +2,7 @@
 Limited-animation craft like big YouTube cartoon channels: pose swaps on story beats, lip-sync (drawn mouths or
 stretched open mouths), blinks, breathing, head bob, squash/stretch, overshoot pops, camera moves, depth blur,
 speed lines, impact bursts, word-by-word captions.  Audio: trial 02 v3 mix (ElevenLabs voices + SFX + music)."""
-import math, json, sys, subprocess, functools
+import math, json, sys, os, subprocess, functools
 import numpy as np, cv2
 from PIL import Image, ImageDraw
 sys.path.insert(0, "/home/claude/work/anim")
@@ -77,8 +77,9 @@ def char_frame(name, mouth, do_blink):
     p = POSE[name]; a = sprite(name)
     if p["open"]:
         a = stretch_mouth(a, p, [0.72, 0.88, 1.02, 1.14][min(mouth, 3)])
-    else:
-        a = draw_mouth(a, p, mouth)
+    elif mouth > 0 and os.path.exists(f"{CUT}/{name}_open.png"):
+        # real drawn open mouth (Gemini edit of the same art, aligned + feathered by mouthswap.py)
+        a = stretch_mouth(sprite(name + "_open"), dict(p, mh=p["mw"] * 0.7), [1.0, 0.80, 0.94, 1.06][min(mouth, 3)])
     if do_blink and p["eyes"]: a = blink(a, p)
     return a
 
@@ -167,7 +168,10 @@ def caption_layer(i, k):
     im = T.caption_img(i, k, size=46, maxw=640)
     return im.resize((int(im.width * 1.5), int(im.height * 1.5)), Image.BICUBIC)
 
+SUBTITLES = False
+
 def caption(f, t):
+    if not SUBTITLES: return
     i = T.active_line(t)
     if i is None:
         j = T.last_line(t)
