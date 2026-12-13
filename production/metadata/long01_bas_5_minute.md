@@ -17,13 +17,13 @@ Snooze wale sapne, shaadi ki taiyaari, Sharma Aunty ka "bas 5 minute ke liye aay
 0:53 Shaadi ki taiyaari
 1:32 Sharma Aunty ka 5 minute
 2:02 Mummy ka asli 5 minute
-2:21 Papa ki news
-2:32 Dadi ki pooja
-3:04 Exam aur reels
-3:35 Dadi ki kahani
-3:54 Papa ki bathroom library
-4:14 Mummy ka phone
-4:43 Ending
+2:22 Papa ki news
+2:33 Dadi ki pooja
+3:05 Exam aur reels
+3:37 Dadi ki kahani
+3:55 Papa ki bathroom library
+4:16 Mummy ka phone
+4:45 Ending
 
 Mode Mittar: original animated Hindi comedy about every Indian family. Har hafte naya video!
 
