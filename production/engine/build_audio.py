@@ -87,7 +87,9 @@ def build(slug):
         if it["kind"] == "beat":
             bd = it["dur"] * BEAT_SCALE
             events.append(dict(kind="beat", start=t, end=t + bd, fx=it["fx"], scene=cur_scene)); t += bd; prev = it; continue
-        x = trim(load_mp3(os.path.join(ROOT, "audio", "lines", it["id"] + ".mp3"), SPEED.get(meta.get("format", "short"), 1.1)))
+        lp = os.path.join(ROOT, "audio", "lines", it["id"] + ".mp3")          # Devanagari take (preferred)
+        if not os.path.exists(lp): lp = os.path.join(ROOT, "audio", "lines", it["id_roman"] + ".mp3")   # older Roman take
+        x = trim(load_mp3(lp, SPEED.get(meta.get("format", "short"), 1.1)))
         if it["fx"].get("phone"): x = phone_fx(x)
         clips[it["id"]] = x
         d = len(x) / SR

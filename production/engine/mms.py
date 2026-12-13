@@ -42,9 +42,11 @@ def parse(path):
         spoken = text
         if "||" in text:                         # "Roman text || देवनागरी text": Devanagari goes to TTS (correct Hindi pronunciation)
             text, spoken = [x.strip() for x in text.split("||", 1)]
-        tts = " ".join(f"[{t.strip()}]" for t in tags.split(",") if t.strip()) + " " + spoken
+        tagstr = " ".join(f"[{t.strip()}]" for t in tags.split(",") if t.strip())
+        tts = tagstr + " " + spoken
         hid = hashlib.md5((who + "|" + tts).encode()).hexdigest()[:8]   # stable id: same text+speaker -> same audio file
-        items.append(dict(kind="line", id=f"{meta.get('slug','x')}_{hid}", who=who, pose=pose, tags=tags,
+        rid = hashlib.md5((who + "|" + tagstr + " " + text).encode()).hexdigest()[:8]
+        items.append(dict(kind="line", id_roman=f"{meta.get('slug','x')}_{rid}", id=f"{meta.get('slug','x')}_{hid}", who=who, pose=pose, tags=tags,
                           text=text, tts=tts, voice=VOICES[who], fx=fx)); n += 1
     return meta, items
 
