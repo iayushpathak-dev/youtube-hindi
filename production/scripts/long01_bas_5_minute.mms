@@ -49,10 +49,10 @@ MITTAR:mittar_talk [deadpan] Jab family shaadi mein pahunchi... tab tak vidaai h
 MUMMY:mummy_sly [happy] Chalo koi nahi... khana toh bacha hai na?  || चलो कोई नहीं... खाना तो बचा है ना? {wide}
 MITTAR:mittar_point [deadpan] Bacha tha. Ek papad.  || बचा था। एक पापड़। {studio text="1 पापड़" sfx=crickets}
 # ---- 5. running gag, call 2 ----
-SCENE bedroom | bablu=bablu_nervous@0.45 | music=none
+SCENE bedroom | bablu=bablu_brush@0.45 | music=none
 BEAT 0.6 {wide sfx=phone_ring}
 GUDDU [angry] Bhai do ghante ho gaye!  || भाई दो घंटे हो गए! {phone listener=bablu}
-BABLU:bablu_nervous [mouth full of toothpaste, mumbling] Bash paanch minuj bhai... rashte mein hoon!  || बश पाँच मिनज भाई... रश्ते में हूँ! {close}
+BABLU:bablu_brush [mouth full of toothpaste, mumbling] Bash paanch minuj bhai... rashte mein hoon!  || बश पाँच मिनज भाई... रश्ते में हूँ! {close}
 MITTAR [deadpan] Raste mein... bathroom ke.  || रास्ते में... बाथरूम के। {vo}
 # ---- 6. Sharma Aunty: "bas 5 minute ke liye aayi hoon" ----
 MITTAR:mittar_talk [sarcastic] Ab aate hain mohalle ke sabse lambe paanch minute par.  || अब आते हैं मोहल्ले के सबसे लंबे पाँच मिनट पर। {studio}
