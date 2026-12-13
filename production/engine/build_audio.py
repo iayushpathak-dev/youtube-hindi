@@ -27,7 +27,7 @@ SFX_RMS = {"default": -22, "sting": -21, "drama_hit": -19, "crickets": -31, "sit
            "audience_gasp": -26, "clock_tick": -27, "heartbeat": -25, "record_scratch": -19, "crowd": -26, "snore": -25,
            "kitchen_sizzle": -33, "room_tone": -40, "notification": -25, "door_bell": -23, "shehnai": -25, "sparkle": -27,
            "whoosh": -24, "zoom_whoosh_a": -22, "chase_run": -26, "angry_steps": -25, "bangles": -26, "ghost_wooo": -26,
-           "drumroll": -24, "dadi_entry": -24, "mummy_danger": -23, "tvserial_sting": -20, "splash": -20, "cooker": -24, "tv_on": -26, "tv_off": -23, "car_horn": -22, "alarm": -24}
+           "drumroll": -24, "dadi_entry": -24, "mummy_danger": -23, "tvserial_sting": -20, "outro_tada": -21, "subscribe_bell": -22, "ding_pop": -25, "splash": -20, "cooker": -24, "tv_on": -26, "tv_off": -23, "car_horn": -22, "alarm": -24}
 MUSIC_FILES = {"playful": "playful_long", "sneaky": "sneaky_long", "calm": "calm_story", "chase": "chase_panic"}
 
 def load_wav(p):
@@ -102,6 +102,17 @@ def build(slug):
             if any(nxt["fx"].get(f) for f in ("burst", "shake")): g = GAP_PUNCH
             if it["text"].rstrip().endswith("..."): g = max(g, 0.22)
         t += d + g; prev = it
+    # ---- standard Mode Mittar outro (every video): all characters, funny like/share/subscribe ----
+    if meta.get("outro", "yes") != "no":
+        t += 0.35
+        events.append(dict(kind="beat", start=t - 0.35, end=t, fx={"outro_std": True, "sfx": ["outro_tada"]}, scene=cur_scene))
+        for k, o in enumerate(json.load(open(os.path.join(os.path.dirname(__file__), "outro.json")))):
+            x = trim(load_mp3(os.path.join(ROOT, "audio", "lines", o["id"] + ".mp3"), SPEED.get(meta.get("format", "short"), 1.1)))
+            clips[o["id"]] = x; d = len(x) / SR
+            sf = ["ding_pop"] + (["subscribe_bell"] if o["who"] in ("PAPA", "SHARMA") else [])
+            events.append(dict(kind="line", id=o["id"], who=o["who"], pose=None, tags=o["tags"], text=o["text"],
+                               fx={"outro_std": True, "sfx": sf}, start=t, end=t + d, scene=cur_scene))
+            t += d + 0.10
     T = t + TAIL
     n = int(T * SR)
     dlg = np.zeros(n, np.float32)
@@ -151,7 +162,7 @@ def build(slug):
         end = scenes[i + 1]["start"] if i + 1 < len(scenes) else T
         if runs and runs[-1][0] == s["music"]: runs[-1][2] = end
         else: runs.append([s["music"], s["start"], end])
-    outro_ev = next((e for e in events if e["fx"].get("outro")), None)
+    outro_ev = next((e for e in events if e["fx"].get("outro_std") or e["fx"].get("outro")), None)
     for cue, a, b in runs:
         if outro_ev: b = min(b, outro_ev["start"])
         if cue == "none" or b <= a: continue
@@ -161,6 +172,7 @@ def build(slug):
         put(mus, x, max(0, a - 0.2))
     if outro_ev:
         x = load_wav(os.path.join(ROOT, "music", "music_outro.wav"))
+        need = int((T - outro_ev["start"]) * SR); x = np.tile(x, need // len(x) + 1)[:need]   # loop to cover the whole outro
         put(mus, fade(x, 0.02, 1.0) * 10 ** ((-21 - rms_db(x)) / 20), outro_ev["start"])
     env = np.abs(dlg); k = int(0.06 * SR); env = np.convolve(env, np.ones(k) / k, "same")
     target = np.where(env > 0.01, 10 ** (DUCK_DB / 20), 1.0)

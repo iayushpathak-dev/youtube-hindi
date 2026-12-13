@@ -11,7 +11,7 @@ Change the format only when the owner asks, and then update this file in the sam
 
 ## 1. Script (production/scripts/<slug>.mms)
 - [ ] Comedy rules (learned from NOT YOUR TYPE structure, see `research/03-nyt-transcript-study.md`): relatable everyday situation → exaggerate it literally → one more step; a running gag or callback; screams and laughs on cue; Mittar roasts in short sarcastic lines; Dadi = sweet then savage; Mummy = sweet-dangerous; Papa = fake-strict, actually scared. Every line must be a setup or a punch, cut anything else.
-- [ ] Shorts: 35–60 s, 12–18 lines. Long: 4.5–6 min, 80+ lines, sketches tied together by the narrator plus a running gag and a callback ending.
+- [ ] Shorts: 35–60 s including the 13 s outro (so ~30–45 s of story), 12–18 lines. Long: 4.5–6 min, 80+ lines, sketches tied together by the narrator plus a running gag and a callback ending.
 - [ ] **Hook in the first 2 seconds:** line 1 is a scream/shout/threat or a shocking question, with `shake`/`burst`/`zoom`, a hit SFX **and a big hook text** (`text="…"` in Devanagari, the question the viewer wants answered). No intro, no logo first.
 - [ ] Line 2 = Mittar (narrator) states the relatable "type" in one fast sentence (studio shot).
 - [ ] Escalate every 3–4 lines; a scream/punch roughly every 15–20 s; twist before the end; Mittar's punchline closes. Shorts end on a line that loops/invites a share ("gyaarah logon ko bhejo"); long video ends with the outro CTA plus a comment question.
@@ -57,7 +57,7 @@ other speakers → close-up unless `wide`; `phone` → close-up of the listener 
 - [ ] **No subtitles.** Only big comic words (`text=`, `card=`, `bubble=`).
 - [ ] Lip-sync from the dialogue stem, 4-frame hold; breathing, bob, sway; blinks where eye positions are known.
 - [ ] Hard cuts between shots (NYT-style), punch effects from fx tags only.
-- [ ] Outro: orange gradient, trio of characters, "MODE MITTAR" + "LIKE • SUBSCRIBE • SHARE".
+- [ ] **Standard outro on EVERY video (automatic, ~13 s, don't write it in the script):** `build_audio.py` appends it after the last line using `engine/outro.json`. The whole cast is on screen (shorts: 2 rows; long: 1 row) and each one says a funny like/share/subscribe line: Bablu "Like kar do bhai!", Mummy "Share bhi karna... warna...", Dadi "Subscribe nahi kiya to chappal!", Papa "Bell icon bhi dabao!", Sharma "HAAWW! Abhi tak subscribe nahi kiya?!", Mittar "Milte hain agle video mein... bas paanch minute mein!". LIKE / SHARE / SUBSCRIBE / BELL buttons pop in, with confetti, `outro_tada`, `ding_pop`, `subscribe_bell` and the looped `music_outro`. Turn it off only with `OUTRO: no` in the script header.
 
 ## 5. Build + QA (every video)
 ```

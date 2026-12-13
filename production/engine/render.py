@@ -340,6 +340,79 @@ def serial_fx(f, u, fxp, fyp, t):
         f = f * VIG
     return f
 
+
+OUTRO_CAST = [("sharma", "sharma_haww"), ("papa", "papa_angry"), ("mummy", "mummy_chappal"), ("mittar", "mittar_laugh"), ("bablu", "bablu_happy"), ("dadi", "dadi_savage")]
+_outro_ev = [k for k, e in enumerate(EV) if e["fx"].get("outro_std")]
+OUTRO_T0 = EV[_outro_ev[0]]["start"] if _outro_ev else 1e9
+OUTRO_BTN = {"BABLU": 0, "MUMMY": 1, "PAPA": 3, "SHARMA": 2}     # which button pops on whose line
+
+def button(f, label, x, y, col, u, icon=None):
+    s = pop(u, 0.25) * min(1, u / 0.1 + 0.05)
+    if s < 0.05: return
+    k = 1.45 if not LONG else 1.35
+    fsz = int(64 * k * U * s); fo = font(max(8, fsz)); tw = fo.getlength(label)
+    bw, bh = tw + 70 * k * U * s + (60 * k * U * s if icon else 0), 108 * k * U * s
+    im = Image.new("RGBA", (int(bw + 20), int(bh + 20)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((10, 10, 10 + bw, 10 + bh), int(bh / 2), fill=col + (255,), outline=INK + (255,), width=max(3, int(7 * U * s)))
+    tx = 10 + 35 * U * s
+    if icon == "bell":
+        cx, cy, r = tx + 22 * k * U * s, 10 + bh / 2, 24 * k * U * s
+        d.pieslice((cx - r, cy - r * 1.1, cx + r, cy + r * 0.9), 180, 360, fill="white"); d.rectangle((cx - r, cy - r * 0.1, cx + r, cy + r * 0.5), fill="white")
+        d.ellipse((cx - 7 * U * s, cy + r * 0.5, cx + 7 * U * s, cy + r * 0.5 + 14 * U * s), fill="white"); tx += 60 * U * s
+    d.text((tx + (40 * (k - 1) * U * s if icon else 0), 10 + bh / 2), label, font=fo, fill="white", anchor="lm", stroke_width=max(2, int(4 * U * s)), stroke_fill=INK)
+    po(f, np.array(im), x - im.width / 2, y - im.height / 2)
+
+def confetti(f, u):
+    rng = np.random.default_rng(3); im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    cols = [(255, 80, 80), (80, 180, 255), (255, 220, 60), (120, 230, 120), (220, 120, 255)]
+    for k in range(90):
+        x = rng.uniform(0, W) + 40 * U * math.sin(u * 3 + k); y = rng.uniform(-H, 0) + u * H * rng.uniform(0.35, 0.7)
+        if y < -20 or y > H: continue
+        a = u * 6 + k; w, h = 14 * U, 26 * U * abs(math.cos(a))
+        d.rectangle((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=cols[k % 5] + (255,))
+    po(f, np.array(im), 0, 0)
+
+def outro_std(i, t):
+    e = EV[i]; u0 = t - OUTRO_T0
+    f = grad_bg((255, 196, 60), (245, 110, 60)).copy()
+    speaker = e["who"] if e["kind"] == "line" else None
+    # portrait: two rows (back: Sharma, Mittar, Papa; front: Mummy, Bablu, Dadi); landscape: one row
+    if LONG:
+        layout = [(c, pn, W * (0.10 + 0.80 * k / 5), H * 0.99, H * 0.70) for k, (c, pn) in enumerate(OUTRO_CAST)]
+    else:
+        L = dict(OUTRO_CAST)
+        layout = [("sharma", L["sharma"], W * 0.20, H * 0.80, H * 0.44), ("mittar", L["mittar"], W * 0.50, H * 0.78, H * 0.46),
+                  ("papa", L["papa"], W * 0.80, H * 0.80, H * 0.44), ("mummy", L["mummy"], W * 0.20, H * 1.02, H * 0.44),
+                  ("bablu", L["bablu"], W * 0.52, H * 1.03, H * 0.44), ("dadi", L["dadi"], W * 0.82, H * 1.02, H * 0.44)]
+    for k, (c, pn, x, by0, hb) in enumerate(layout):
+        appear = max(0.0, u0 - 0.06 * k)
+        if appear <= 0: continue
+        talking = speaker and speaker.lower() == c
+        m = mouth_level(e, t) if talking else 0
+        a = deform(char_img(pn, m, blinking(t, PH.get(c, 0))), t + k, bob=(8 * math.sin(t * 9) if m else 0), sway=4 * math.sin(t * 1.5 + k))
+        hh = hb * REL.get(c, 0.9) * (pop(appear, 0.3) if appear < 0.3 else 1) * (1.10 if talking else 1.0)
+        jump = (40 * U * abs(math.sin((t - e["start"]) * 6)) if talking else 0)
+        place(f, a, x, by0 - jump, hh)
+    put_text(f, "MODE MITTAR", int(150 * (1 + 0.03 * math.sin(u0 * 5))), (255, 255, 255), W / 2, H * (0.05 if not LONG else 0.04))
+    # buttons pop in as each character says their line
+    starts = {}
+    for k in _outro_ev:
+        ev = EV[k]
+        if ev["kind"] == "line" and ev["who"] in OUTRO_BTN and ev["who"] not in starts: starts[ev["who"]] = ev["start"]
+    by = H * (0.17 if not LONG else 0.27)
+    specs = [("LIKE", (60, 130, 240), None), ("SHARE", (40, 170, 90), None), ("SUBSCRIBE", (225, 30, 40), None), ("", (225, 30, 40), "bell")]
+    slots = [(W * 0.27, by), (W * 0.70, by), (W * 0.31, by + 190 * U), (W * 0.82, by + 190 * U)] if not LONG else [(W * 0.20, by), (W * 0.40, by), (W * 0.63, by), (W * 0.84, by)]
+    who_for = {0: "BABLU", 1: "MUMMY", 2: "SHARMA", 3: "PAPA"}
+    for b in range(4):
+        st = starts.get(who_for[b])
+        if st is None or t < st: continue
+        lab, col, ic = specs[b]
+        if ic == "bell": lab = "BELL"
+        button(f, lab, slots[b][0], slots[b][1], col, t - st, ic)
+    confetti(f, u0)
+    if u0 < 0.25: f = f * (0.5 + 2 * u0)
+    return f
+
 def frame(t):
     i = event_at(t); e = EV[i]; u = t - e["start"]
     fx = e["fx"]; scn = e["scene"]
@@ -349,7 +422,10 @@ def frame(t):
         if pn in IN_BG and IN_BG[pn]["base"] == bgname: sleeper = (c, pn)
     sh = 0.0
     if fx.get("shake") and u < 0.7: sh = 24 * U * (1 - u / 0.7)
-    # ---- outro ----
+    # ---- standard outro: all characters + like / share / subscribe ----
+    if fx.get("outro_std"):
+        return outro_std(i, t)
+    # ---- old single outro ----
     if fx.get("outro"):
         f = grad_bg((255, 200, 60), (250, 120, 60)).copy()
         trio = [("mittar_laugh", 0.25, 1.0, "mittar"), ("bablu_happy" if has("bablu_happy") else "bablu_shock", 0.5, 0.86, "bablu"), ("mummy_smug", 0.75, 0.9, "mummy")]

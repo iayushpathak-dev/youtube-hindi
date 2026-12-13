@@ -150,4 +150,4 @@ MUMMY:mummy_sly [suspicious] Aa gaya? Bas paanch minute bola tha na?  || आ ग
 BABLU:bablu_nervous [innocent] Haan mummy... paanch minute hi toh hue.  || हाँ मम्मी... पाँच मिनट ही तो हुए। {close text="2019 → 2026" sfx=whoosh}
 MITTAR:mittar_laugh [laughs] Chalti rehti hai!  || चलती रहती है! {studio}
 # ---- outro CTA ----
-MITTAR:mittar_point [fast, cheeky] Like karne mein bas paanch second lagte hain. Hamare wale nahi, asli wale! Subscribe karo, warna mummy ko bata denge! Aur comment mein batao, aapke ghar ka paanch minute kitna lamba hai?  || लाइक करने में बस पाँच सेकंड लगते हैं। हमारे वाले नहीं, असली वाले! सब्सक्राइब करो, वरना मम्मी को बता देंगे! और कमेंट में बताओ, आपके घर का पाँच मिनट कितना लंबा है? {outro}
+MITTAR:mittar_point [fast, cheeky] Like karne mein bas paanch second lagte hain. Hamare wale nahi, asli wale! Subscribe karo, warna mummy ko bata denge! Aur comment mein batao, aapke ghar ka paanch minute kitna lamba hai?  || लाइक करने में बस पाँच सेकंड लगते हैं। हमारे वाले नहीं, असली वाले! सब्सक्राइब करो, वरना मम्मी को बता देंगे! और कमेंट में बताओ, आपके घर का पाँच मिनट कितना लंबा है? {studio}
