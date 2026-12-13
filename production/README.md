@@ -23,17 +23,17 @@ Everything needed to make a video in the fixed house format. **Rules: `../FORMAT
 | `out/` | Final videos |
 | `jobs*.json`, `tts_jobs*.json` | TTS/SFX job lists that were sent to the browser (history) |
 
-## Episodes, batch 1 (13 Dec 2026). v3 = v2 + Bablu sleeps in bed + brushing pose + Devanagari re-takes of Mummy/dhoondh lines
+## Episodes, batch 1 (13 Dec 2026). v4 = v3 + standard funny outro on every video + cry/laugh emotion layer + head-safe zooms
 | Slug | Format | Length | Hook (first 2 s) | Status |
 |---|---|---|---|---|
-| long01_bas_5_minute | 16:9 | 5:04 | Mummy: "BABLU! Saade nau baj gaye!" + text | rendered v3 |
-| short01_result | 9:16 | 0:44 | Mummy: "Beta... result aa gaya?" | rendered v3 |
-| short02_remote | 9:16 | 0:41 | Papa: "TV ka remote kisne chhupaya?!" | rendered v3 |
-| short03_sharma_aunty | 9:16 | 0:39 | Sharma: "HAAWW! Naukri nahi lagi?!" | rendered v3 |
-| short04_mehmaan | 9:16 | 0:43 | Mummy: "Mehmaan aa rahe hain! SAB CHHUPAO!" | rendered v3 |
-| short05_dadi_whatsapp | 9:16 | 0:41 | Dadi: "Kal se sooraj nahi niklega!" | rendered v3 |
-| short06_charger | 9:16 | 0:33 | Bablu: "MUMMYYY! Charger nahi mil raha!" | rendered v3 |
-| short07_kuch_nahi_bolungi | 9:16 | 0:38 | Mummy: "Main kuch nahi bolungi." (serial zoom) | rendered v3 |
+| long01_bas_5_minute | 16:9 | 5:17 | Mummy: "BABLU! Saade nau baj gaye!" + text | rendered v4 |
+| short01_result | 9:16 | 0:44 | Mummy: "Beta... result aa gaya?" | rendered v4 |
+| short02_remote | 9:16 | 0:41 | Papa: "TV ka remote kisne chhupaya?!" | rendered v4 |
+| short03_sharma_aunty | 9:16 | 0:39 | Sharma: "HAAWW! Naukri nahi lagi?!" | rendered v4 |
+| short04_mehmaan | 9:16 | 0:43 | Mummy: "Mehmaan aa rahe hain! SAB CHHUPAO!" | rendered v4 |
+| short05_dadi_whatsapp | 9:16 | 0:41 | Dadi: "Kal se sooraj nahi niklega!" | rendered v4 |
+| short06_charger | 9:16 | 0:33 | Bablu: "MUMMYYY! Charger nahi mil raha!" | rendered v4 |
+| short07_kuch_nahi_bolungi | 9:16 | 0:38 | Mummy: "Main kuch nahi bolungi." (serial zoom) | rendered v4 |
 
 ## Make a new episode (step by step)
 1. Write `scripts/<slug>.mms` (copy a short as a template). Only poses listed in `characters_v3/CAST.md` / present in `cut/`.
