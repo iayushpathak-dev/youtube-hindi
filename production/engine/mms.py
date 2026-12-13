@@ -39,7 +39,10 @@ def parse(path):
         m = re.match(r"^([A-Z]+)(?::([a-z_]+))?\s+\[([^\]]*)\]\s+(.*)$", body)
         if not m: raise ValueError(f"bad line: {line}")
         who, pose, tags, text = m.groups()
-        tts = " ".join(f"[{t.strip()}]" for t in tags.split(",") if t.strip()) + " " + text
+        spoken = text
+        if "||" in text:                         # "Roman text || देवनागरी text": Devanagari goes to TTS (correct Hindi pronunciation)
+            text, spoken = [x.strip() for x in text.split("||", 1)]
+        tts = " ".join(f"[{t.strip()}]" for t in tags.split(",") if t.strip()) + " " + spoken
         hid = hashlib.md5((who + "|" + tts).encode()).hexdigest()[:8]   # stable id: same text+speaker -> same audio file
         items.append(dict(kind="line", id=f"{meta.get('slug','x')}_{hid}", who=who, pose=pose, tags=tags,
                           text=text, tts=tts, voice=VOICES[who], fx=fx)); n += 1

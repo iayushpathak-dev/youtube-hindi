@@ -15,7 +15,7 @@ Change the format only when the owner asks, and then update this file in the sam
 - [ ] **Hook in the first 2 seconds:** line 1 is a scream/shout/threat or a shocking question, with `shake`/`burst`/`zoom`, a hit SFX **and a big hook text** (`text="…"` in Devanagari, the question the viewer wants answered). No intro, no logo first.
 - [ ] Line 2 = Mittar (narrator) states the relatable "type" in one fast sentence (studio shot).
 - [ ] Escalate every 3–4 lines; a scream/punch roughly every 15–20 s; twist before the end; Mittar's punchline closes. Shorts end on a line that loops/invites a share ("gyaarah logon ko bhejo"); long video ends with the outro CTA plus a comment question.
-- [ ] Format of each line: `NAME:pose [emotion, tags] Text {fx}`. Text is Roman Hinglish (it goes to TTS). Big on-screen words in `text=`/`card=`/`bubble=` use Devanagari.
+- [ ] Format of each line: `NAME:pose [emotion, tags] Roman Hinglish text || देवनागरी text {fx}`. **TTS always gets the Devanagari part**: the owner heard Roman input come out "tootla" (e.g. "dhoondh"). Write English words in Devanagari too (गूगल, रिमोट). The Roman part is only for humans reading the script. Big on-screen words in `text=`/`card=`/`bubble=` use Devanagari.
 - [ ] Every pose used must exist in `production/cut/` (`ls production/cut`). New pose → see §3.
 - [ ] Parse check: `python3 production/engine/mms.py production/scripts/<slug>.mms`
 
@@ -49,6 +49,7 @@ other speakers → close-up unless `wide`; `phone` → close-up of the listener 
 - [ ] Pose sheets: landscape 16:9, white background, figures **well separated**, light floor shadow, no text. Cut with `engine/cutsheet.py`.
 - [ ] Every closed-mouth pose needs a real drawn open-mouth variant: ask Gemini to edit the same sheet "change ONLY the mouth… open as if saying 'aa'", then run `engine/mouthopen.py` (aligns it, pastes only the mouth, writes `<pose>_open.png` and its mouth position into `poses.json`). **Never paint mouths in code** (owner rejected the round painted mouth).
 - [ ] Open-mouth poses (shouting/laughing) get `open: true` plus mouth centre/size in `poses.json`; they talk by stretching the drawn mouth.
+- [ ] **Characters lying down / in bed are never a standing cut-out.** Gemini-edit the background so the character is painted into it (`bg/<room>_<state>.png`), make a mouth-open variant with `engine/bgopen.py`, and register the pose in `engine/in_bg.json` (base room, bg, face point). Example: `bablu_sleep` → `bedroom_sleep`.
 - [ ] Backgrounds: portrait 9:16 for shorts (`bg/<name>.png`), landscape 16:9 for long videos (`bg/<name>_wide.png`), same room in both.
 
 ## 4. Animation (fixed: `production/engine/render.py`)

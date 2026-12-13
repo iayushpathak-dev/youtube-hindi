@@ -191,6 +191,21 @@ def grad_bg(top, bot):
     y = np.linspace(0, 1, H)[:, None, None]
     return (np.array(top, np.float32) * (1 - y) + np.array(bot, np.float32) * y) * np.ones((1, W, 1), np.float32)
 
+# Poses that are drawn INTO a background variant (character lying in bed etc.) instead of as a standing cut-out.
+# bg = background with the character painted in (Gemini edit), "<bg>_open" = same with the mouth open; face = face centre in bg pixels
+IN_BG = {"bablu_sleep": dict(base="bedroom", bg="bedroom_sleep", face=(0, 0))}
+_ib = os.path.join(os.path.dirname(__file__), "in_bg.json")
+if os.path.exists(_ib): IN_BG.update(json.load(open(_ib)))
+
+def bg_point(name, bx, by):
+    p = os.path.join(ROOT, "bg", name + ".png"); iw, ih = Image.open(p).size
+    sc = max(W / iw, H / ih); return bx * sc - (iw * sc - W) / 2, by * sc - (ih * sc - H) / 2
+
+def zzz(f, x, y, t):
+    for k in range(3):
+        ph = (t * 0.7 + k / 3) % 1.0
+        put_text(f, "Z", int((60 + 50 * ph) * (1 if not LONG else 1.2)), (255, 255, 255), x + 60 * U * ph + 40 * U * k, y - 220 * U * ph, -12, 1.0)
+
 def cam(f, z, fx, fy, t, shake=0.0, drift=1.0):
     dx = drift * 6 * U * math.sin(t * 0.9) + shake * math.sin(t * 91); dy = drift * 5 * U * math.sin(t * 1.3 + 1) + shake * math.cos(t * 73)
     if abs(z - 1) < 1e-3 and abs(dx) < 0.5 and abs(dy) < 0.5: return f
@@ -286,6 +301,7 @@ def wide(f, i, t, speaker=None, mouth=0, fxs=None):
     for c in sorted(cast, key=lambda c: cast[c]["x"]):
         x = W * (0.12 + 0.76 * cast[c]["x"]) if LONG else W * (0.06 + 0.88 * cast[c]["x"])
         name = poses.get(c, cast[c]["pose"])
+        if name in IN_BG: continue                     # painted into the background variant
         talking = c == speaker
         a = char_img(name, mouth if talking else 0, blinking(t, PH.get(c, 0)))
         a = deform(a, t + PH.get(c, 0), bob=(5 * math.sin(t * 9) if talking and mouth else 0), sway=3 * math.sin(t * 1.3 + PH.get(c, 0)))
@@ -328,6 +344,9 @@ def frame(t):
     i = event_at(t); e = EV[i]; u = t - e["start"]
     fx = e["fx"]; scn = e["scene"]
     bgname = SC[scn]["bg"] if scn >= 0 else "bedroom"
+    sleeper = None
+    for c, pn in (STATE[i][1].items() if scn >= 0 else []):
+        if pn in IN_BG and IN_BG[pn]["base"] == bgname: sleeper = (c, pn)
     sh = 0.0
     if fx.get("shake") and u < 0.7: sh = 24 * U * (1 - u / 0.7)
     # ---- outro ----
@@ -350,6 +369,21 @@ def frame(t):
         return cam(f, 1.0 + 0.04 * ease(u / 1.5), W / 2, H / 2, t, sh, 0)
     speaker = e["who"].lower() if e["kind"] == "line" else None
     mouth = mouth_level(e, t)
+    if sleeper:
+        bgname = IN_BG[sleeper[1]]["bg"] + ("_open" if speaker == sleeper[0] and mouth > 0 and os.path.exists(os.path.join(ROOT, "bg", IN_BG[sleeper[1]]["bg"] + "_open.png")) else "")
+        if speaker == sleeper[0] and not (fx.get("wide") or fx.get("vo") or fx.get("phone")):
+            f = bg_img(bgname).copy()
+            fxp, fyp = bg_point(IN_BG[sleeper[1]]["bg"], *IN_BG[sleeper[1]]["face"])
+            z = (2.3 if not LONG else 2.0) + 0.04 * math.sin(t * 1.8)       # close-up on the face in bed, slow breathing
+            tx, ty = W / 2, H * 0.45
+            z = max(z, W / 2 / max(1, fxp), (W / 2) / max(1, W - fxp))   # never show beyond the picture edge
+            M = np.float32([[z, 0, tx - z * fxp + sh * math.sin(t * 91)], [0, z, ty - z * fyp]])
+            f = cv2.warpAffine(f, M, (W, H), borderMode=cv2.BORDER_REPLICATE)
+            fxp, fyp = tx, ty
+            if fx.get("bubble"): bubble(f, fx["bubble"], u, W * (0.62 if not LONG else 0.72), H * (0.16 if not LONG else 0.25))
+            elif mouth == 0: zzz(f, fxp + 120 * U, fyp - 80 * U, t)
+            if fx.get("text"): put_text(f, fx["text"], 150, (255, 214, 64), W / 2, H * 0.07, -5, pop(u))
+            return f
     # ---- narrator in the studio ----
     if speaker == "mittar" and not fx.get("vo"):
         f = studio_bg(bgname).copy()
