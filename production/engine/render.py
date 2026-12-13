@@ -562,8 +562,10 @@ def frame(t):
 def render(out):
     n = int(DUR * FPS)
     audio = os.path.join(ROOT, "build", slug, "mix.wav")
+    wm = os.path.join(ROOT, "branding", "watermark_long.png" if LONG else "watermark_short.png")   # channel watermark (house format)
+    pos = "W-w-34:H-h-28" if LONG else "24:18"
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                          "-i", audio, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+                          "-i", audio, "-i", wm, "-filter_complex", f"[0:v][2:v]overlay={pos}[v]", "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
                           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for k in range(n):
         p.stdin.write(np.clip(frame(k / FPS), 0, 255).astype(np.uint8).tobytes())

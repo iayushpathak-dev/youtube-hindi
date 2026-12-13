@@ -54,6 +54,7 @@ other speakers → close-up unless `wide`; `phone` → close-up of the listener 
 
 ## 4. Animation (fixed: `production/engine/render.py`)
 - [ ] Shorts 1080×1920, long videos 1920×1080, 24 fps, H.264 CRF 19, AAC 192k.
+- [ ] **Watermark on every video:** round Mittar logo + "@ModeMittar" at 75% opacity. Shorts: top-left (above the hook text, clear of the Shorts buttons); long: bottom-right. `render.py` adds it automatically; `engine/watermark.py apply` burns it into an older render.
 - [ ] **No subtitles.** Only big comic words (`text=`, `card=`, `bubble=`).
 - [ ] Lip-sync from the dialogue stem, 4-frame hold; breathing, bob, sway; blinks where eye positions are known.
 - [ ] Hard cuts between shots (NYT-style), punch effects from fx tags only.
