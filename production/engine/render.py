@@ -206,6 +206,22 @@ def zzz(f, x, y, t):
         ph = (t * 0.7 + k / 3) % 1.0
         put_text(f, "Z", int((60 + 50 * ph) * (1 if not LONG else 1.2)), (255, 255, 255), x + 60 * U * ph + 40 * U * k, y - 220 * U * ph, -12, 1.0)
 
+HEAD_MARGIN = 0.04   # fraction of H: a character's head top never goes above this after any zoom
+
+def cam_safe(f, z, fx, fy, t, shake=0.0, drift=1.0, top=None):
+    """Zoom about (fx, fy) like cam(), but never cut the head: slide the picture down (up to its own top edge),
+    and if that is not enough, zoom less. top = the head's y before the zoom."""
+    dx = drift * 6 * U * math.sin(t * 0.9) + shake * math.sin(t * 91); dy = drift * 5 * U * math.sin(t * 1.3 + 1) + shake * math.cos(t * 73)
+    tx, ty = fx - z * fx + dx, fy - z * fy + dy
+    if top is not None:
+        m = HEAD_MARGIN * H
+        if z * top + ty < m: ty = min(m - z * top, 0.0)            # slide down, but never past the picture's top edge
+        if z * top + ty < m and top > m:                           # still cut: zoom less
+            z = max(1.0, min(z, (fy - m) / max(1.0, fy - top))); tx, ty = fx - z * fx + dx, min(fy - z * fy + dy, 0.0)
+            if z * top + ty < m: ty = min(m - z * top, 0.0)
+    if abs(z - 1) < 1e-3 and abs(tx) < 0.5 and abs(ty) < 0.5: return f
+    return cv2.warpAffine(f, np.float32([[z, 0, tx], [0, z, ty]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
+
 def cam(f, z, fx, fy, t, shake=0.0, drift=1.0):
     dx = drift * 6 * U * math.sin(t * 0.9) + shake * math.sin(t * 91); dy = drift * 5 * U * math.sin(t * 1.3 + 1) + shake * math.cos(t * 73)
     if abs(z - 1) < 1e-3 and abs(dx) < 0.5 and abs(dy) < 0.5: return f
@@ -309,7 +325,7 @@ def wide(f, i, t, speaker=None, mouth=0, fxs=None):
 
 def close(f, c, name, t, mouth, u, e):
     ch = REL.get(c, 0.9) ** 0.35
-    if LONG: hh, by, cx = H * 1.48 * ch, H * 1.56, W * 0.5
+    if LONG: hh, by, cx = H * 1.30 * ch, H * 1.42, W * 0.5
     else: hh, by, cx = H * 1.06 * ch, H * 1.19, W * 0.5
     sq = 1.0
     if e and e["fx"].get("burst") and u < 0.3: sq = 1 + 0.06 * math.sin(min(1, u / 0.3) * math.pi)
@@ -317,6 +333,31 @@ def close(f, c, name, t, mouth, u, e):
     a = deform(a, t + PH.get(c, 0), bob=(7 * math.sin(t * 8.5) if mouth else 0), sway=6 * math.sin(t * 1.2 + PH.get(c, 0)), sq=sq)
     place(f, a, cx, by, hh)
     return hh, by
+
+def emotion(f, c, name, hh, by, e, u, t, mouth):
+    """Cry -> tears streaming from the eyes; laugh -> bouncing HA HA. Driven by the line's emotion tags."""
+    if not e or e["kind"] != "line": return
+    tg = e["tags"].lower(); p = POSES.get(name, {}); a = sprite(name); s = hh / a.shape[0]
+    X = lambda px: W * 0.5 + (px - a.shape[1] / 2) * s
+    Y = lambda py: by - hh + py * s
+    if any(k in tg for k in ("cry", "sob")):
+        if p.get("eyes"): eyes = [(X(ex), Y(ey + p.get("er", 10))) for ex, ey in p["eyes"]]
+        else:
+            mx, my = p.get("m", (a.shape[1] / 2, a.shape[0] * 0.2)); mw = p.get("mw", 60)
+            eyes = [(X(mx - mw * 0.8), Y(my - mw * 1.0)), (X(mx + mw * 0.8), Y(my - mw * 1.0))]
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for j, (ex, ey) in enumerate(eyes):
+            side = -1 if j == 0 else 1
+            for k in range(9):                       # a fountain of tears arcing out to each side
+                ph = (t * 1.6 + k / 9) % 1.0
+                x = ex + side * (40 + 260 * ph) * U; y = ey - 30 * U * math.sin(ph * math.pi) + 420 * U * ph * ph
+                r = (10 + 8 * (1 - ph)) * U
+                d.ellipse((x - r * 0.7, y - r, x + r * 0.7, y + r), fill=(140, 205, 255, 230), outline=(40, 100, 180, 255), width=max(2, int(3 * U)))
+        po(f, np.array(im), 0, 0)
+    elif any(k in tg for k in ("laugh",)) and mouth > 0:
+        for k, (dx, rot) in enumerate([(-0.30, 10), (0.30, -10)]):
+            bounce = abs(math.sin(t * 7 + k)) * 30 * U
+            put_text(f, "HA HA", 80, (255, 240, 120), W * (0.5 + dx), Y(p.get("m", (0, a.shape[0] * 0.2))[1]) - 220 * U - bounce, rot, 1.0)
 
 def face_y(name, hh, by):
     p = POSES.get(name, {}); a = sprite(name)
@@ -332,9 +373,9 @@ def serial_zoom(u):
     col = [(255, 40, 40), (40, 120, 255), (255, 220, 40)][k - 1] if u - h < 0.09 else None
     return z, col
 
-def serial_fx(f, u, fxp, fyp, t):
+def serial_fx(f, u, fxp, fyp, t, top=None):
     z, col = serial_zoom(u)
-    f = cam(f, z, fxp, fyp, t, 10 * U if col else 0, 0)
+    f = cam_safe(f, z, fxp, fyp, t, 10 * U if col else 0, 0, top)
     if col is not None: f = f * 0.72 + np.array(col, np.float32) * 0.28
     if u < 1.2:   # dramatic vignette
         f = f * VIG
@@ -465,8 +506,8 @@ def frame(t):
         f = studio_bg(bgname).copy()
         name = MITTAR_POSE[i]
         a = deform(char_img(name, mouth, blinking(t, 0.3)), t, bob=6 * math.sin(t * 3.1) * (1 if mouth else 0.3), sway=8 * math.sin(t * 1.2))
-        if LONG: place(f, a, W * 0.30, H * 1.50, H * 1.40 * (pop(u) if u < 0.25 else 1))
-        else: place(f, a, W / 2, H * 1.12, H * 0.99 * (pop(u) if u < 0.25 else 1))
+        if LONG: place(f, a, W * 0.30, H * 1.36, H * 1.22 * (pop(u) if u < 0.25 else 1))
+        else: place(f, a, W / 2, H * 1.12, H * 0.96 * (pop(u) if u < 0.25 else 1))
         if fx.get("text"):
             if LONG: put_text(f, fx["text"], 230, (255, 214, 64), W * 0.70, H * 0.32, -5, pop(u))
             else: put_text(f, fx["text"], 150, (255, 214, 64), W / 2, H * 0.10, -5, pop(u))
@@ -490,7 +531,7 @@ def frame(t):
         z = 1.0; fxp, fyp = W / 2, H * 0.6
         if fx.get("serial") and speaker and speaker in SC[scn]["cast"]:
             cx = SC[scn]["cast"][speaker]["x"]; fxp = W * ((0.12 + 0.76 * cx) if LONG else (0.06 + 0.88 * cx)); fyp = H * 0.55
-            f = serial_fx(f, u, fxp, fyp, t)
+            f = serial_fx(f, u, fxp, fyp, t, H * 0.965 - H * (0.80 if LONG else 0.54) * REL.get(speaker, 0.9))
         else:
             if fx.get("vo"): z = 1.0 + 0.05 * ease(u / 4.0)
             if fx.get("zoom"): z = 1.0 + 0.30 * ease(u / 1.2)
@@ -508,11 +549,13 @@ def frame(t):
     if fx.get("splash"): splash(f, u)
     if fx.get("sparkle"): sparkles(f, W / 2, fy, W * 0.32, t)
     if fx.get("bubble"): bubble(f, fx["bubble"], u, W * (0.64 if not LONG else 0.75), H * (0.13 if not LONG else 0.25))
-    if fx.get("serial"): f = serial_fx(f, u, W / 2, fy, t)
+    top = by - hh
+    emotion(f, speaker, name, hh, by, e, u, t, mouth)
+    if fx.get("serial"): f = serial_fx(f, u, W / 2, fy, t, top)
     else:
         z = 1.0 + 0.035 * ease(u / 3.0)
         if fx.get("zoom"): z = 1.0 + 0.22 * ease(u / 1.0)
-        f = cam(f, z, W / 2, fy if fx.get("zoom") else H * 0.5, t, sh)
+        f = cam_safe(f, z, W / 2, fy if fx.get("zoom") else H * 0.5, t, sh, 1.0, top)
     if fx.get("text"): put_text(f, fx["text"], 150, (255, 214, 64), W / 2, H * 0.07, -5, pop(u))   # text drawn after the camera so it never zooms off-frame
     return f
 

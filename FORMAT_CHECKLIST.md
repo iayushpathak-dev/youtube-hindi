@@ -57,6 +57,8 @@ other speakers → close-up unless `wide`; `phone` → close-up of the listener 
 - [ ] **No subtitles.** Only big comic words (`text=`, `card=`, `bubble=`).
 - [ ] Lip-sync from the dialogue stem, 4-frame hold; breathing, bob, sway; blinks where eye positions are known.
 - [ ] Hard cuts between shots (NYT-style), punch effects from fx tags only.
+- [ ] **Never cut a head:** every zoom (push-in, `zoom`, `serial`) goes through `cam_safe`, which keeps the head top at least 4% below the frame top (slides the picture down first, then zooms less). Long-video close-ups are 1.30×H tall; check heads on the QA sheet.
+- [ ] **Emotion layer (automatic from tags):** cry/sob → `cartoon_cry` SFX plus tears fountaining from the eyes; laugh → `cartoon_laugh` SFX (unless the line already has `sitcom_laugh`) plus bouncing "HA HA" while the mouth moves.
 - [ ] **Standard outro on EVERY video (automatic, ~13 s, don't write it in the script):** `build_audio.py` appends it after the last line using `engine/outro.json`. The whole cast is on screen (shorts: 2 rows; long: 1 row) and each one says a funny like/share/subscribe line: Bablu "Like kar do bhai!", Mummy "Share bhi karna... warna...", Dadi "Subscribe nahi kiya to chappal!", Papa "Bell icon bhi dabao!", Sharma "HAAWW! Abhi tak subscribe nahi kiya?!", Mittar "Milte hain agle video mein... bas paanch minute mein!". LIKE / SHARE / SUBSCRIBE / BELL buttons pop in, with confetti, `outro_tada`, `ding_pop`, `subscribe_bell` and the looped `music_outro`. Turn it off only with `OUTRO: no` in the script header.
 
 ## 5. Build + QA (every video)

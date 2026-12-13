@@ -27,7 +27,7 @@ SFX_RMS = {"default": -22, "sting": -21, "drama_hit": -19, "crickets": -31, "sit
            "audience_gasp": -26, "clock_tick": -27, "heartbeat": -25, "record_scratch": -19, "crowd": -26, "snore": -25,
            "kitchen_sizzle": -33, "room_tone": -40, "notification": -25, "door_bell": -23, "shehnai": -25, "sparkle": -27,
            "whoosh": -24, "zoom_whoosh_a": -22, "chase_run": -26, "angry_steps": -25, "bangles": -26, "ghost_wooo": -26,
-           "drumroll": -24, "dadi_entry": -24, "mummy_danger": -23, "tvserial_sting": -20, "outro_tada": -21, "subscribe_bell": -22, "ding_pop": -25, "splash": -20, "cooker": -24, "tv_on": -26, "tv_off": -23, "car_horn": -22, "alarm": -24}
+           "drumroll": -24, "dadi_entry": -24, "mummy_danger": -23, "tvserial_sting": -20, "outro_tada": -21, "cartoon_cry": -25, "cartoon_laugh": -27, "subscribe_bell": -22, "ding_pop": -25, "splash": -20, "cooker": -24, "tv_on": -26, "tv_off": -23, "car_horn": -22, "alarm": -24}
 MUSIC_FILES = {"playful": "playful_long", "sneaky": "sneaky_long", "calm": "calm_story", "chase": "chase_panic"}
 
 def load_wav(p):
@@ -134,6 +134,8 @@ def build(slug):
             if any(k in tg for k in ("nervous", "scared", "panick")): auto.append(("sweat_drop", 0.25, -30))
             if ev["who"] == "MITTAR" and not fx.get("vo") and prev_who not in (None, "MITTAR"): auto.append(("whoosh_fast", -0.12, -31))
             if fx.get("burst") and "drama_hit" not in names: auto.append(("boing", 0.05, -27))
+            if any(k in tg for k in ("cry", "sob")): auto.append(("cartoon_cry", 0.05, -25))
+            if "laugh" in tg and "sitcom_laugh" not in names and not fx.get("outro_std"): auto.append(("cartoon_laugh", 0.10, -27))
             prev_who = ev["who"]
         if ev["kind"] == "beat" and fx.get("card") and not names: auto.append(("whoosh", 0.0, -26))
         ev["_sfx"] = names; ev["_auto"] = auto
