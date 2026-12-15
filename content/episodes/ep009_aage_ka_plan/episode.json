@@ -3,13 +3,13 @@
  "day": 9,
  "slot": "Fri 18 Dec, 7:00 PM IST",
  "series": "घर वाले",
- "title": "Rishtedaar: 'Beta aage ka kya plan hai?' 😭 | घर वाले",
- "premise": "Sharma aunty asks each friend about their future at a function.",
- "payoff": "Bholu's future plan is the rasmalai on her plate.",
- "hypothesis": "The most-asked rishtedaar question is instantly recognisable; three answers = rule of three.",
- "hook_text": "आगे का क्या प्लान है? 😭",
+ "title": "Rishtedaar: 'Aage ka kya plan?' Bholu ne ULTA pooch liya 😂 | घर वाले",
+ "premise": "Aunty grills each friend about the future; answers escalate into absurdity, then Bholu flips the question on her.",
+ "payoff": "Bholu asks aunty her plan; she panics, and Bholu's own plan was her rasmalai all along.",
+ "hypothesis": "LEARNINGS §7 2026-12-11: non-ghost episodes need a role-swap twist, not a slow build. Rule of three escalating (MBA → hire Sharma ji ka beta → rasmalai), then the asker gets asked. Joke every ~4s.",
+ "hook_text": "आगे का क्या प्लान है?",
  "description": "हर फंक्शन का एक ही सवाल। तीन दोस्त, तीन जवाब।",
- "pinned_comment": "रिश्तेदारों को तुम क्या जवाब देते हो? 👇",
+ "pinned_comment": "अगली बार रिश्तेदार पूछें तो भोलू वाला जवाब दोगे? 👇",
  "cast": [
   "bablu",
   "guddu",
@@ -27,11 +27,9 @@
      "say": "बेटा, आगे का क्या प्लान है?",
      "shot": "wide",
      "react_all": "sweat",
-     "emote": {
-      "bablu": "sweat",
-      "guddu": "sweat",
-      "bholu": "sweat"
-     },
+     "fx": [
+      "zoom"
+     ],
      "sfx": [
       [
        "tension_riser",
@@ -42,26 +40,36 @@
     },
     {
      "who": "guddu",
-     "say": "आंटी, एमबीए... फिर विदेश... फिर स्टार्टअप।",
+     "say": "आंटी, एमबीए, फिर विदेश, फिर स्टार्टअप, फिर रिटायरमेंट।",
      "emote": "sparkle",
      "sfx": [
       [
        "ding_up",
-       2.4,
+       2.2,
        0.5
       ]
      ]
     },
     {
      "who": "aunty",
-     "say": "शर्मा जी का बेटा तो अभी से कमा रहा है।",
+     "say": "शर्मा जी का बेटा तो रिटायर भी हो गया।",
      "react": {
-      "guddu": "sad"
-     }
+      "guddu": "shock"
+     },
+     "fx": [
+      "shake"
+     ],
+     "sfx": [
+      [
+       "record_scratch",
+       0,
+       0.5
+      ]
+     ]
     },
     {
      "who": "bablu",
-     "say": "मेरा प्लान आंटी... शर्मा जी के बेटे को नौकरी देना।",
+     "say": "मेरा प्लान? शर्मा जी के बेटे को नौकरी देना। सैलरी, समोसा।",
      "emo": "smug",
      "emote": "sparkle",
      "fx": [
@@ -77,45 +85,32 @@
     },
     {
      "who": "aunty",
-     "say": "अच्छा? और भोलू बेटा, तुम्हारा?",
+     "say": "और भोलू बेटा, तुम्हारा?",
+     "shot": "close:bholu",
      "react": {
       "bholu": "eat"
      }
     },
     {
      "who": "bholu",
-     "say": "मेरा प्लान... आपकी प्लेट वाली रसमलाई।",
-     "emo": "happy",
-     "emote": "heart",
-     "props": [
-      {
-       "name": "plate",
-       "slot": "center"
-      }
-     ],
-     "music_cut": true,
+     "say": "आंटी... पहले आप बताओ। आपका आगे का क्या प्लान है?",
+     "emo": "smug",
+     "move": "lean_in",
      "fx": [
       "zoom"
      ],
-     "sfx": [
-      [
-       "bite",
-       2.4,
-       0.8
-      ]
-     ]
+     "music_cut": true,
+     "pause": 0.4
     },
     {
      "who": "aunty",
-     "say": "हाय राम!",
-     "shot": "wide",
+     "say": "मेरा? वो... मैं... शर्मा जी से पूछ के बताती हूँ!",
+     "emo": "sweat",
+     "move": "tremble",
      "react": {
       "bablu": "shock",
-      "guddu": "facepalm"
+      "guddu": "shock"
      },
-     "fx": [
-      "shake"
-     ],
      "sfx": [
       [
        "record_scratch",
@@ -126,13 +121,43 @@
     },
     {
      "who": "bholu",
-     "say": "आंटी, फ्यूचर अच्छा था। मीठा था।",
+     "say": "कोई बात नहीं आंटी। मेरा प्लान तैयार है।",
+     "emo": "happy",
+     "props": [
+      {
+       "name": "plate",
+       "slot": "center"
+      }
+     ],
+     "move": "jump",
+     "sfx": [
+      [
+       "bite",
+       1.6,
+       0.8
+      ]
+     ]
+    },
+    {
+     "who": "aunty",
+     "say": "मेरी रसमलाई!",
+     "shot": "wide",
+     "fx": [
+      "shake"
+     ],
+     "react": {
+      "guddu": "facepalm"
+     }
+    },
+    {
+     "who": "bholu",
+     "say": "फ्यूचर मीठा होना चाहिए आंटी।",
      "emo": "eat",
-     "emote": "sparkle",
+     "emote": "heart",
      "sfx": [
       [
        "bholu_boing",
-       1.8,
+       1.4,
        0.6
       ]
      ],
